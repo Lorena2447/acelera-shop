@@ -111,6 +111,13 @@ details>summary{cursor:pointer;font-weight:700;color:var(--pur);min-height:44px;
 .rk li.me{background:color-mix(in srgb,#ec4899 12%,transparent);border-radius:10px;padding-inline:8px}
 .rk b{font-family:Outfit}.rk small{color:var(--mute)}
 .meu{font:800 clamp(26px,4vw,38px) Outfit;line-height:1;background:linear-gradient(90deg,#a855f7,#ec4899,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lembrete{margin-top:12px;border:1px solid rgba(249,168,212,.3);border-radius:16px;padding:4px 16px;background:rgba(255,255,255,.04)}
+.lembrete summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:700 16px Outfit;color:#fdba74}
+.lembrete p{color:#e9dff2;font-size:14px;margin:4px 0 10px}.lembrete .lnote{color:#bfb2d6;font-size:13px}
+.lrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.lrow label{font-weight:700;color:#fff}
+.lrow input{width:auto;background:#15101f;color:#fff;border-color:#3b2f4d}
+.lbtn{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:12px;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font:700 15px Manrope;text-decoration:none}
+.lbtn.alt{background:#fff;color:#0b0910}
 .sync{font-size:13px;color:#bfb2d6;margin-top:10px}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.lv{grid-template-columns:56px minmax(0,1fr) 44px}.lv .hr{display:none}.form{grid-template-columns:minmax(0,1fr)}.goal{grid-template-columns:minmax(0,1fr)}.goal svg{width:104px;height:104px}.chip{width:58px}.ed{grid-template-columns:92px minmax(0,1fr) 44px}}
@@ -124,6 +131,12 @@ details>summary{cursor:pointer;font-weight:700;color:var(--pur);min-height:44px;
   <h1 id="hi" class="sub">Desafio 30 dias: rumo a 2027</h1>
   <p>Dezembro de 2026. Sua meta de GMV no TikTok Shop, dividida por dia e por live. Alimente todo dia: lives, vendas e vídeos.</p>
   <div class="checkin" id="checkin"></div>
+  <details class="lembrete" id="lemb"><summary>🔔 Ativar lembrete diário com barulhinho no celular</summary>
+    <p>Escolha o horário e o lembrete entra na agenda do seu celular, tocando todo dia até o fim do desafio. Não precisa de WhatsApp.</p>
+    <div class="lrow"><label for="lh">Horário</label><input id="lh" type="time" value="21:00"></div>
+    <div class="lrow"><a class="lbtn" id="lgoogle" href="#" target="_blank" rel="noopener">Android / Google Agenda</a><a class="lbtn alt" id="lics" href="#" download="lembrete-desafio-shopdelas.ics">iPhone / outra agenda</a></div>
+    <p class="lnote">No iPhone, toque em "Adicionar tudo" depois de abrir. No Android, toque em "Salvar" na Google Agenda.</p>
+  </details>
   <div class="stats" id="stats"></div>
   <div class="sync" id="sync">Salvo neste aparelho</div>
 </div></header>
@@ -334,6 +347,18 @@ async function loadRank(){
     if(j.eu){$('meuPos').textContent=j.eu.pos+'º';$('meuTxt').textContent='de '+j.total+' alunas'}else{$('meuPos').textContent='–';$('meuTxt').textContent=S.cfg.email?'alimente hoje pra entrar':'coloque seu e-mail pra entrar'}
   }catch(e){}}
 loadRank();setInterval(loadRank,300000);
+function lembrete(){
+  const hm=($('lh').value||'21:00').split(':'),H=String(hm[0]).padStart(2,'0'),M=String(hm[1]||'00').padStart(2,'0');
+  const now=new Date(),start=(now.getFullYear()===2026&&now.getMonth()===11)?now.getDate():1,dd=String(start).padStart(2,'0');
+  let eh=+H,em=+M+10;if(em>=60){em-=60;eh=(eh+1)%24}
+  const st=`202612${dd}T${H}${M}00`,en=`202612${dd}T${String(eh).padStart(2,'0')}${String(em).padStart(2,'0')}00`;
+  const URL_D='https://pagina.acelerashop.online/desafio/';
+  const tit='💜 Hora de plantar! Desafio 30 dias Shop Delas Pro',det='Abra o desafio e alimente o seu dia: lives, vendas e vídeos. O plantio é uma escolha e a colheita é obrigatória 💜 '+URL_D;
+  $('lgoogle').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(tit)+'&details='+encodeURIComponent(det)+'&dates='+st+'/'+en+'&ctz=America/Sao_Paulo&recur='+encodeURIComponent('RRULE:FREQ=DAILY;UNTIL=20261231T235959Z');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Shop Delas Pro//Desafio 30 dias//PT','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:desafio-shopdelas-'+st+'@acelerashop.online','DTSTAMP:20261201T000000Z','DTSTART:'+st,'DTEND:'+en,'RRULE:FREQ=DAILY;UNTIL=20261231T235959Z','SUMMARY:'+tit,'DESCRIPTION:'+det.replace(/[,;]/g,m=>'\\'+m),'URL:'+URL_D,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tit,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  $('lics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+}
+lembrete();$('lh').addEventListener('input',lembrete);
 
 }
 </script>

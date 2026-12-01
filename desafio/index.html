@@ -163,13 +163,15 @@ try{const r=JSON.parse(localStorage.getItem(K));if(r&&r.cfg)S=r}catch(e){}
 const key=n=>'2026-12-'+String(n).padStart(2,'0');
 const D=n=>S.days[key(n)]||(S.days[key(n)]={done:{},lives:[],vid:0,nota:''});
 const num=v=>Math.max(0,Number(String(v||'').replace(',','.'))||0);
+const metaMes=()=>{const m=num(S.cfg.meta);return m>0&&m<1000?m*1000:m};
+if(num(S.cfg.meta)>0&&num(S.cfg.meta)<1000){S.cfg.meta=String(num(S.cfg.meta)*1000);S.at=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const wdOf=n=>new Date(2026,11,n).getDay();
 const work=n=>n<=30&&n!==25&&(S.cfg.dom||wdOf(n)!==0);
 const nWork=()=>{let c=0;for(let n=1;n<=30;n++)if(work(n))c++;return c};
-const metaDia=n=>work(n)&&num(S.cfg.meta)?num(S.cfg.meta)/nWork():0;
+const metaDia=n=>work(n)&&metaMes()?metaMes()/nWork():0;
 const nLives=()=>Math.max(1,Math.min(6,Math.round(num(S.cfg.lives))||1));
 const metaVid=()=>Math.max(0,Math.round(num(S.cfg.videos)));
 const ticket=()=>num(S.cfg.ticket)||40;
@@ -203,7 +205,7 @@ let shownPts=null;
 function countUp(el,to){const from=shownPts==null?to:shownPts;shownPts=to;if(from===to){el.textContent=to.toLocaleString('pt-BR');return}
   const t0=performance.now(),dur=900;const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e).toLocaleString('pt-BR');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function stats(){
-  const t=totals(),m=num(S.cfg.meta);
+  const t=totals(),m=metaMes();
   $('hi').textContent=S.cfg.nome?`${S.cfg.nome}, rumo a 2027`:'Desafio 30 dias: rumo a 2027';
   $('stats').innerHTML=`<div class="st"><small>GMV de dezembro</small><b>${brl(t.g)}</b><div class="meter"><i style="width:${m?Math.min(100,t.g/m*100):0}%"></i></div><small>${m?'meta '+brl(m):'defina sua meta abaixo'}</small></div>
   <div class="st"><small>Dias com meta batida</small><b>${t.hit}</b><small>de ${nWork()} dias de trabalho</small></div>
@@ -221,7 +223,7 @@ function setup(){
    <label>Seu e-mail da Kiwify<input data-c="email" type="email" inputmode="email" autocomplete="email" value="${esc(c.email||'')}" placeholder="o mesmo da sua assinatura"></label>
    <label>Seu nome<input data-c="nome" value="${esc(c.nome)}" placeholder="Ex.: Ana"></label>
    <label>Seu @ do TikTok<input data-c="arroba" value="${esc(c.arroba)}" placeholder="@seuperfil"></label>
-   <label>Meta de GMV do mês (R$)<input data-c="meta" type="number" inputmode="decimal" min="0" value="${esc(c.meta)}" placeholder="Ex.: 15000"></label>
+   <label>Meta de GMV do mês (R$)<input data-c="meta" type="number" inputmode="decimal" min="0" value="${esc(c.meta)}" placeholder="Ex.: 15000 (pode digitar só 15)"><small class="note" id="metaHint" style="display:block;font-weight:600">${metaMes()?'Sua meta: '+brl(metaMes())+' no mês':'Pode digitar 15 que eu entendo R$ 15 mil'}</small></label>
    <label>Ticket médio dos seus produtos (R$)<input data-c="ticket" type="number" inputmode="decimal" min="1" value="${esc(c.ticket)}"></label>
    <label>Lives por dia<input data-c="lives" type="number" inputmode="numeric" min="1" max="6" value="${esc(c.lives)}"></label>
    <label>Vídeos por dia<input data-c="videos" type="number" inputmode="numeric" min="0" value="${esc(c.videos)}"></label>
@@ -230,7 +232,7 @@ function setup(){
   <div class="calc" id="calc"></div></details>`;
   calc();
 }
-function calc(){const m=num(S.cfg.meta),w=nWork(),md=m/w||0,ml=md/nLives();
+function calc(){const m=metaMes(),w=nWork(),md=m/w||0,ml=md/nLives();
   $('calc').innerHTML=m?`São <b>${w} dias de trabalho</b> em dezembro (sem o Natal${S.cfg.dom?'':' e sem os domingos'}).<br>Sua meta por dia: <b>${brl(md)}</b> · por live: <b>${brl(ml)}</b> · umas <b>${Math.ceil(ml/ticket())} vendas por live</b>.`:'Coloque sua meta do mês e eu divido por dia e por live pra você.'}
 function strip(){let s='';for(let n=1;n<=31;n++){const sc=score(n);
   s+=`<button class="chip${n===TODAY?' today':''}${work(n)?'':' off'}" data-n="${n}" aria-current="${n===cur}"><span>${n===31?'Virada':WD[wdOf(n)]}</span><b>${n}</b><span class="f"><i style="width:${sc.pct}%"></i></span></button>`}
@@ -242,7 +244,7 @@ function day(){
   $('dsub').textContent=cur===31?'Fora do desafio: o que vender é extra':work(cur)?`Dia ${cur} de 30 · ${sc.pct}% cumprido · ${sc.got} pontos`:cur===25?'Natal: folga. O que vender é extra':'Domingo de folga. O que vender é extra';
   $('tag').textContent=md&&g>=md?'Meta batida!':sc.pct>=70?'Dia válido':cur===TODAY?'Hoje':sc.got?'Em andamento':'Por fazer';
   const pct=md?Math.min(100,g/md*100):0,C=2*Math.PI*50;
-  $('gmv').innerHTML=`<h2>Meu GMV de hoje</h2><p class="note">${md?`Meta do dia ${brl(md)} · ${nl} ${nl>1?'lives':'live'} de ${brl(md/nl)}`:num(S.cfg.meta)?'Sem meta hoje: tudo que vender é extra.':'Defina sua meta no topo pra ver quanto vender por dia.'}</p>
+  $('gmv').innerHTML=`<h2>Meu GMV de hoje</h2><p class="note">${md?`Meta do dia ${brl(md)} · ${nl} ${nl>1?'lives':'live'} de ${brl(md/nl)}`:metaMes()?'Sem meta hoje: tudo que vender é extra.':'Defina sua meta no topo pra ver quanto vender por dia.'}</p>
    <div class="goal"><svg viewBox="0 0 124 124"><circle cx="62" cy="62" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="ringc" cx="62" cy="62" r="50" fill="none" stroke="#ec4899" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}" transform="rotate(-90 62 62)" style="transition:stroke-dashoffset .6s"/><text id="ringt" x="62" y="68" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="24" fill="var(--ink)">${Math.round(pct)}%</text></svg>
    <div><div class="big" id="gt">${brl(g)}</div><p class="note" id="gf"></p><div class="bar"><i id="gb" style="width:${pct}%"></i></div></div></div>
    <div id="lvs">${d.lives.map((l,i)=>`<div class="lv"><div><b>Live ${i+1}</b>${md&&i<nl?`<small>meta ${brl(md/nl)}</small>`:'<small>extra</small>'}</div>
@@ -287,20 +289,20 @@ document.addEventListener('click',async e=>{
   if(e.target.id==='rmLive'){D(cur).lives.pop();changed();render();return}
   if(e.target.id==='addRot'){S.rot.push({id:'r'+Date.now(),t:'',x:''});changed();edrot();render();return}
   const del=e.target.closest('[data-del]');if(del){S.rot.splice(+del.dataset.del,1);changed();edrot();render();return}
-  if(e.target.id==='copy'){const t=totals(),m=num(S.cfg.meta),d=D(cur);
+  if(e.target.id==='copy'){const t=totals(),m=metaMes(),d=D(cur);
     const txt=`Desafio 30 dias Shop Delas Pro\n${S.cfg.nome||'Aluna'} ${S.cfg.arroba||''}\nMeta de dezembro: ${brl(m)}\nGMV até agora: ${brl(t.g)} (${m?Math.round(t.g/m*100):0}% da meta)\nDias com meta batida: ${t.hit} de ${nWork()}\nLives no mês: ${t.l} · vídeos: ${t.v}\nSequência: ${t.streak} dias\nHoje (${cur}/12): ${brl(gmvDay(d))} em ${d.lives.filter(l=>num(l.v)>0).length} lives e ${d.vid} vídeos`;
     try{await navigator.clipboard.writeText(txt);$('copyMsg').textContent='Copiado! Cola no WhatsApp.'}catch(err){const b=$('copyBox');b.hidden=false;b.value=txt;b.select();$('copyMsg').textContent='Seleciona o texto abaixo e copia.'}}
 });
 let lT;
 document.addEventListener('input',e=>{const t=e.target,ds=t.dataset||{};
-  if(ds.c){S.cfg[ds.c]=t.type==='checkbox'?t.checked:t.value;changed();calc();clearTimeout(lT);lT=setTimeout(()=>{stats();strip();cal();const d=$('gmv');if(document.activeElement&&!d.contains(document.activeElement))day()},600);return}
+  if(ds.c){S.cfg[ds.c]=t.type==='checkbox'?t.checked:t.value;changed();calc();if(ds.c==='meta'&&$('metaHint'))$('metaHint').textContent=metaMes()?'Sua meta: '+brl(metaMes())+' no mês':'Pode digitar 15 que eu entendo R$ 15 mil';clearTimeout(lT);lT=setTimeout(()=>{stats();strip();cal();const d=$('gmv');if(document.activeElement&&!d.contains(document.activeElement))day()},600);return}
   if(ds.lv!==undefined){const d=D(cur),l=d.lives[+ds.lv],md=metaDia(cur),before=gmvDay(d),wasL=num(l.v);l.v=t.value;changed();gfoot();clearTimeout(lT);lT=setTimeout(()=>{stats();strip();cal();const ml=md/nLives();if(md&&before<md&&gmvDay(d)>=md){const c=totals().per[cur].combo;toast('Meta do dia batida! +'+Math.min(500,100+50*(c-1))+' pts'+(c>1?' · combo x'+c+' 🔥':''))}else if(md&&num(l.v)>=ml&&wasL<ml)toast('Live '+(+ds.lv+1)+' bateu a meta! +25 pts')},700);return}
   if(ds.lh!==undefined){D(cur).lives[+ds.lh].h=t.value;changed();return}
   if(ds.et!==undefined){S.rot[+ds.et].t=t.value;changed();clearTimeout(lT);lT=setTimeout(()=>{S.rot.sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));day();},800);return}
   if(ds.ex!==undefined){S.rot[+ds.ex].x=t.value;changed();clearTimeout(lT);lT=setTimeout(day,800);return}
   if(t.id==='nota'){D(cur).nota=t.value;changed()}
 });
-document.addEventListener('change',e=>{const ds=e.target.dataset||{};if(ds.lv!==undefined||ds.c)render();if(ds.et!==undefined){edrot()}});
+document.addEventListener('change',e=>{const ds=e.target.dataset||{};if(ds.c==='meta'){const m=num(S.cfg.meta);if(m>0&&m<1000){S.cfg.meta=String(m*1000);changed();setup()}}if(ds.lv!==undefined||ds.c)render();if(ds.et!==undefined){edrot()}});
 addEventListener('hashchange',()=>{const x=parseInt(location.hash.replace('#dia-',''),10);if(x>=1&&x<=31&&x!==cur)pick(x)});
 setup();edrot();render();
 setTimeout(()=>{const c=$('strip').querySelector(`[data-n="${cur}"]`);c&&($('strip').scrollLeft=c.offsetLeft-$('strip').clientWidth/2+c.clientWidth/2)},50);
@@ -310,7 +312,7 @@ let sT=null;
 function queue(){clearTimeout(sT);sT=setTimeout(send,3000)}
 function payload(){const t=totals(),dias={};
   for(let n=1;n<=31;n++){const d=D(n),g=gmvDay(d),l=d.lives.filter(x=>num(x.v)>0||x.feita).length;if(g||l||d.vid)dias[String(n).padStart(2,'0')]=[Math.round(g),l,d.vid,t.per[n].p]}
-  return {email:S.cfg.email,nome:S.cfg.nome,arroba:S.cfg.arroba,meta:num(S.cfg.meta),gmv:Math.round(t.g),lives:t.l,videos:t.v,pontos:t.pts,hit:t.hit,valid:t.valid,dias}}
+  return {email:S.cfg.email,nome:S.cfg.nome,arroba:S.cfg.arroba,meta:metaMes(),gmv:Math.round(t.g),lives:t.l,videos:t.v,pontos:t.pts,hit:t.hit,valid:t.valid,dias}}
 function send(beacon){
   const em=String(S.cfg.email||'').trim();
   if(!/^\S+@\S+\.\S+$/.test(em)){$('sync').textContent='Coloque seu e-mail da Kiwify no topo pra seus números irem pro painel da Lore';return}

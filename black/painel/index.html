@@ -62,6 +62,9 @@ main{padding:24px 0 60px;display:grid;gap:22px}
 .feed{display:grid;gap:10px}.fi{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card2)}.fi .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.fi .h b{color:var(--ink)}.fi p{margin:6px 0 0;white-space:pre-wrap}
 table{width:100%;border-collapse:collapse;font-size:14px}th{font:700 10px Manrope;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}td{padding:9px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}td.r,th.r{text-align:right}
 .gate{max-width:460px;margin:80px auto;text-align:center}.gate input{width:100%;font:16px Manrope;color:var(--ink);background:#0A121C;border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0}
+.dev{margin-top:16px;padding:14px;border:1px solid var(--gold3);border-radius:12px;background:linear-gradient(135deg,rgba(226,177,74,.10),transparent 60%)}
+.dev textarea,.dev input{width:100%;font:15px Manrope;color:var(--ink);background:#0A121C;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:4px;min-height:44px}.dev textarea{min-height:110px;resize:vertical}
+.devrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
 @media(max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -114,7 +117,7 @@ function render(){
   h+=`<section class="card"><div class="eyebrow">Agenda</div><h2>Encontros ao vivo</h2><div class="two" style="margin-top:12px">${ENC.map(e=>{const f=e.d-TODAY;return `<div class="m" style="border:1px solid ${f>=0&&ENC.find(z=>z.d>=TODAY)===e?'var(--gold3)':'var(--line)'};border-radius:12px;padding:14px 16px;${f<0?'opacity:.45':''}"><small>${WD[wdOf(e.d)]} · ${e.d}/12</small><b class="n" style="display:block;font-size:20px">${e.t}</b><span class="note">${f<0?'Já aconteceu':f===0?'É hoje':f===1?'É amanhã':'Faltam '+f+' dias'}</span></div>`}).join('')}</div></section>`;
   h+=`<section class="card chart"><div class="eyebrow">Ritmo</div><h2>GMV acumulado × meta</h2>${chart(AL)}</section>`;
   h+=`<section class="card"><div class="eyebrow">Constância</div><h2>Mapa de dezembro</h2><p class="note">Cada quadrado é um dia: quanto mais dourado, mais perto da meta do dia. Contorno = registrou algo mas não vendeu.</p>${heat(AL)}</section>`;
-  h+=`<section class="card"><div class="eyebrow">Planejamento</div><h2>Plano e revisão da semana</h2><div class="wsel">${Array.from({length:NW},(_,i)=>i+1).map(w=>{const q=daysOf(w);return `<button type="button" data-w="${w}" class="${w===wSel?'on':''}">S${w} · ${q[0]}–${q[q.length-1]}/12</button>`}).join('')}</div><div class="two">${AL.map((x,i)=>semana(x,i)).join('')}</div></section>`;
+  h+=`<section class="card"><div class="eyebrow">Planejamento</div><h2>Plano, revisão e sua devolutiva</h2><div class="wsel">${Array.from({length:NW},(_,i)=>i+1).map(w=>{const q=daysOf(w);return `<button type="button" data-w="${w}" class="${w===wSel?'on':''}">S${w} · ${q[0]}–${q[q.length-1]}/12</button>`}).join('')}</div><div class="two">${AL.map((x,i)=>semana(x,i)).join('')}</div></section>`;
   h+=`<section class="card"><div class="eyebrow">Diário de bordo</div><h2>O que elas estão dizendo</h2><div class="feed" style="margin-top:12px">${feed(AL)}</div></section>`;
   $('app').innerHTML=h}
 
@@ -127,6 +130,7 @@ function dossie(x,i){if(!x.rec)return `<section class="card dos"><div class="who
   if(m&&ide&&g<ide*0.8)al.push(['r',`Abaixo do ritmo: deveria ter ${brl(ide)} até hoje, tem ${brl(g)}.`]);
   else if(m&&ide&&g>=ide)al.push(['g',`Acima do ritmo: ${brl(g-ide)} à frente do esperado.`]);
   if(!(wk.foco||'').trim())al.push(['',`Plano da semana ${w} ainda não preenchido.`]);
+  const dvw=(r.devolutivas||{})[w];if(!dvw)al.push(['',`Sua devolutiva da semana ${w} ainda não foi enviada.`]);else if(dvw.m&&wk.missaoOk)al.push(['g',`Missão da semana ${w} cumprida ✓`]);
   if(wdOf(Math.min(TODAY,31))===0&&!(wk.ok||'').trim())al.push(['',`Revisão da semana ${w} pendente (hoje é domingo).`]);
   const st=gap<=0?['ok','Ativa hoje']:gap===1?['gold','Ativa ontem']:['bad',`Parada há ${gap} dias`];
   return `<section class="card dos"><div class="who"><div><div class="eyebrow" style="color:${CORES[i%2]}">Aluna Black</div><h2>${esc(x.nome)}</h2><p class="note">${esc(r.arroba||'')} · ${esc(x.a.email)}</p></div><span class="pill ${st[0]}">${st[1]}</span></div>
@@ -159,24 +163,38 @@ function heat(AL){let s='<div></div>';for(let n=1;n<=31;n++)s+=`<div class="h">$
     s+=`<div class="c" title="${n}/12 · ${brl(d[0])}${md?' de '+brl(md):''}" style="background:${bg};${reg&&!d[0]?'outline:1px solid #5C6A80;outline-offset:-1px;':''}${x.work(n)?'':'opacity:.45'}"></div>`}});
   return `<div class="heat" style="margin-top:12px">${s}</div>`}
 
-function semana(x,i){const ds=daysOf(wSel);if(!x.rec)return `<div class="card wk" style="background:var(--card2)"><h3>${esc(x.a.nome)}</h3><p class="note">Ainda não entrou.</p></div>`;
+function semana(x,i){const ds=daysOf(wSel);if(!x.rec)return `<div class="card wk" style="background:var(--card2)"><h3>${esc(x.a.nome)}</h3><p class="note">Ainda não entrou no planner. A devolutiva fica guardada e aparece pra ela quando entrar.</p>${devEditor(x)}</div>`;
   const wk=(x.b.wk||{})[wSel]||{};let mw=0,gw=0,lw=0,vw=0;ds.forEach(n=>{const d=x.dd(n);mw+=x.md(n);gw+=d[0];lw+=d[1];vw+=d[2]});
   const p=mw?Math.round(gw/mw*100):0,f=(t,v)=>`<div class="fld"><small>${t}</small><p>${v&&String(v).trim()?esc(v):'<span class="note">não preenchido</span>'}</p></div>`;
   const pr=(wk.p||[]).map((t,j)=>t&&t.trim()?`<div class="pr"><i class="${(wk.pk||[])[j]?'on':''}">${(wk.pk||[])[j]?'✓':''}</i><span>${esc(t)}</span></div>`:'').join('');
   return `<div class="card wk" style="background:var(--card2)"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h3 style="color:${CORES[i%2]}">${esc(x.first)}</h3><span class="n">${brl(gw)} <span class="note">/ ${brl(mw)} · ${p}%</span></span></div>
    <div class="bar"><i style="width:${Math.min(100,p)}%"></i></div><p class="note">${lw} lives · ${vw} vídeos na semana</p>
    ${f('Foco da semana',wk.foco)}<div class="fld"><small>Prioridades</small>${pr||'<p class="note">não preenchido</p>'}</div>${f('Produtos foco',wk.prod)}${f('Possíveis travas',wk.trava)}
-   <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:4px">${f('Revisão · o que funcionou',wk.ok)}${f('Revisão · o que muda',wk.muda)}<div class="fld"><small>Nota da execução</small><p class="n gold" style="font-size:22px">${wk.nota!==undefined&&wk.nota!==''?esc(wk.nota)+'/10':'–'}</p></div></div></div>`}
+   <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:4px">${f('Revisão · o que funcionou',wk.ok)}${f('Revisão · o que muda',wk.muda)}<div class="fld"><small>Nota da execução</small><p class="n gold" style="font-size:22px">${wk.nota!==undefined&&wk.nota!==''?esc(wk.nota)+'/10':'–'}</p></div></div>${devEditor(x)}</div>`}
 
 function feed(AL){const it=[];AL.forEach((x,i)=>{if(!x.rec)return;const notas=x.rec.notas||{},top=x.b.top||{};Object.keys(Object.assign({},notas,top)).forEach(k=>{const n=+k,d=x.dd(n);it.push({n,i,x,t:notas[k]||'',top:top[k]||'',g:d[0],ped:d[5]})})});
   it.sort((a,b)=>b.n-a.n||a.i-b.i);
   return it.length?it.slice(0,40).map(o=>`<div class="fi"><div class="h"><span><b style="color:${CORES[o.i%2]}">${esc(o.x.first)}</b> · ${WD[wdOf(o.n)]} ${o.n}/12</span><span>${brl(o.g)}${o.ped?' · '+o.ped+' pedidos':''}${o.top?' · top: '+esc(o.top):''}</span></div>${o.t?`<p>${esc(o.t)}</p>`:''}</div>`).join(''):'<p class="note">Nenhuma anotação ainda.</p>'}
 
+
+let DRAFT={};
+function devEditor(x){const em=x.a.email,dv=((x.rec&&x.rec.devolutivas)||{})[wSel]||{},key=em+'|'+wSel,dr=DRAFT[key]||{t:dv.t||'',m:dv.m||''},mis=((x.b.wk||{})[wSel]||{}).missaoOk;
+  const quando=dv.em?new Date(dv.em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+  return `<div class="dev"><div class="eyebrow">Sua devolutiva · semana ${wSel}</div>
+   <label class="fld"><small>O que vc quer dizer pra ${esc(x.first)}</small><textarea data-dt="${esc(key)}" placeholder="Leu a revisão dela? Elogie o que funcionou, aponte o ajuste e dê a direção da semana.">${esc(dr.t)}</textarea></label>
+   <label class="fld"><small>Missão da semana (vale +100 pts pra ela)</small><input data-dm="${esc(key)}" value="${esc(dr.m)}" placeholder="Ex.: testar 3 produtos de Natal na live das 20h"></label>
+   <div class="devrow"><button class="btn pri" type="button" data-send="${esc(em)}">${dv.em?'Atualizar devolutiva':'Enviar devolutiva'}</button><span class="note" id="st-${esc(key).replace(/[^a-z0-9]/gi,'')}">${dv.em?'Enviada em '+quando+' · missão '+(dv.m?(mis?'<b style="color:var(--ok)">cumprida ✓</b>':'pendente'):'—'):'Ainda não enviada'}</span></div></div>`}
+async function sendDev(em){const key=em+'|'+wSel,dr=DRAFT[key];const ta=document.querySelector(`[data-dt="${CSS.escape(key)}"]`),mi=document.querySelector(`[data-dm="${CSS.escape(key)}"]`);
+  const texto=ta?ta.value:(dr&&dr.t)||'',missao=mi?mi.value:(dr&&dr.m)||'';const st=document.getElementById('st-'+key.replace(/[^a-z0-9]/gi,''));if(st)st.textContent='Enviando…';
+  try{await fetch(SYNC_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({grupo:'black',acao:'devolutiva',k,email:em,semana:wSel,texto,missao})});
+    delete DRAFT[key];setTimeout(load,2500);if(st)st.textContent='Enviada ✓ atualizando…'}catch(e){if(st)st.textContent='Sem conexão. Tente de novo.'}}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.dt){const k2=t.dataset.dt;DRAFT[k2]=Object.assign(DRAFT[k2]||{},{t:t.value})}if(t.dataset.dm){const k2=t.dataset.dm;DRAFT[k2]=Object.assign(DRAFT[k2]||{},{m:t.value})}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-send]');if(b)sendDev(b.dataset.send)});
 document.addEventListener('click',e=>{if(e.target.id==='reload'){load();return}
   if(e.target.id==='kgo'){k=$('kin').value.trim();try{localStorage.setItem(KK,k)}catch(x){}load();return}
   const w=e.target.closest('[data-w]');if(w&&DATA){wSel=+w.dataset.w;render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='kin')$('kgo').click()});
-load();setInterval(()=>{if(DATA&&!document.hidden)load()},300000);
+load();setInterval(()=>{if(DATA&&!document.hidden&&!Object.keys(DRAFT).length&&!/TEXTAREA|INPUT/.test((document.activeElement||{}).tagName||''))load()},300000);
 }
 </script>
 </body>

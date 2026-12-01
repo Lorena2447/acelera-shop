@@ -23,6 +23,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.big{font-family:Outfit,Manrope,sans-serif}
+header h1.sub{font-size:clamp(20px,2.4vw,26px);margin:0 0 4px}
 .band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 header.band{background:var(--blk);color:#fff;padding-bottom:24px}
@@ -93,6 +94,22 @@ details>summary{cursor:pointer;font-weight:700;color:var(--pur);min-height:44px;
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:#db2777;color:#fff;font:700 15px Manrope;padding:12px 18px;border-radius:30px;transition:transform .35s;z-index:9;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .toast.on{transform:translate(-50%,0)}
 .pi{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.pi b{color:var(--pur);font-family:Outfit;white-space:nowrap}
+.motto{margin:14px 0 18px;font:800 clamp(30px,5.6vw,60px)/1.04 Outfit;letter-spacing:-.01em;text-wrap:balance;max-width:20ch}
+.motto span{background:linear-gradient(90deg,#c4b5fd 0%,#f9a8d4 50%,#fdba74 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.motto .hrt{display:inline-block;-webkit-text-fill-color:initial;color:#a855f7;animation:beat 1.6s ease-in-out infinite;transform-origin:center}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.sub{font:700 clamp(18px,2.2vw,22px) Outfit;color:#fff;margin:0 0 4px}
+.checkin{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:16px;padding:14px 16px;border-radius:16px;background:linear-gradient(90deg,rgba(168,85,247,.22),rgba(236,72,153,.18),rgba(249,115,22,.16));border:1px solid rgba(249,168,212,.3)}
+.checkin b{font:800 18px Outfit}.checkin p{margin:2px 0 0;color:#e9dff2;font-size:14px}
+.dots{display:flex;gap:6px}.dots i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 11px Manrope;font-style:normal;background:rgba(255,255,255,.08);color:#cdbfdc;border:1px solid rgba(255,255,255,.12)}
+.dots i.on{background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;border-color:transparent}
+.dots i.hoje{outline:2px solid #fdba74;outline-offset:1px}
+.btn.go{background:#fff;color:#0b0910}
+.rk{list-style:none;margin:0;padding:0}.rk li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.rk .p{font:800 18px Outfit;color:var(--mute)}.rk li:nth-child(1) .p{color:#f59e0b}.rk li:nth-child(2) .p{color:#a8a29e}.rk li:nth-child(3) .p{color:#c2410c}
+.rk li.me{background:color-mix(in srgb,#ec4899 12%,transparent);border-radius:10px;padding-inline:8px}
+.rk b{font-family:Outfit}.rk small{color:var(--mute)}
+.meu{font:800 clamp(26px,4vw,38px) Outfit;line-height:1;background:linear-gradient(90deg,#a855f7,#ec4899,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sync{font-size:13px;color:#bfb2d6;margin-top:10px}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.lv{grid-template-columns:56px minmax(0,1fr) 44px}.lv .hr{display:none}.form{grid-template-columns:minmax(0,1fr)}.goal{grid-template-columns:minmax(0,1fr)}.goal svg{width:104px;height:104px}.chip{width:58px}.ed{grid-template-columns:92px minmax(0,1fr) 44px}}
@@ -102,8 +119,10 @@ details>summary{cursor:pointer;font-weight:700;color:var(--pur);min-height:44px;
 <body>
 <header class="band"><div class="wrap">
   <div class="brand">SHOP DELAS PRO</div>
-  <h1 id="hi">Desafio 30 dias: rumo a 2027</h1>
+  <p class="motto"><span>O plantio é uma escolha e a colheita é obrigatória</span> <span class="hrt" aria-hidden="true">💜</span></p>
+  <h1 id="hi" class="sub">Desafio 30 dias: rumo a 2027</h1>
   <p>Dezembro de 2026. Sua meta de GMV no TikTok Shop, dividida por dia e por live. Alimente todo dia: lives, vendas e vídeos.</p>
+  <div class="checkin" id="checkin"></div>
   <div class="stats" id="stats"></div>
   <div class="sync" id="sync">Salvo neste aparelho</div>
 </div></header>
@@ -121,6 +140,8 @@ details>summary{cursor:pointer;font-weight:700;color:var(--pur);min-height:44px;
       <div class="card"><h3>Como foi hoje?</h3><textarea id="nota" placeholder="Qual produto vendeu mais, o que travou, o que vou mudar amanhã"></textarea></div>
     </aside>
   </div>
+  <section class="card" style="margin-top:28px"><div class="dayhead" style="margin-bottom:8px"><div><h2>Ranking da turma 🏆</h2><p class="note">Pontos de todas as alunas do Pro no desafio. Quem alimenta todo dia sobe.</p></div><div style="text-align:right"><div class="meu" id="meuPos">–</div><small class="note" id="meuTxt">sua posição</small></div></div>
+    <ol class="rk" id="rk"><li class="note">Carregando o ranking…</li></ol></section>
   <h2 style="font-size:28px;margin:44px 0 6px">Mapa do mês</h2>
   <p class="note" style="margin:0 0 14px">Cada dia mostra quanto da meta você bateu. Roxo cheio = meta batida. Toque num dia para abrir.</p>
   <div class="cal" id="cal"></div>
@@ -172,6 +193,7 @@ function totals(){let g=0,l=0,v=0,hit=0,valid=0,streak=0,pts=0,combo=0,best=0;co
         if(gd>=1.5*md){p+=50;it.push(['+50','Passou 150% da meta'])}}
       else if(n<TODAY)combo=0}
     if(work(n)&&metaVid()&&d.vid>=metaVid()){p+=30;it.push(['+30','Meta de vídeos batida'])}
+    if(fed(n)){p+=10;it.push(['+10','Check-in do dia: você apareceu 💜'])}
     if(sc.got)it.unshift(['+'+sc.got,'Rotina, lives e vídeos']);
     per[n]={p,it,combo:md&&gd>=md?combo:0};pts+=p}
   for(let n=Math.min(TODAY,31);n>=1;n--){if(score(n).pct>=70)streak++;else if(n!==TODAY)break}
@@ -245,7 +267,12 @@ function cal(){let s=WD.map(w=>`<div class="h">${w}</div>`).join('')+'<div></div
     const bg=full?'#db2777':p?`color-mix(in srgb,#db2777 ${15+p*0.5}%,var(--card))`:'var(--card)';
     s+=`<button class="cell${n===cur?' sel':''}" data-n="${n}" style="background:${bg};${full?'color:#fff;border-color:#db2777':''}${work(n)?'':';opacity:.55'}">${n}<small>${g?brl(g):''}</small></button>`}
   $('cal').innerHTML=s}
-function render(){strip();day();cal();stats()}
+function fed(n){const d=D(n);return d.vid>0||d.lives.some(l=>num(l.v)>0||l.feita)||Object.values(d.done).some(Boolean)||!!(d.nota&&d.nota.trim())}
+function checkin(){const t=Math.min(TODAY,30);let st=0;for(let n=t;n>=1;n--){if(fed(n))st++;else if(n!==t)break}
+  let dots='';for(let n=Math.max(1,t-6);n<=t;n++)dots+=`<i class="${fed(n)?'on':''}${n===t?' hoje':''}" title="${n}/12">${n}</i>`;
+  const ok=fed(t),msg=TODAY>30?'Desafio concluído. Que colheita! 💜':ok?(st>1?`🔥 ${st} dias seguidos alimentando. Volte amanhã pra manter o fogo aceso!`:'Check-in de hoje feito! Volte amanhã pra começar sua sequência 🔥'):(st?`Sua sequência de ${st} ${st>1?'dias':'dia'} está esperando por você. Alimente hoje pra não perder 🔥`:'Hoje você ainda não alimentou o desafio. 1 minutinho e seu dia está garantido.');
+  $('checkin').innerHTML=`<div><b>${ok?'Hoje: plantado ✓':'Hoje: falta plantar'}</b><p>${msg}</p></div><div class="dots" aria-label="Últimos 7 dias">${dots}</div>${ok?'':'<button class="btn go" type="button" id="goHoje">Alimentar hoje</button>'}`}
+function render(){strip();day();cal();stats();checkin()}
 let toastT;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
 function changed(){S.at=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}queue()}
 function pick(n){cur=n;try{history.replaceState(null,'','#dia-'+n)}catch(e){}render();const c=$('strip').querySelector(`[data-n="${n}"]`);c&&c.scrollIntoView({inline:'center',block:'nearest'})}
@@ -254,6 +281,7 @@ document.addEventListener('click',async e=>{
   const r=e.target.closest('[data-r]');if(r){const d=D(cur);d.done[r.dataset.r]=!d.done[r.dataset.r];changed();render();return}
   const lf=e.target.closest('[data-lf]');if(lf){const l=D(cur).lives[+lf.dataset.lf];l.feita=!l.feita;changed();render();if(l.feita)toast('Live feita! Agora coloca quanto vendeu');return}
   const v=e.target.closest('[data-v]');if(v){const d=D(cur);d.vid=Math.max(0,d.vid+Number(v.dataset.v));changed();render();if(metaVid()&&d.vid===metaVid()&&v.dataset.v==='1')toast('Meta de vídeos batida! +30 pts');return}
+  if(e.target.id==='goHoje'){pick(Math.min(TODAY,30));$('gmv').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(e.target.id==='addLive'){D(cur).lives.push({h:'',v:''});changed();render();return}
   if(e.target.id==='rmLive'){D(cur).lives.pop();changed();render();return}
   if(e.target.id==='addRot'){S.rot.push({id:'r'+Date.now(),t:'',x:''});changed();edrot();render();return}
@@ -289,11 +317,21 @@ function send(beacon){
   const body=JSON.stringify(payload());
   try{if(beacon&&navigator.sendBeacon){navigator.sendBeacon(SYNC_URL,new Blob([body],{type:'text/plain'}));return}
     fetch(SYNC_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:true})
-    .then(()=>{const h=new Date();$('sync').textContent='Enviado pro painel da Lore às '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')+' ✓'})
+    .then(()=>{clearTimeout(rkT);rkT=setTimeout(loadRank,4000);const h=new Date();$('sync').textContent='Enviado pro painel da Lore às '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')+' ✓'})
     .catch(()=>{$('sync').textContent='Sem internet agora: salvo no aparelho, envio quando voltar'})}catch(e){}}
 addEventListener('pagehide',()=>{if(sT){clearTimeout(sT);send(true)}});
 addEventListener('online',()=>queue());
 if(S.at)queue();else send();
+let rkT=null;
+async function loadRank(){
+  if(!/^https:\/\/script\.google\.com\//.test(SYNC_URL))return;
+  try{const j=await (await fetch(SYNC_URL+'?r=1&e='+encodeURIComponent(String(S.cfg.email||'').trim().toLowerCase()))).json();
+    if(!j.ok)return;const L=j.top||[];
+    $('rk').innerHTML=L.length?L.map(x=>`<li class="${x.eu?'me':''}"><span class="p">${x.pos}º</span><span><b>${esc(x.n)}${x.eu?' (você)':''}</b> <small>${esc(x.a)}</small></span><b>${Number(x.p).toLocaleString('pt-BR')} pts</b></li>`).join(''):'<li class="note">Ninguém no ranking ainda. Seja a primeira! 💜</li>';
+    if(j.eu){$('meuPos').textContent=j.eu.pos+'º';$('meuTxt').textContent='de '+j.total+' alunas'}else{$('meuPos').textContent='–';$('meuTxt').textContent=S.cfg.email?'alimente hoje pra entrar':'coloque seu e-mail pra entrar'}
+  }catch(e){}}
+loadRank();setInterval(loadRank,300000);
+
 }
 </script>
 </body>

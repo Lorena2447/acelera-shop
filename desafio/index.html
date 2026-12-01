@@ -127,6 +127,15 @@ details>summary{cursor:pointer;font-weight:700;color:var(--pur);min-height:44px;
 .fq[open] summary::after{content:"–"}
 .fq p{margin:0 0 14px;color:var(--ink);font-size:15px;line-height:1.6}
 html{scroll-behavior:smooth}
+.t2{margin-top:12px;padding:14px 16px;border-radius:16px;background:linear-gradient(90deg,rgba(167,139,250,.18),rgba(249,115,22,.14));border:1px solid rgba(253,186,116,.35)}
+.t2 b{font:800 17px Outfit;color:#fff}.t2 p{margin:4px 0 0;color:#e9dff2;font-size:14px}
+.tabs{display:flex;gap:6px;margin-top:8px}.tab{min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 14px Manrope;cursor:pointer}.tab.on{background:#db2777;border-color:#db2777;color:#fff}
+.conq{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+.cq{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg)}
+.cq b{font:800 16px Outfit}.cq.off{opacity:.5}.cq button{align-self:flex-start}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:grid;place-items:center;z-index:20;padding:16px}
+.mbox{background:var(--card);border-radius:18px;padding:14px;max-width:420px;width:100%;max-height:96vh;overflow:auto}
+.mbox canvas{width:100%;height:auto;border-radius:12px;display:block}
 .sync{font-size:13px;color:#bfb2d6;margin-top:10px}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.lv{grid-template-columns:56px minmax(0,1fr) 44px}.lv .hr{display:none}.form{grid-template-columns:minmax(0,1fr)}.goal{grid-template-columns:minmax(0,1fr)}.goal svg{width:104px;height:104px}.chip{width:58px}.ed{grid-template-columns:92px minmax(0,1fr) 44px}}
@@ -146,6 +155,7 @@ html{scroll-behavior:smooth}
     <div class="lrow"><a class="lbtn" id="lgoogle" href="#" target="_blank" rel="noopener">Android / Google Agenda</a><a class="lbtn alt" id="lics" href="#" download="lembrete-desafio-shopdelas.ics">iPhone / outra agenda</a></div>
     <p class="lnote">No iPhone, toque em "Adicionar tudo" depois de abrir. No Android, toque em "Salvar" na Google Agenda.</p>
   </details>
+  <div class="t2"><b>🌱 Temporada 2 em janeiro de 2027</b><p>O desafio continua no ano novo, com nova temporada <b>exclusiva pra quem está com a assinatura do Shop Delas Pro ativa</b>. Planta em dezembro, colhe em 2027 💜</p></div>
   <a class="faqbtn" href="#duvidas">❓ Tire suas dúvidas sobre o desafio</a>
   <div class="stats" id="stats"></div>
   <div class="sync" id="sync">Salvo neste aparelho</div>
@@ -161,32 +171,39 @@ html{scroll-behavior:smooth}
         <details id="edrot" style="margin-top:8px"><summary>Editar minha rotina</summary><div id="edl" style="margin-top:8px"></div><button class="btn ghost" id="addRot" type="button">+ Adicionar horário</button><p class="note">Vale pra todos os dias. Cada item marcado vale 5 pontos.</p></details>
       </div>
       <div class="card" id="ptsDay"></div>
-      <div class="card"><h3>Como foi hoje?</h3><textarea id="nota" placeholder="Qual produto vendeu mais, o que travou, o que vou mudar amanhã"></textarea></div>
+      <div class="card"><h3>Como foi hoje?</h3><p class="note" style="margin:-6px 0 8px">A Lore lê o que você escrever aqui 💜</p><textarea id="nota" placeholder="Qual produto vendeu mais, o que travou, o que vou mudar amanhã"></textarea></div>
     </aside>
   </div>
-  <section class="card" style="margin-top:28px"><div class="dayhead" style="margin-bottom:8px"><div><h2>Ranking da turma 🏆</h2><p class="note">Pontos de todas as alunas do Pro no desafio. Quem alimenta todo dia sobe.</p></div><div style="text-align:right"><div class="meu" id="meuPos">–</div><small class="note" id="meuTxt">sua posição</small></div></div>
-    <ol class="rk" id="rk"><li class="note">Carregando o ranking…</li></ol></section>
+  <section class="card" style="margin-top:28px"><div class="dayhead" style="margin-bottom:8px"><div><h2>Ranking da turma 🏆</h2><p class="note">Pontos de todas as alunas do Pro no desafio. Quem alimenta todo dia sobe.</p><div class="tabs" role="tablist"><button type="button" class="tab on" data-rk="semana">Da semana</button><button type="button" class="tab" data-rk="mes">Do mês</button></div></div><div style="text-align:right"><div class="meu" id="meuPos">–</div><small class="note" id="meuTxt">sua posição</small></div></div>
+    <ol class="rk" id="rk"><li class="note">Carregando o ranking…</li></ol><p class="note" id="rkWarn" hidden></p></section>
+  <section class="card" style="margin-top:28px"><h2>Minhas conquistas 🏅</h2><p class="note">Gere o card da sua conquista e poste nos stories marcando o Shop Delas Pro 💜</p><div class="conq" id="conq"></div></section>
+  <div class="modal" id="modal" hidden><div class="mbox"><canvas id="cv" width="1080" height="1920"></canvas><div class="row2" style="justify-content:center"><button class="btn" id="shareBtn" type="button">Compartilhar</button><a class="btn ghost" id="dlBtn" download="conquista-shopdelas.png" href="#">Baixar imagem</a><button class="btn ghost" id="closeM" type="button">Fechar</button></div></div></div>
   <section class="card" id="duvidas" style="margin-top:28px"><h2>❓ Tire suas dúvidas</h2><p class="note">Toque na pergunta pra ver a resposta.</p>
     <div class="faq">
     <details class="fq"><summary>Por onde eu começo?</summary><p>Na parte <b>"Comece aqui"</b>, lá em cima, coloque o seu e-mail da Kiwify, seu nome, seu @ do TikTok, sua meta de GMV do mês, o ticket médio dos seus produtos e quantas lives e vídeos você quer fazer por dia. Pronto: o app já divide quanto você precisa vender por dia e por live.</p></details>
     <details class="fq"><summary>Qual e-mail eu coloco?</summary><p>O <b>mesmo e-mail da sua assinatura do Shop Delas Pro na Kiwify</b>. É por ele que seus números chegam pra Lore e que você entra no ranking. Se colocar outro e-mail, você não aparece.</p></details>
     <details class="fq"><summary>Como coloco a minha meta?</summary><p>Coloque quanto você quer faturar de GMV no mês. Pode digitar só <b>15</b> que o app entende <b>R$ 15 mil</b>; embaixo do campo aparece a sua meta certinha pra conferir. Quer mudar depois? Toque em <b>"Minhas metas · ajustar"</b>, no topo.</p></details>
     <details class="fq"><summary>Onde eu coloco quanto vendi (meu GMV)?</summary><p>Desça até <b>"Meu GMV de hoje"</b>. Em cada linha (Live 1, Live 2…) coloque o horário da live e <b>quanto vendeu nela</b>. O anel e a barra vão enchendo até a meta do dia e mostram quanto falta.</p></details>
-    <details class="fq"><summary>Vendi por vídeo, e não em live. Onde coloco?</summary><p>Toque em <b>"+ Mais uma live hoje"</b> e, no campo do horário, escreva <b>vídeos</b>. Coloque ali o valor que vendeu pelos vídeos no dia. Assim tudo entra no seu GMV.</p></details>
+    <details class="fq"><summary>Vendi por vídeo, e não em live. Onde coloco?</summary><p>Em <b>"Meu GMV de hoje"</b>, logo abaixo das lives, tem a linha <b>Vídeos</b>. Coloque ali quanto vendeu pelos vídeos no dia. Isso entra no seu GMV e na sua meta.</p></details>
     <details class="fq"><summary>Onde eu vejo o meu GMV do dia no TikTok?</summary><p>No app do TikTok Shop, abra o painel de dados de afiliada e veja o <b>GMV do dia</b> (ou de cada live, no resumo da live). Copie esse número pro desafio.</p></details>
     <details class="fq"><summary>Fiz live e não vendi nada. Marco mesmo assim?</summary><p>Marca sim! Toque no <b>✓</b> do lado da live. Live feita vale ponto mesmo sem venda, porque o que a gente está construindo aqui é constância.</p></details>
     <details class="fq"><summary>Como conto os meus vídeos?</summary><p>Em <b>"Vídeos postados hoje"</b>, toque no <b>+</b> cada vez que postar um vídeo. Bateu a sua meta de vídeos do dia? Ganha <b>+30 pontos</b>.</p></details>
     <details class="fq"><summary>Esqueci de preencher ontem. E agora?</summary><p>Sem problema: toque no dia de ontem na <b>tira de dias</b> (aquela com os números, logo abaixo do topo) e preencha. Ele volta a contar pro seu GMV e pros seus pontos.</p></details>
     <details class="fq"><summary>Preciso salvar ou enviar alguma coisa?</summary><p>Não! Tudo salva sozinho e vai direto pra Lore. Lá em cima aparece <b>"Enviado pro painel da Lore ✓"</b> com o horário.</p></details>
-    <details class="fq"><summary>Troquei de celular ou limpei o navegador e meus dados sumiram</summary><p>Os seus números ficam guardados no celular e no navegador em que você preenche. Por isso, use sempre o <b>mesmo celular e o mesmo navegador</b>. Se sumiu, avise a Lore no suporte.</p></details>
+    <details class="fq"><summary>Troquei de celular ou limpei o navegador e meus dados sumiram</summary><p>Por isso existe o <b>PIN</b>! Abra o app no celular novo, toque em <b>"Já participava e trocou de celular? Recuperar meus dados"</b> (dentro de "Comece aqui"), coloque o seu e-mail da Kiwify e o seu PIN. Tudo volta. Se esqueceu o PIN, fale com a Lore no suporte.</p></details>
     <details class="fq"><summary>Como funcionam os pontos?</summary><p>Cada horário da rotina vale <b>+5</b>, cada live feita <b>+15</b>, live que bate a meta <b>+25</b>, meta de vídeos <b>+30</b>, meta do dia <b>+100</b>. Bateu a meta vários dias seguidos? É <b>combo 🔥</b>: +150, +200, +250… até +500 por dia. Passou de 150% da meta: <b>+50 extra</b>. E só de aparecer no dia (check-in) você já ganha <b>+10</b>.</p></details>
     <details class="fq"><summary>O que é o check-in e a sequência de dias?</summary><p>Todo dia que você preenche qualquer coisa, aparece <b>"Hoje: plantado ✓"</b> e a bolinha do dia fica colorida. Dias seguidos formam a sua sequência 🔥. Se falhar um dia, ela recomeça, então não deixa o fogo apagar!</p></details>
-    <details class="fq"><summary>Como entro no ranking? Não estou aparecendo</summary><p>Precisa estar com o <b>e-mail da Kiwify</b> certo e ter alimentado o app pelo menos uma vez. O ranking atualiza alguns segundos depois que você preenche. Mesmo fora do top 10, a sua posição aparece no número grande ao lado do ranking.</p></details>
+    <details class="fq"><summary>Como entro no ranking? Não estou aparecendo</summary><p>Precisa estar com o <b>e-mail da Kiwify</b> certo, com a assinatura do Pro ativa, e ter alimentado o app pelo menos uma vez. O ranking atualiza alguns segundos depois que você preenche. Tem o ranking <b>da semana</b> (zera toda segunda, todo mundo tem chance!) e o <b>do mês</b>. Mesmo fora do top 10, a sua posição aparece no número grande.</p></details>
     <details class="fq"><summary>Quem vê o meu faturamento?</summary><p>No ranking, as colegas veem só o seu <b>primeiro nome, o seu @ e os seus pontos</b>. O seu GMV e o seu e-mail só a Lore vê.</p></details>
     <details class="fq"><summary>Como ativo o lembrete diário?</summary><p>Toque em <b>"🔔 Ativar lembrete diário"</b>, escolha o horário e toque em <b>Android / Google Agenda</b> (depois em Salvar) ou <b>iPhone / outra agenda</b> (depois em "Adicionar tudo"). O celular vai tocar todo dia até 31/12.</p></details>
     <details class="fq"><summary>Como coloco o desafio na tela do celular, igual um app?</summary><p><b>Android (Chrome):</b> toque nos 3 pontinhos ⋮ e em <b>"Adicionar à tela inicial"</b>. <b>iPhone (Safari):</b> toque no botão de compartilhar (o quadradinho com a seta) e em <b>"Adicionar à Tela de Início"</b>.</p></details>
     <details class="fq"><summary>Domingo e Natal têm meta?</summary><p>Não. Domingo e 25/12 são folga, e o que vender nesses dias é extra. Se você trabalha aos domingos, marque <b>"Também trabalho aos domingos"</b> em "Comece aqui" que a meta é recalculada.</p></details>
     <details class="fq"><summary>Posso mudar os horários da minha rotina?</summary><p>Pode! No card <b>"Minha rotina de hoje"</b>, toque em <b>"Editar minha rotina"</b>. Mude os horários, apague ou adicione o que quiser. Vale pra todos os dias.</p></details>
+    <details class="fq"><summary>Pra que serve o PIN?</summary><p>É a sua senha de 4 números do desafio. Com ele você recupera tudo se trocar de celular, e ninguém consegue mexer nos seus números usando o seu e-mail. Crie em <b>"Comece aqui"</b> e anote num lugar seguro.</p></details>
+    <details class="fq"><summary>Como gero o card da minha conquista?</summary><p>Em <b>"Minhas conquistas 🏅"</b>, toque em <b>"Gerar meu card"</b> na conquista liberada. Depois toque em <b>Compartilhar</b> (ou <b>Baixar imagem</b>) e poste nos stories marcando o Shop Delas Pro 💜</p></details>
+    <details class="fq"><summary>Como funciona o ranking da semana?</summary><p>Ele soma só os pontos de segunda a domingo e <b>zera toda segunda</b>. Assim, quem começou depois também consegue chegar no top 3, que a Lore mostra na aula de sábado.</p></details>
+    <details class="fq"><summary>O que é a Temporada 2?</summary><p>Em janeiro de 2027 o desafio continua com uma nova temporada, <b>exclusiva pra quem está com a assinatura do Shop Delas Pro ativa</b>. Planta em dezembro, colhe em 2027 💜</p></details>
+    <details class="fq"><summary>A Lore vê o que eu escrevo em "Como foi hoje?"</summary><p>Vê sim, e é justamente pra isso: conte o que deu certo, o que travou e o que você precisa. Isso ajuda a Lore a preparar as aulas pensando em você 💜</p></details>
     <details class="fq"><summary>Ainda estou com dúvida</summary><p>Chama a Lore no WhatsApp do suporte 💜</p></details>
     </div></section>
   <h2 style="font-size:28px;margin:44px 0 6px">Mapa do mês</h2>
@@ -221,7 +238,7 @@ const metaDia=n=>work(n)&&metaMes()?metaMes()/nWork():0;
 const nLives=()=>Math.max(1,Math.min(6,Math.round(num(S.cfg.lives))||1));
 const metaVid=()=>Math.max(0,Math.round(num(S.cfg.videos)));
 const ticket=()=>num(S.cfg.ticket)||40;
-const gmvDay=d=>d.lives.reduce((s,l)=>s+num(l.v),0);
+const gmvDay=d=>d.lives.reduce((s,l)=>s+num(l.v),0)+num(d.gv);
 function score(n){
   const d=D(n),md=metaDia(n),mv=metaVid();let max=0,got=0;
   for(const r of S.rot){max+=5;if(d.done[r.id])got+=5}
@@ -273,9 +290,13 @@ function setup(){
    <label>Ticket médio dos seus produtos (R$)<input data-c="ticket" type="number" inputmode="decimal" min="1" value="${esc(c.ticket)}"></label>
    <label>Lives por dia<input data-c="lives" type="number" inputmode="numeric" min="1" max="6" value="${esc(c.lives)}"></label>
    <label>Vídeos por dia<input data-c="videos" type="number" inputmode="numeric" min="0" value="${esc(c.videos)}"></label>
+   <label>Crie um PIN de 4 números<input data-c="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(c.pin||'')}" placeholder="Ex.: 2580"><small class="note" style="display:block">Serve pra recuperar seus dados se trocar de celular. Anote e não esqueça!</small></label>
   </div>
   <label class="chk" style="margin-top:12px"><input type="checkbox" data-c="dom" ${c.dom?'checked':''}> Também trabalho aos domingos</label>
-  <div class="calc" id="calc"></div></details>`;
+  <div class="calc" id="calc"></div>
+  <details class="rec" style="margin-top:12px"><summary>Já participava e trocou de celular? Recuperar meus dados</summary>
+    <div class="form" style="margin-top:8px"><label>E-mail da Kiwify<input id="recE" type="email" inputmode="email" value="${esc(c.email||'')}"></label><label>Seu PIN<input id="recP" type="password" inputmode="numeric" maxlength="4"></label></div>
+    <div class="row2"><button class="btn" id="recBtn" type="button">Recuperar meus dados</button><span class="note" id="recMsg"></span></div></details></details>`;
   calc();
 }
 function calc(){const m=metaMes(),w=nWork(),md=m/w||0,ml=md/nLives();
@@ -297,6 +318,8 @@ function day(){
      <input class="hr" data-lh="${i}" value="${esc(l.h)}" placeholder="Horário, ex.: 20h">
      <input data-lv="${i}" type="number" inputmode="decimal" min="0" value="${esc(l.v)}" placeholder="Vendeu R$" aria-label="Quanto vendeu na live ${i+1}">
      <button class="ck${num(l.v)>0||l.feita?' on':''}" data-lf="${i}" aria-label="Live ${i+1} feita">${CK}</button></div>`).join('')}</div>
+   <div class="lv"><div><b>Vídeos</b><small>vendas por vídeo</small></div><span class="hr note" style="font-size:13px">o que vendeu fora das lives</span>
+     <input data-gv="1" type="number" inputmode="decimal" min="0" value="${esc(d.gv||'')}" placeholder="Vendeu R$" aria-label="Quanto vendeu por vídeo hoje"><span></span></div>
    <div class="row2"><button class="btn ghost" id="addLive" type="button">+ Mais uma live hoje</button>${d.lives.length>nl||(!work(cur)&&d.lives.length)?'<button class="btn ghost" id="rmLive" type="button">Remover a última</button>':''}</div>
    <div class="vid"><div><h3 style="margin:0">Vídeos postados hoje</h3><p class="note">${mv&&work(cur)?'Meta: '+mv+' por dia':'Sem meta hoje'}</p></div>
      <div class="cnt"><button class="ib" data-v="-1" aria-label="Menos um">−</button><output>${d.vid}${mv?'/'+mv:''}</output><button class="ib" data-v="1" aria-label="Mais um">+</button></div></div>`;
@@ -321,7 +344,7 @@ function checkin(){const t=Math.min(TODAY,30);let st=0;for(let n=t;n>=1;n--){if(
   let dots='';for(let n=Math.max(1,t-6);n<=t;n++)dots+=`<i class="${fed(n)?'on':''}${n===t?' hoje':''}" title="${n}/12">${n}</i>`;
   const ok=fed(t),msg=TODAY>30?'Desafio concluído. Que colheita! 💜':ok?(st>1?`🔥 ${st} dias seguidos alimentando. Volte amanhã pra manter o fogo aceso!`:'Check-in de hoje feito! Volte amanhã pra começar sua sequência 🔥'):(st?`Sua sequência de ${st} ${st>1?'dias':'dia'} está esperando por você. Alimente hoje pra não perder 🔥`:'Hoje você ainda não alimentou o desafio. 1 minutinho e seu dia está garantido.');
   $('checkin').innerHTML=`<div><b>${ok?'Hoje: plantado ✓':'Hoje: falta plantar'}</b><p>${msg}</p></div><div class="dots" aria-label="Últimos 7 dias">${dots}</div>${ok?'':'<button class="btn go" type="button" id="goHoje">Alimentar hoje</button>'}`}
-function render(){strip();day();cal();stats();checkin()}
+function render(){strip();day();cal();stats();checkin();if(typeof conquistas==='function'&&$('conq'))try{conquistas()}catch(e){}}
 let toastT;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
 function changed(){S.at=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}queue()}
 function pick(n){cur=n;try{history.replaceState(null,'','#dia-'+n)}catch(e){}render();const c=$('strip').querySelector(`[data-n="${n}"]`);c&&($('strip').scrollLeft=c.offsetLeft-$('strip').clientWidth/2+c.clientWidth/2)}
@@ -343,12 +366,13 @@ let lT;
 document.addEventListener('input',e=>{const t=e.target,ds=t.dataset||{};
   if(ds.c){S.cfg[ds.c]=t.type==='checkbox'?t.checked:t.value;changed();calc();if(ds.c==='meta'&&$('metaHint'))$('metaHint').textContent=metaMes()?'Sua meta: '+brl(metaMes())+' no mês':'Pode digitar 15 que eu entendo R$ 15 mil';clearTimeout(lT);lT=setTimeout(()=>{stats();strip();cal();const d=$('gmv');if(document.activeElement&&!d.contains(document.activeElement))day()},600);return}
   if(ds.lv!==undefined){const d=D(cur),l=d.lives[+ds.lv],md=metaDia(cur),before=gmvDay(d),wasL=num(l.v);l.v=t.value;changed();gfoot();clearTimeout(lT);lT=setTimeout(()=>{stats();strip();cal();const ml=md/nLives();if(md&&before<md&&gmvDay(d)>=md){const c=totals().per[cur].combo;toast('Meta do dia batida! +'+Math.min(500,100+50*(c-1))+' pts'+(c>1?' · combo x'+c+' 🔥':''))}else if(md&&num(l.v)>=ml&&wasL<ml)toast('Live '+(+ds.lv+1)+' bateu a meta! +25 pts')},700);return}
+  if(ds.gv!==undefined){const d=D(cur),md=metaDia(cur),before=gmvDay(d);d.gv=t.value;changed();gfoot();clearTimeout(lT);lT=setTimeout(()=>{stats();strip();cal();if(md&&before<md&&gmvDay(d)>=md)toast('Meta do dia batida! 💜')},700);return}
   if(ds.lh!==undefined){D(cur).lives[+ds.lh].h=t.value;changed();return}
   if(ds.et!==undefined){S.rot[+ds.et].t=t.value;changed();clearTimeout(lT);lT=setTimeout(()=>{S.rot.sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));day();},800);return}
   if(ds.ex!==undefined){S.rot[+ds.ex].x=t.value;changed();clearTimeout(lT);lT=setTimeout(day,800);return}
   if(t.id==='nota'){D(cur).nota=t.value;changed()}
 });
-document.addEventListener('change',e=>{const ds=e.target.dataset||{};if(ds.c==='meta'){const m=num(S.cfg.meta);if(m>0&&m<1000){S.cfg.meta=String(m*1000);changed();setup()}}if(ds.lv!==undefined||ds.c)render();if(ds.et!==undefined){edrot()}});
+document.addEventListener('change',e=>{const ds=e.target.dataset||{};if(ds.gv!==undefined)render();if(ds.c==='meta'){const m=num(S.cfg.meta);if(m>0&&m<1000){S.cfg.meta=String(m*1000);changed();setup()}}if(ds.lv!==undefined||ds.c)render();if(ds.et!==undefined){edrot()}});
 addEventListener('hashchange',()=>{const x=parseInt(location.hash.replace('#dia-',''),10);if(x>=1&&x<=31&&x!==cur)pick(x)});
 setup();edrot();render();
 setTimeout(()=>{const c=$('strip').querySelector(`[data-n="${cur}"]`);c&&($('strip').scrollLeft=c.offsetLeft-$('strip').clientWidth/2+c.clientWidth/2)},50);
@@ -356,30 +380,71 @@ setTimeout(()=>{const c=$('strip').querySelector(`[data-n="${cur}"]`);c&&($('str
 const SYNC_URL='https://script.google.com/macros/s/AKfycbwqpMD76A8pJSehkJPNwkXcaK0kCSwiy6gzva5K5DprJ0d7MS7hTYLbKV5xcPRyiyf3Cw/exec';
 let sT=null;
 function queue(){clearTimeout(sT);sT=setTimeout(send,3000)}
-function payload(){const t=totals(),dias={};
-  for(let n=1;n<=31;n++){const d=D(n),g=gmvDay(d),l=d.lives.filter(x=>num(x.v)>0||x.feita).length;if(g||l||d.vid)dias[String(n).padStart(2,'0')]=[Math.round(g),l,d.vid,t.per[n].p]}
-  return {email:S.cfg.email,nome:S.cfg.nome,arroba:S.cfg.arroba,meta:metaMes(),gmv:Math.round(t.g),lives:t.l,videos:t.v,pontos:t.pts,hit:t.hit,valid:t.valid,dias}}
+function estado(){const c=Object.assign({},S.cfg);delete c.pin;return {cfg:c,rot:S.rot,days:S.days,at:S.at}}
+function payload(){const t=totals(),dias={},notas={};let gv=0;
+  for(let n=1;n<=31;n++){const d=D(n),g=gmvDay(d),l=d.lives.filter(x=>num(x.v)>0||x.feita).length,k=String(n).padStart(2,'0');gv+=num(d.gv);if(g||l||d.vid||t.per[n].p)dias[k]=[Math.round(g),l,d.vid,t.per[n].p,Math.round(num(d.gv))];if(d.nota&&d.nota.trim())notas[k]=d.nota.trim().slice(0,500)}
+  return {email:S.cfg.email,nome:S.cfg.nome,arroba:S.cfg.arroba,meta:metaMes(),gmv:Math.round(t.g),lives:t.l,videos:t.v,pontos:t.pts,hit:t.hit,valid:t.valid,dias,notas,gmvVideos:Math.round(gv),pin:String(S.cfg.pin||'').replace(/\D/g,''),estado:estado()}}
 function send(beacon){
   const em=String(S.cfg.email||'').trim();
   if(!/^\S+@\S+\.\S+$/.test(em)){$('sync').textContent='Coloque seu e-mail da Kiwify no topo pra seus números irem pro painel da Lore';return}
   if(!/^https:\/\/script\.google\.com\//.test(SYNC_URL)){$('sync').textContent='Salvo neste aparelho';return}
   const body=JSON.stringify(payload());
   try{if(beacon&&navigator.sendBeacon){navigator.sendBeacon(SYNC_URL,new Blob([body],{type:'text/plain'}));return}
-    fetch(SYNC_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:true})
-    .then(()=>{clearTimeout(rkT);rkT=setTimeout(loadRank,4000);const h=new Date();$('sync').textContent='Enviado pro painel da Lore às '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')+' ✓'})
+    fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(r=>r.json()).catch(()=>fetch(SYNC_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>({ok:true})))
+    .then(j=>{if(j&&j.erro==='pin'){$('sync').textContent='⚠️ Esse e-mail já tem um PIN. Coloque o PIN certo em "Minhas metas · ajustar" pra seus números chegarem na Lore';return}clearTimeout(rkT);rkT=setTimeout(loadRank,4000);const h=new Date();$('sync').textContent='Enviado pro painel da Lore às '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')+' ✓'})
     .catch(()=>{$('sync').textContent='Sem internet agora: salvo no aparelho, envio quando voltar'})}catch(e){}}
 addEventListener('pagehide',()=>{if(sT){clearTimeout(sT);send(true)}});
 addEventListener('online',()=>queue());
 if(S.at)queue();else send();
-let rkT=null;
+let rkT=null,RK=null,rkMode='semana';
+function drawRank(){if(!RK)return;const src=rkMode==='semana'&&RK.semana?RK.semana:{top:RK.top,eu:RK.eu,total:RK.total};const L=src.top||[];
+  $('rk').innerHTML=L.length&&L.some(x=>x.p>0)?L.map(x=>`<li class="${x.eu?'me':''}"><span class="p">${x.pos}º</span><span><b>${esc(x.n)}${x.eu?' (você)':''}</b> <small>${esc(x.a)}</small></span><b>${Number(x.p).toLocaleString('pt-BR')} pts</b></li>`).join(''):'<li class="note">'+(rkMode==='semana'?'Ninguém pontuou essa semana ainda. Seja a primeira! 💜':'Ninguém no ranking ainda. Seja a primeira! 💜')+'</li>';
+  if(src.eu){$('meuPos').textContent=src.eu.pos+'º';$('meuTxt').textContent='de '+src.total+' alunas '+(rkMode==='semana'?'na semana':'no mês')}else{$('meuPos').textContent='–';$('meuTxt').textContent=S.cfg.email?'alimente hoje pra entrar':'coloque seu e-mail pra entrar'}
+  const w=$('rkWarn');if(RK.ativa===false&&S.cfg.email){w.hidden=false;w.textContent='⚠️ Não achamos esse e-mail numa assinatura ativa do Shop Delas Pro. Confira se é o mesmo da Kiwify: o ranking e a Temporada 2 são só pra assinantes ativas.'}else w.hidden=true}
 async function loadRank(){
   if(!/^https:\/\/script\.google\.com\//.test(SYNC_URL))return;
   try{const j=await (await fetch(SYNC_URL+'?r=1&e='+encodeURIComponent(String(S.cfg.email||'').trim().toLowerCase()))).json();
-    if(!j.ok)return;const L=j.top||[];
+    if(!j.ok)return;RK=j;drawRank();return;const L=j.top||[];
     $('rk').innerHTML=L.length?L.map(x=>`<li class="${x.eu?'me':''}"><span class="p">${x.pos}º</span><span><b>${esc(x.n)}${x.eu?' (você)':''}</b> <small>${esc(x.a)}</small></span><b>${Number(x.p).toLocaleString('pt-BR')} pts</b></li>`).join(''):'<li class="note">Ninguém no ranking ainda. Seja a primeira! 💜</li>';
     if(j.eu){$('meuPos').textContent=j.eu.pos+'º';$('meuTxt').textContent='de '+j.total+' alunas'}else{$('meuPos').textContent='–';$('meuTxt').textContent=S.cfg.email?'alimente hoje pra entrar':'coloque seu e-mail pra entrar'}
   }catch(e){}}
 loadRank();setInterval(loadRank,300000);
+function lvName(p){let n=LV[0][1];for(const[x,t]of LV)if(p>=x)n=t;return n}
+function conquistas(){const t=totals(),td=Math.min(TODAY,30),md=metaDia(td),d=D(td);let st=0;for(let n=td;n>=1;n--){if(fed(n))st++;else if(n!==td)break}
+  const nome=S.cfg.nome||'Eu',L=[
+   {ok:md&&gmvDay(d)>=md,t:'Bati minha meta do dia',e:'💜',d:'Bata a meta de GMV de hoje'},
+   {ok:st>=3,t:(st>=3?st:3)+' dias seguidos plantando',e:'🔥',d:'Alimente 3 dias seguidos'},
+   {ok:t.combo>=2,t:'Combo x'+Math.max(2,t.combo)+' de metas batidas',e:'⚡',d:'Bata a meta 2 dias seguidos'},
+   {ok:metaMes()&&t.g>=metaMes(),t:'Bati minha meta do mês!',e:'🏆',d:'Bata a sua meta de dezembro'},
+   {ok:t.pts>=500,t:'Nível '+lvName(Math.max(500,t.pts)),e:'🌟',d:'Chegue a 500 pontos'},
+   {ok:true,t:'Estou no Desafio 30 dias rumo a 2027',e:'🌱',d:''}];
+  $('conq').innerHTML=L.map((c,i)=>`<div class="cq${c.ok?'':' off'}"><b>${c.e} ${esc(c.t)}</b>${c.ok?`<button class="btn" type="button" data-cq="${i}">Gerar meu card</button>`:`<span class="note">${esc(c.d)}</span>`}</div>`).join('');CQ=L}
+let CQ=[];
+function wrap(ctx,txt,x,y,maxW,lh){const w=txt.split(' ');let line='',yy=y;for(const p of w){const tl=line?line+' '+p:p;if(ctx.measureText(tl).width>maxW&&line){ctx.fillText(line,x,yy);line=p;yy+=lh}else line=tl}ctx.fillText(line,x,yy);return yy}
+async function card(c){const cv=$('cv'),x=cv.getContext('2d');try{await document.fonts.load('800 80px Outfit')}catch(e){}
+  const g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,'#0b0910');g.addColorStop(.55,'#2a0f2b');g.addColorStop(1,'#4a1236');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+  const gl=x.createRadialGradient(900,300,10,900,300,700);gl.addColorStop(0,'rgba(236,72,153,.35)');gl.addColorStop(1,'rgba(236,72,153,0)');x.fillStyle=gl;x.fillRect(0,0,1080,1920);
+  const tg=x.createLinearGradient(90,0,990,0);tg.addColorStop(0,'#c4b5fd');tg.addColorStop(.5,'#f9a8d4');tg.addColorStop(1,'#fdba74');
+  x.textAlign='left';x.fillStyle=tg;x.font='800 44px Outfit, sans-serif';x.fillText('SHOP DELAS PRO',90,190);
+  x.fillStyle='#e9dff2';x.font='600 38px Manrope, sans-serif';x.fillText('Desafio 30 dias · rumo a 2027',90,250);
+  x.font='160px sans-serif';x.fillText(c.e,90,620);
+  x.fillStyle='#ffffff';x.font='800 108px Outfit, sans-serif';const yEnd=wrap(x,c.t,90,820,900,118);
+  x.fillStyle=tg;x.font='800 56px Outfit, sans-serif';x.fillText((S.cfg.nome||'')+(S.cfg.arroba?'  '+S.cfg.arroba:''),90,yEnd+130);
+  x.fillStyle='#ffffff';x.font='800 64px Outfit, sans-serif';wrap(x,'O plantio é uma escolha e a colheita é obrigatória 💜',90,1530,900,76);
+  x.fillStyle='#fdba74';x.font='700 40px Manrope, sans-serif';x.fillText('#DesafioShopDelasPro',90,1800);
+  $('modal').hidden=false;try{$('dlBtn').href=cv.toDataURL('image/png')}catch(e){}}
+function restore(){const e=String($('recE').value||'').trim().toLowerCase(),pn=String($('recP').value||'').replace(/\D/g,'');if(!e||pn.length!==4){$('recMsg').textContent='Coloque o e-mail e o PIN de 4 números';return}
+  $('recMsg').textContent='Buscando…';fetch(SYNC_URL+'?restore=1&e='+encodeURIComponent(e)+'&p='+pn).then(r=>r.json()).then(j=>{if(!j.ok||!j.estado||!j.estado.cfg){$('recMsg').textContent='Não encontrei. Confira o e-mail e o PIN.';return}
+    S={cfg:Object.assign({},j.estado.cfg,{pin:pn}),rot:j.estado.rot||S.rot,days:j.estado.days||{},at:Date.now()};try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}setup();edrot();render();conquistas();loadRank();toast('Dados recuperados! 💜')}).catch(()=>{$('recMsg').textContent='Sem internet agora. Tente de novo.'})}
+document.addEventListener('click',async e=>{
+  const tb=e.target.closest('[data-rk]');if(tb){rkMode=tb.dataset.rk;document.querySelectorAll('[data-rk]').forEach(b=>b.classList.toggle('on',b===tb));drawRank();return}
+  const cq=e.target.closest('[data-cq]');if(cq){card(CQ[+cq.dataset.cq]);return}
+  if(e.target.id==='closeM'||e.target.id==='modal'){$('modal').hidden=true;return}
+  if(e.target.id==='recBtn'){restore();return}
+  if(e.target.id==='shareBtn'){const cv=$('cv');try{const b=await new Promise(r=>cv.toBlob(r,'image/png'));const f=new File([b],'conquista-shopdelas.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:'#DesafioShopDelasPro 💜'})}else{$('dlBtn').click()}}catch(x){}}
+});
+conquistas();
 function lembrete(){
   const hm=($('lh').value||'21:00').split(':'),H=String(hm[0]).padStart(2,'0'),M=String(hm[1]||'00').padStart(2,'0');
   const now=new Date(),start=(now.getFullYear()===2026&&now.getMonth()===11)?now.getDate():1,dd=String(start).padStart(2,'0');

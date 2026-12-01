@@ -48,6 +48,7 @@ tr.row{cursor:pointer}tr.row:hover{background:color-mix(in srgb,var(--pink) 6%,t
 .pct{font:700 13px Manrope;white-space:nowrap}
 .tag{display:inline-block;font:700 12px Manrope;padding:3px 9px;border-radius:20px;background:color-mix(in srgb,var(--org) 18%,transparent);color:light-dark(#9a3412,#fdba74);white-space:nowrap}
 .grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:24px}
+.notas li{display:block}.notas b{display:block;font-family:Outfit}.notas p{margin:2px 0 0;font-size:14px;white-space:pre-wrap}
 .list{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}.list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .gate{max-width:480px;margin:40px auto}
 .status{font-size:13px;color:#cfc6dd;margin-top:10px}
@@ -79,9 +80,11 @@ tr.row{cursor:pointer}tr.row:hover{background:color-mix(in srgb,var(--pink) 6%,t
       <h2>Ranking das alunas</h2>
       <div class="tools"><input id="q" type="search" placeholder="Buscar por nome, @ ou e-mail" style="flex:1;min-width:200px">
         <select id="ord" aria-label="Ordenar"><option value="pct">% da meta</option><option value="gmv">GMV</option><option value="pontos">Pontos</option><option value="lives">Lives</option><option value="videos">Vídeos</option></select></div>
-      <div class="scroll"><table><thead><tr><th>#</th><th>Aluna</th><th class="hide-m">Meta</th><th>GMV</th><th>% da meta</th><th class="hide-m">Pontos</th><th class="hide-m">Lives</th><th class="hide-m">Vídeos</th><th class="hide-m">Atualizou</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>#</th><th>Aluna</th><th class="hide-m">Meta</th><th>GMV</th><th>% da meta</th><th class="hide-m">Pontos</th><th class="hide-m">Lives</th><th class="hide-m">Vídeos</th><th class="hide-m">GMV vídeo</th><th class="hide-m">Atualizou</th></tr></thead><tbody id="tb"></tbody></table></div>
       <p class="note">Toque numa aluna pra ver o gráfico dela no topo.</p>
     </section>
+    <section class="card" style="margin-top:24px;border-color:#f97316"><h2>⚠️ Risco de cancelar</h2><p class="note">Renovam nos próximos 7 dias e não alimentam o desafio há 3 dias ou mais (ou nunca começaram). Manda um áudio pra elas antes da renovação.</p><ul class="list" id="risco"></ul></section>
+    <section class="card" style="margin-top:24px"><h2>💬 O que elas estão dizendo</h2><p class="note">O que as alunas escreveram em "Como foi hoje?", das mais recentes pras mais antigas.</p><ul class="list notas" id="notas"></ul></section>
     <div class="grid2">
       <section class="card"><h2>Ainda não começaram</h2><p class="note" id="nzs"></p><ul class="list" id="nz"></ul></section>
       <section class="card"><h2>Sumidas há 2 dias ou mais</h2><p class="note">Mandaram dados, mas pararam de atualizar.</p><ul class="list" id="sm"></ul></section>
@@ -102,7 +105,7 @@ let DATA=null,sel=null;
 function rows(){
   const by=new Map((DATA.alunas||[]).map(a=>[String(a.email).toLowerCase(),a]));const seen=new Set(),out=[];
   for(const a of DATA.ativas||[]){if(seen.has(a.email))continue;seen.add(a.email);const d=by.get(a.email);
-    out.push({email:a.email,nome:(d&&d.nome)||a.nome,arroba:d?d.arroba:'',meta:d?(N(d.meta)>0&&N(d.meta)<1000?N(d.meta)*1000:N(d.meta)):0,gmv:d?N(d.gmv):0,pontos:d?N(d.pontos):0,lives:d?N(d.lives):0,videos:d?N(d.videos):0,hit:d?N(d.hit):0,at:d?d.atualizado:'',dias:d?d.dias||{}:{},on:!!d})}
+    out.push({inicio:a.inicio||'',notas:d?d.notas||{}:{},gv:d?N(d.gmvVideos):0,email:a.email,nome:(d&&d.nome)||a.nome,arroba:d?d.arroba:'',meta:d?(N(d.meta)>0&&N(d.meta)<1000?N(d.meta)*1000:N(d.meta)):0,gmv:d?N(d.gmv):0,pontos:d?N(d.pontos):0,lives:d?N(d.lives):0,videos:d?N(d.videos):0,hit:d?N(d.hit):0,at:d?d.atualizado:'',dias:d?d.dias||{}:{},on:!!d})}
   out.forEach(r=>r.pct=r.meta?r.gmv/r.meta*100:0);return out}
 function series(list){const s=[];let acc=0;for(let n=1;n<=31;n++){const k=String(n).padStart(2,'0');for(const r of list){const v=r.dias[k];if(v)acc+=N(v[0])}s.push(acc)}return s}
 function ago(iso){if(!iso)return'';const h=(Date.now()-new Date(iso))/36e5;if(isNaN(h))return'';return h<1?'agora há pouco':h<24?'há '+Math.round(h)+' h':'há '+Math.round(h/24)+' d'}
@@ -129,11 +132,18 @@ function render(){const R=rows(),on=R.filter(r=>r.on),gmv=on.reduce((t,r)=>t+r.g
    <div class="k"><small>Já bateram a meta do mês</small><b>${on.filter(r=>r.meta&&r.gmv>=r.meta).length}</b><small>${on.reduce((t,r)=>t+r.hit,0)} dias de meta batida</small></div>`;
   const q=$('q').value.trim().toLowerCase(),o=$('ord').value;
   const L=on.filter(r=>!q||(r.nome+' '+r.arroba+' '+r.email).toLowerCase().includes(q)).sort((a,b)=>b[o]-a[o]);
-  $('tb').innerHTML=L.length?L.map((r,i)=>`<tr class="row" data-e="${esc(r.email)}"${sel===r.email?' style="background:color-mix(in srgb,#ec4899 10%,transparent)"':''}><td class="pos">${i+1}</td><td class="who"><b>${esc(r.nome)}</b><small>${esc(r.arroba||r.email)}</small></td><td class="n hide-m">${brl(r.meta)}</td><td class="n"><b>${brl(r.gmv)}</b></td><td><div class="pbar"><i style="width:${Math.min(100,r.pct)}%"></i></div><span class="pct">${Math.round(r.pct)}%</span>${r.meta&&r.gmv>=r.meta?' <span class="tag">meta batida</span>':''}</td><td class="n hide-m">${r.pontos.toLocaleString('pt-BR')}</td><td class="n hide-m">${r.lives}</td><td class="n hide-m">${r.videos}</td><td class="hide-m" style="white-space:nowrap;color:var(--mute);font-size:13px">${esc(ago(r.at))}</td></tr>`).join(''):`<tr><td colspan="9" class="note">${on.length?'Ninguém com esse nome.':'Nenhuma aluna enviou dados ainda. Assim que elas começarem a usar o planner, aparecem aqui.'}</td></tr>`;
+  $('tb').innerHTML=L.length?L.map((r,i)=>`<tr class="row" data-e="${esc(r.email)}"${sel===r.email?' style="background:color-mix(in srgb,#ec4899 10%,transparent)"':''}><td class="pos">${i+1}</td><td class="who"><b>${esc(r.nome)}</b><small>${esc(r.arroba||r.email)}</small></td><td class="n hide-m">${brl(r.meta)}</td><td class="n"><b>${brl(r.gmv)}</b></td><td><div class="pbar"><i style="width:${Math.min(100,r.pct)}%"></i></div><span class="pct">${Math.round(r.pct)}%</span>${r.meta&&r.gmv>=r.meta?' <span class="tag">meta batida</span>':''}</td><td class="n hide-m">${r.pontos.toLocaleString('pt-BR')}</td><td class="n hide-m">${r.lives}</td><td class="n hide-m">${r.videos}</td><td class="n hide-m">${brl(r.gv)}</td><td class="hide-m" style="white-space:nowrap;color:var(--mute);font-size:13px">${esc(ago(r.at))}</td></tr>`).join(''):`<tr><td colspan="10" class="note">${on.length?'Ninguém com esse nome.':'Nenhuma aluna enviou dados ainda. Assim que elas começarem a usar o planner, aparecem aqui.'}</td></tr>`;
   const nz=R.filter(r=>!r.on);$('nzs').textContent=`${nz.length} alunas ativas que ainda não abriram o planner ou não colocaram o e-mail.`;
   $('nz').innerHTML=nz.map(r=>`<li><span>${esc(r.nome)}</span><span class="note">${esc(r.email)}</span></li>`).join('')||'<li class="note">Todas começaram!</li>';
   const sm=on.filter(r=>r.at&&(Date.now()-new Date(r.at))/36e5>=48);
   $('sm').innerHTML=sm.map(r=>`<li><span>${esc(r.nome)}</span><span class="note">${esc(ago(r.at))}</span></li>`).join('')||'<li class="note">Ninguém sumida. 💜</li>';
+  const now=new Date(),day=36e5*24;
+  const nextRen=s=>{const m=String(s||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(!m)return null;const dd=+m[1];let d=new Date(now.getFullYear(),now.getMonth(),Math.min(dd,28));if(dd>28){const last=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();d=new Date(now.getFullYear(),now.getMonth(),Math.min(dd,last))}
+    const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());if(d<t0)d=new Date(d.getFullYear(),d.getMonth()+1,Math.min(dd,new Date(d.getFullYear(),d.getMonth()+2,0).getDate()));return d};
+  const rk=R.map(r=>{const nr=nextRen(r.inicio);const dias=nr?Math.round((nr-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/day):null;const parada=!r.on||!r.at||(Date.now()-new Date(r.at))/day>=3;return {...r,nr,dias,parada}}).filter(r=>r.dias!=null&&r.dias<=7&&r.parada).sort((a,b)=>a.dias-b.dias);
+  $('risco').innerHTML=rk.map(r=>`<li><span><b>${esc(r.nome)}</b> <span class="note">${esc(r.arroba||r.email)}</span></span><span class="note" style="white-space:nowrap">${r.dias===0?'renova hoje':'renova em '+r.dias+(r.dias>1?' dias':' dia')} · ${r.on?esc(ago(r.at)):'nunca começou'}</span></li>`).join('')||'<li class="note">Ninguém em risco nos próximos 7 dias. 💜</li>';
+  const ns=[];for(const r of on)for(const[k,v]of Object.entries(r.notas||{}))ns.push({k,v,r});ns.sort((a,b)=>b.k.localeCompare(a.k));
+  $('notas').innerHTML=ns.slice(0,40).map(x=>`<li><b>${esc(x.r.nome)} · ${x.k}/12</b><p>${esc(x.v)}</p></li>`).join('')||'<li class="note">Nenhuma aluna escreveu ainda.</li>';
   draw()}
 async function load(){
   if(!/^https:\/\/script\.google\.com\//.test(API)){$('status').textContent='Falta colar o link do Apps Script neste painel.';return}

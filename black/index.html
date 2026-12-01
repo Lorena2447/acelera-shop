@@ -118,6 +118,15 @@ td.r,th.r{text-align:right}
 .lemb p{color:var(--mute);font-size:14px;margin:4px 0 10px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:var(--gold);color:#111;font:800 14px Manrope;padding:12px 18px;border-radius:30px;transition:transform .35s;z-index:9;box-shadow:0 8px 24px rgba(0,0,0,.5)}.toast.on{transform:translate(-50%,0)}
 .warn{border:1px solid #5a3a2f;background:#1d1310;color:#f0c9bb;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px}
+.fotoc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.fotop{width:96px;height:96px;border-radius:50%;padding:3px;background:conic-gradient(#fff3cf,#d6b46c,#6e5226,#d6b46c,#fff3cf);display:grid;place-items:center}
+.fotop img,.fotop span{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#17171a;font:500 40px Fraunces,serif;color:var(--gold2)}
+.cqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:16px}
+.cqb{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,#16140f,#111113 60%)}
+.cqb small{font:800 10px Manrope;letter-spacing:.18em;color:var(--gold)}.cqb b{font:500 20px Fraunces,serif;line-height:1.2}.cqb button{align-self:flex-start;margin-top:4px}.cqb.off{opacity:.45;background:var(--card)}
+.cqmodal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:20;padding:14px}.cqmodal[hidden]{display:none!important}
+.cqbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;width:min(420px,100%);max-height:96vh;overflow:auto}
+.cqbox canvas{width:100%;height:auto;border-radius:12px;display:block;max-height:62vh;object-fit:contain}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.lv{grid-template-columns:62px minmax(0,1fr) 44px}.lv .hr{display:none}.form,.f2{grid-template-columns:minmax(0,1fr)}.goal{grid-template-columns:minmax(0,1fr)}.mk{grid-template-columns:repeat(2,minmax(0,1fr))}.ed{grid-template-columns:92px minmax(0,1fr) 44px}.duel{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.hide-sm{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -143,6 +152,7 @@ td.r,th.r{text-align:right}
   <button type="button" data-tab="semana">Semana</button>
   <button type="button" data-tab="mes">Mês</button>
   <button type="button" data-tab="metas">Metas</button>
+  <button type="button" data-tab="conq">Conquistas</button>
   <button type="button" data-tab="ajuda">Dúvidas</button>
 </div></nav>
 <main><div class="wrap">
@@ -200,6 +210,20 @@ td.r,th.r{text-align:right}
     <div class="row2"><button class="btn" id="copy" type="button">Copiar meu resumo</button><span class="note" id="copyMsg"></span></div><textarea id="copyBox" hidden readonly style="margin-top:10px"></textarea></div>
 </section>
 
+<section class="view" id="v-conq" hidden>
+  <div class="eyebrow">Conquistas</div>
+  <h2 class="serif" style="font-size:clamp(26px,3.4vw,34px);margin:2px 0 4px;font-weight:500">Seus cards animados</h2>
+  <p class="note" style="margin-bottom:16px">Coloque a sua foto, gere o card da conquista e poste nos stories marcando a Lore.</p>
+  <div class="card fotoc"><div class="fotop" id="fotoPrev"></div><div><h3 style="margin:0 0 4px">Sua foto no card</h3><p class="note" style="margin:0 0 10px">De preferência um retrato com o rosto bem no centro. Ela fica só neste celular.</p>
+    <div class="row2" style="margin-top:0"><button class="btn" id="fotoBtn" type="button">Escolher minha foto</button><button class="btn ghost" id="fotoRm" type="button" hidden>Remover</button></div>
+    <input type="file" id="fotoIn" accept="image/*" hidden></div></div>
+  <div class="cqgrid" id="conqL"></div>
+</section>
+<div class="cqmodal" id="cqModal" hidden><div class="cqbox"><canvas id="cqCv" width="540" height="960" aria-label="Prévia do card"></canvas>
+  <div class="row2" style="justify-content:center"><button class="btn" id="cqVid" type="button">Vídeo pros stories</button><button class="btn ghost" id="cqGif" type="button">GIF</button><button class="btn ghost" id="cqClose" type="button">Fechar</button></div>
+  <p class="note" id="cqMsg" style="text-align:center;min-height:20px"></p><div class="row2" id="cqOut" style="justify-content:center;margin-top:4px"></div>
+  <p class="note" style="text-align:center;font-size:12px">Instagram: use o vídeo (GIF entra parado nos stories). WhatsApp: os dois funcionam.</p></div></div>
+
 <section class="view" id="v-ajuda" hidden>
   <div class="eyebrow">Dúvidas</div>
   <h2 class="serif" style="font-size:clamp(26px,3.4vw,34px);margin:2px 0 10px;font-weight:500">Como usar o seu plano</h2>
@@ -209,6 +233,7 @@ td.r,th.r{text-align:right}
   <details class="fq"><summary>Esqueci de preencher um dia</summary><p>Toque no dia na tira de datas (aba Hoje) ou no mapa do mês e preencha. Conta normalmente.</p></details>
   <details class="fq"><summary>Preciso salvar?</summary><p>Não. Salva sozinho e vai direto pro painel da Lore. Embaixo dos números do topo aparece o horário do último envio.</p></details>
   <details class="fq"><summary>Como ativo o lembrete diário?</summary><p>No topo da página, toque em <b>"🔔 Ativar lembrete diário no celular"</b>, escolha o horário e toque em <b>Android / Google Agenda</b> (depois em Salvar) ou <b>iPhone / outra agenda</b> (depois em "Adicionar tudo"). O celular toca todo dia até 31/12 lembrando de alimentar a sua meta.</p></details>
+  <details class="fq"><summary>Como gero o card animado da minha conquista?</summary><p>Na aba <b>Conquistas</b>, coloque a sua foto e toque em <b>"Gerar meu card"</b>. Pros stories do Instagram, use <b>"Vídeo pros stories"</b>. O GIF é ótimo pro WhatsApp. Depois é só compartilhar ou baixar.</p></details>
   <details class="fq"><summary>Troquei de celular</summary><p>Na aba <b>Metas</b>, abra "Recuperar meus dados", coloque o e-mail e o PIN. Tudo volta.</p></details>
   <details class="fq"><summary>Quem vê o meu faturamento?</summary><p>Só a Lore. No Duelo Black aparecem só nome, @ e pontos.</p></details>
   <details class="fq"><summary>Como coloco na tela do celular?</summary><p><b>Android:</b> menu ⋮ do Chrome → "Adicionar à tela inicial". <b>iPhone:</b> botão de compartilhar do Safari → "Adicionar à Tela de Início".</p></details>
@@ -385,7 +410,7 @@ function calc(){const m=metaMes(),w=nWork(),md=m/w||0,ml=md/nLives();let wks='';
   if(m){for(let k=1;k<=NW;k++){const mw=daysOf(k).reduce((s,n)=>s+metaDia(n),0);if(mw)wks+=`S${k}: <b>${brl(mw)}</b> · `}}
   $('calc').innerHTML=m?`<b>${w} dias de trabalho</b> (sem o Natal${S.cfg.dom?'':' e os domingos'}). Por dia <b>${brl(md)}</b> · por live <b>${brl(ml)}</b> · umas <b>${Math.ceil(ml/ticket())} vendas por live</b>.<br><span class="note">${wks.replace(/ · $/,'')}</span>`:'Coloque a meta e eu divido por semana, por dia e por live.'}
 
-function render(){head();if(tab==='hoje'){strip();day()}if(tab==='semana')semana();if(tab==='mes')mes()}
+function render(){head();if(tab==='hoje'){strip();day()}if(tab==='semana')semana();if(tab==='mes')mes();if(tab==='conq')conq()}
 function show(t){tab=t;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+t);
   if(t==='metas'){setup()}render();if(t==='hoje'){const c=$('strip').querySelector(`[data-n="${cur}"]`);c&&($('strip').scrollLeft=c.offsetLeft-$('strip').clientWidth/2+c.clientWidth/2)}}
 let toastT;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -459,6 +484,124 @@ function lembrete(){const hm=($('lh').value||'21:00').split(':'),H=String(hm[0])
   $('lgoogle').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(tit)+'&details='+encodeURIComponent(det)+'&dates='+st+'/'+en+'&ctz=America/Sao_Paulo&recur='+encodeURIComponent('RRULE:FREQ=DAILY;UNTIL=20261231T235959Z');
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Acelera Shop Black//PT','BEGIN:VEVENT','UID:acelera-black-'+st+'@acelerashop.online','DTSTAMP:20261201T000000Z','DTSTART:'+st,'DTEND:'+en,'RRULE:FREQ=DAILY;UNTIL=20261231T235959Z','SUMMARY:'+tit,'DESCRIPTION:'+det.replace(/[,;]/g,m=>'\\'+m),'URL:'+U,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tit,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   $('lics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics)}
+// ===== Conquistas: cards animados (GIF e vídeo) =====
+const KF=K+'-foto';let FOTO=null;
+function loadFoto(){try{const d=localStorage.getItem(KF);if(d){const im=new Image();im.onload=()=>{FOTO=im;conqHead()};im.src=d}}catch(e){}}
+function conqHead(){const el=$('fotoPrev');if(!el)return;el.innerHTML=FOTO?`<img src="${FOTO.src}" alt="Sua foto">`:`<span>${esc((S.cfg.nome||'?').trim().charAt(0).toUpperCase()||'?')}</span>`;$('fotoBtn').textContent=FOTO?'Trocar foto':'Escolher minha foto';$('fotoRm').hidden=!FOTO}
+function setFoto(file){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(im.width,im.height);c.width=c.height=520;const x=c.getContext('2d');x.drawImage(im,(im.width-s)/2,(im.height-s)/2*0.6,s,s,0,0,520,520);const d=c.toDataURL('image/jpeg',.86);try{localStorage.setItem(KF,d)}catch(e){}const f=new Image();f.onload=()=>{FOTO=f;conqHead();toast('Foto salva')};f.src=d};im.src=r.result};r.readAsDataURL(file)}
+function conqList(){const t=totals(),td=Math.min(TODAY,30),md=metaDia(td),d=D(td),m=metaMes();
+  let semOk=0,semPR=0;for(let w=1;w<=NW;w++){const ds=daysOf(w),mw=ds.reduce((a,n)=>a+metaDia(n),0),gw=ds.reduce((a,n)=>a+gmvDay(D(n)),0);if(mw&&gw>=mw)semOk=w;if(planDone(w)&&revDone(w))semPR=w}
+  const {lv}=lvOf(t.pts);
+  return [
+   {ok:md&&gmvDay(d)>=md,k:'META DO DIA',t:'Bati a minha meta do dia',d:'Bata a meta de GMV de hoje'},
+   {ok:t.streak>=3,k:'CONSTÂNCIA',t:(t.streak>=3?t.streak:3)+' dias seguidos executando',d:'Registre 3 dias seguidos'},
+   {ok:t.best>=2,k:'COMBO',t:'Combo x'+Math.max(2,t.best)+' de metas batidas',d:'Bata a meta 2 dias seguidos'},
+   {ok:!!semPR,k:'MÉTODO',t:'Semana planejada e revisada',d:'Faça o plano e a revisão de uma semana'},
+   {ok:!!semOk,k:'META DA SEMANA',t:'Bati a minha meta da semana '+(semOk||''),d:'Bata a meta de uma semana'},
+   {ok:m&&t.g>=m,k:'META DO MÊS',t:'Bati a minha meta de dezembro',d:'Bata a sua meta do mês'},
+   {ok:t.pts>=800,k:'NÍVEL',t:'Nível '+(t.pts>=800?lv:'Executora'),d:'Chegue a 800 pontos'},
+   {ok:true,k:'MEMBRO',t:'Estou no Acelera Shop Black',d:''}]}
+let CQB=[];
+function conq(){conqHead();CQB=conqList();$('conqL').innerHTML=CQB.map((c,i)=>`<div class="cqb${c.ok?'':' off'}"><small>${esc(c.k)}</small><b>${esc(c.t)}</b>${c.ok?`<button class="btn" type="button" data-cqb="${i}">Gerar meu card</button>`:`<span class="note">${esc(c.d)}</span>`}</div>`).join('')}
+
+// desenho de um quadro do card (t de 0 a 1, em loop)
+function sp(i){const s=Math.sin(i*127.1)*43758.5453;return s-Math.floor(s)}
+function drawCard(x,W,H,t,c){const k=W/1080,TAU=Math.PI*2,nome=S.cfg.nome||'',arr=S.cfg.arroba||'';
+  x.save();x.scale(k,k);const w=1080,h=1920;
+  x.fillStyle='#09090a';x.fillRect(0,0,w,h);
+  const gx=540+Math.sin(TAU*t)*120,g=x.createRadialGradient(gx,560,20,gx,560,900);g.addColorStop(0,'rgba(214,180,108,.30)');g.addColorStop(.45,'rgba(214,180,108,.07)');g.addColorStop(1,'rgba(214,180,108,0)');x.fillStyle=g;x.fillRect(0,0,w,h);
+  const g2=x.createRadialGradient(540,1950,10,540,1950,700);g2.addColorStop(0,'rgba(214,180,108,.16)');g2.addColorStop(1,'rgba(214,180,108,0)');x.fillStyle=g2;x.fillRect(0,0,w,h);
+  const gold=x.createLinearGradient(0,0,w,h);gold.addColorStop(0,'#f6e6b8');gold.addColorStop(.45,'#d6b46c');gold.addColorStop(1,'#8f6d33');
+  // moldura
+  x.strokeStyle='rgba(214,180,108,.55)';x.lineWidth=2;x.strokeRect(48,48,w-96,h-96);x.strokeStyle='rgba(214,180,108,.18)';x.strokeRect(62,62,w-124,h-124);
+  x.fillStyle=gold;[[48,48],[w-48,48],[48,h-48],[w-48,h-48]].forEach(([a,b])=>{x.save();x.translate(a,b);x.rotate(Math.PI/4);x.fillRect(-9,-9,18,18);x.restore()});
+  // marca
+  x.textAlign='center';x.fillStyle='#a9a395';x.font='800 30px Manrope, sans-serif';if('letterSpacing' in x)x.letterSpacing='12px';x.fillText('ACELERA SHOP',540-60,170);
+  x.strokeStyle='#b8954f';x.lineWidth=2;x.strokeRect(540+150,138,168,46);x.fillStyle=gold;x.fillText('BLACK',540+234+6,172);if('letterSpacing' in x)x.letterSpacing='0px';
+  // foto com anel girando
+  const cx=540,cy=640,R=230,rot=TAU*t;
+  const halo=x.createRadialGradient(cx,cy,R*.8,cx,cy,R*1.7);halo.addColorStop(0,'rgba(241,220,166,'+(.22+.1*Math.sin(TAU*t))+')');halo.addColorStop(1,'rgba(241,220,166,0)');x.fillStyle=halo;x.beginPath();x.arc(cx,cy,R*1.7,0,TAU);x.fill();
+  let ring;if(x.createConicGradient){ring=x.createConicGradient(rot,cx,cy);ring.addColorStop(0,'#fff3cf');ring.addColorStop(.18,'#d6b46c');ring.addColorStop(.5,'#6e5226');ring.addColorStop(.82,'#d6b46c');ring.addColorStop(1,'#fff3cf')}else ring=gold;
+  x.strokeStyle=ring;x.lineWidth=14;x.beginPath();x.arc(cx,cy,R+18,0,TAU);x.stroke();
+  x.strokeStyle='rgba(214,180,108,.35)';x.lineWidth=2;x.setLineDash([3,14]);x.lineDashOffset=-rot*60;x.beginPath();x.arc(cx,cy,R+48,0,TAU);x.stroke();x.setLineDash([]);
+  x.save();x.beginPath();x.arc(cx,cy,R,0,TAU);x.clip();
+  if(FOTO){x.drawImage(FOTO,cx-R,cy-R,R*2,R*2);const v=x.createLinearGradient(0,cy+R*.2,0,cy+R);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.35)');x.fillStyle=v;x.fillRect(cx-R,cy-R,R*2,R*2)}
+  else{x.fillStyle='#17171a';x.fillRect(cx-R,cy-R,R*2,R*2);x.fillStyle=gold;x.font='500 220px Fraunces, Georgia, serif';x.textBaseline='middle';x.fillText((nome.trim().charAt(0)||'B').toUpperCase(),cx,cy+10);x.textBaseline='alphabetic'}
+  x.restore();
+  // selo
+  const sy=cy+R+40;x.fillStyle='#0d0d0f';x.strokeStyle='#c9a45c';x.lineWidth=2;const sw=430;x.beginPath();x.roundRect?x.roundRect(cx-sw/2,sy-30,sw,62,31):x.rect(cx-sw/2,sy-30,sw,62);x.fill();x.stroke();
+  x.fillStyle=gold;x.font='800 25px Manrope, sans-serif';if('letterSpacing' in x)x.letterSpacing='6px';x.fillText(c.k,cx+3,sy+10);if('letterSpacing' in x)x.letterSpacing='0px';
+  // título
+  x.fillStyle='#f6f2e8';x.font='500 96px Fraunces, Georgia, serif';const words=c.t.split(' ');const wrapAt=mw=>{let L=[],ln='';for(const p of words){const tl=ln?ln+' '+p:p;if(x.measureText(tl).width>mw&&ln){L.push(ln);ln=p}else ln=tl}L.push(ln);return L};let lines=wrapAt(880);const nL=lines.length;for(let mw=860;mw>=420&&nL>1;mw-=20){const L=wrapAt(mw);if(L.length>nL)break;lines=L}
+  let y=sy+190;lines.slice(0,3).forEach(l=>{x.fillText(l,cx,y);y+=108});
+  // nome
+  x.fillStyle=gold;x.font='italic 500 62px Fraunces, Georgia, serif';x.fillText(nome,cx,y+60);
+  if(arr){x.fillStyle='#a9a395';x.font='600 36px Manrope, sans-serif';x.fillText(arr,cx,y+120)}
+  // rodapé
+  x.strokeStyle='rgba(214,180,108,.4)';x.lineWidth=2;x.beginPath();x.moveTo(380,1700);x.lineTo(700,1700);x.stroke();
+  x.fillStyle='#d8d1c0';x.font='600 34px Manrope, sans-serif';x.fillText('Dezembro 2026 · rumo a 2027',cx,1770);
+  x.fillStyle=gold;x.font='800 32px Manrope, sans-serif';x.fillText('#AceleraShopBlack',cx,1825);
+  // brilhos
+  for(let i=0;i<16;i++){const px=110+sp(i)*860,py=120+sp(i+40)*1680,a=Math.max(0,Math.sin(TAU*(t+sp(i+80)))),s=6+sp(i+9)*10;if(a<.05)continue;x.save();x.globalAlpha=a*.9;x.translate(px,py);x.fillStyle='#fff3cf';x.beginPath();x.moveTo(0,-s*2);x.quadraticCurveTo(0,0,s*2,0);x.quadraticCurveTo(0,0,0,s*2);x.quadraticCurveTo(0,0,-s*2,0);x.quadraticCurveTo(0,0,0,-s*2);x.fill();x.restore()}
+  // faixa de luz
+  const bx=-700+t*2500,sh=x.createLinearGradient(bx,0,bx+420,260);sh.addColorStop(0,'rgba(255,240,200,0)');sh.addColorStop(.5,'rgba(255,240,200,.13)');sh.addColorStop(1,'rgba(255,240,200,0)');x.fillStyle=sh;x.fillRect(0,0,w,h);
+  x.restore()}
+
+// codificador de GIF (paleta de 256 cores + LZW)
+function gifEncode(frames,w,h,pal,delay){const out=[];const b=v=>out.push(v&255),w16=v=>{b(v);b(v>>8)},str=s=>{for(const ch of s)b(ch.charCodeAt(0))};
+  str('GIF89a');w16(w);w16(h);b(0xF7);b(0);b(0);for(let i=0;i<768;i++)b(pal[i]);
+  b(0x21);b(0xFF);b(11);str('NETSCAPE2.0');b(3);b(1);w16(0);b(0);
+  const codes=new Int32Array(4096*256),stamp=new Int32Array(4096*256);let gen=0;
+  for(const idx of frames){b(0x21);b(0xF9);b(4);b(0);w16(delay);b(0);b(0);b(0x2C);w16(0);w16(0);w16(w);w16(h);b(0);b(8);
+    let blk=[],cur=0,sh=0;const flushB=()=>{if(blk.length){b(blk.length);for(const v of blk)b(v);blk=[]}};
+    const emit=(code,size)=>{cur|=code<<sh;sh+=size;while(sh>=8){blk.push(cur&255);cur>>>=8;sh-=8;if(blk.length===255)flushB()}};
+    let size=9,next=258;gen++;emit(256,size);let prefix=idx[0];
+    for(let i=1;i<idx.length;i++){const k=idx[i],key=(prefix<<8)|k;if(stamp[key]===gen){prefix=codes[key];continue}
+      emit(prefix,size);if(next===4096){emit(256,size);gen++;size=9;next=258}else{if(next>=(1<<size))size++;codes[key]=next++;stamp[key]=gen}prefix=k}
+    emit(prefix,size);emit(257,size);if(sh>0)blk.push(cur&255);flushB();b(0)}
+  b(0x3B);return new Uint8Array(out)}
+function buildPalette(datas){const pal=[];const add=(r,g,b)=>pal.push([r|0,g|0,b|0]);
+  const lerp=(a,b,t)=>a+(b-a)*t;
+  for(let i=0;i<80;i++){const t=i/79;add(lerp(9,214,t),lerp(9,180,t),lerp(10,108,t))}
+  for(let i=1;i<=28;i++){const t=i/28;add(lerp(214,255,t),lerp(180,243,t),lerp(108,207,t))}
+  for(let i=0;i<32;i++){const v=i*255/31;add(v,v,lerp(v,v*.96,.5))}
+  const cnt=new Uint32Array(32768);for(const d of datas)for(let i=0;i<d.length;i+=12)cnt[((d[i]>>3)<<10)|((d[i+1]>>3)<<5)|(d[i+2]>>3)]++;
+  const ord=[...cnt.keys()].filter(i=>cnt[i]>2).sort((a,b)=>cnt[b]-cnt[a]);
+  for(const c of ord){if(pal.length>=256)break;const r=((c>>10)&31)*8+4,g=((c>>5)&31)*8+4,b=(c&31)*8+4;if(pal.every(q=>(q[0]-r)**2+(q[1]-g)**2+(q[2]-b)**2>140))add(r,g,b)}
+  while(pal.length<256)add(0,0,0);const P=new Uint8Array(768);pal.forEach((q,i)=>{P[i*3]=q[0];P[i*3+1]=q[1];P[i*3+2]=q[2]});
+  const lut=new Uint8Array(32768);for(let c=0;c<32768;c++){const r=((c>>10)&31)*8+4,g=((c>>5)&31)*8+4,b=(c&31)*8+4;let best=0,bd=1e9;for(let j=0;j<256;j++){const dr=r-P[j*3],dg=g-P[j*3+1],db=b-P[j*3+2],dd=dr*dr*3+dg*dg*4+db*db*2;if(dd<bd){bd=dd;best=j}}lut[c]=best}
+  return {pal:P,lut}}
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v-7.5)*1.6);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function makeGif(c){const W=540,H=960,N=36,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d',{willReadFrequently:true});const datas=[];
+  for(let i=0;i<N;i++){drawCard(x,W,H,i/N,c);datas.push(x.getImageData(0,0,W,H).data);if(i%6===5){$('cqMsg').textContent='Montando o GIF… '+Math.round(i/N*50)+'%';await sleep(0)}}
+  const {pal,lut}=buildPalette(datas.filter((_,i)=>i%6===0));const frames=[];
+  const cl=v=>v<0?0:v>255?255:v;for(let f=0;f<N;f++){const d=datas[f],o=new Uint8Array(W*H);for(let y=0,p=0,q=0;y<H;y++)for(let xx=0;xx<W;xx++,p+=4,q++){const dv=BAYER[((y&3)<<2)|(xx&3)];o[q]=lut[((cl(d[p]+dv)>>3)<<10)|((cl(d[p+1]+dv)>>3)<<5)|(cl(d[p+2]+dv)>>3)]}frames.push(o);if(f%6===5){$('cqMsg').textContent='Montando o GIF… '+(50+Math.round(f/N*30))+'%';await sleep(0)}}
+  $('cqMsg').textContent='Montando o GIF… 90%';await sleep(0);return new Blob([gifEncode(frames,W,H,pal,6)],{type:'image/gif'})}
+async function makeVideo(c){const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const x=cv.getContext('2d');
+  const types=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'];const mt=window.MediaRecorder?types.find(t=>MediaRecorder.isTypeSupported(t)):null;if(!mt||!cv.captureStream)return null;
+  const st=cv.captureStream(30),rec=new MediaRecorder(st,{mimeType:mt,videoBitsPerSecond:6e6}),ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  const dur=5400,t0=performance.now();drawCard(x,1080,1920,0,c);rec.start();
+  await new Promise(res=>{const step=()=>{const el=performance.now()-t0;drawCard(x,1080,1920,(el/2200)%1,c);$('cqMsg').textContent='Gravando o vídeo… '+Math.min(99,Math.round(el/dur*100))+'%';if(el<dur)requestAnimationFrame(step);else res()};requestAnimationFrame(step)});
+  const done=new Promise(r=>rec.onstop=r);rec.stop();await done;st.getTracks().forEach(t=>t.stop());return new Blob(ch,{type:mt.split(';')[0]})}
+let CUR=null,prevRAF=null;
+function openCard(c){CUR=c;$('cqModal').hidden=false;$('cqMsg').textContent='';$('cqOut').innerHTML='';const cv=$('cqCv'),x=cv.getContext('2d'),t0=performance.now();
+  const loop=()=>{drawCard(x,cv.width,cv.height,((performance.now()-t0)/2200)%1,c);prevRAF=requestAnimationFrame(loop)};cancelAnimationFrame(prevRAF);(document.fonts?document.fonts.load('500 96px Fraunces'):Promise.resolve()).catch(()=>{}).then(loop)}
+function closeCard(){cancelAnimationFrame(prevRAF);$('cqModal').hidden=true}
+async function deliver(blob,name){const f=new File([blob],name,{type:blob.type});const url=URL.createObjectURL(blob);
+  $('cqOut').innerHTML=`<a class="btn ghost" href="${url}" download="${name}">Baixar ${name.endsWith('.gif')?'GIF':'vídeo'}</a>`+(navigator.canShare&&navigator.canShare({files:[f]})?'<button class="btn" type="button" id="cqShare">Compartilhar</button>':'');
+  const s=$('cqShare');if(s)s.onclick=async()=>{try{await navigator.share({files:[f],text:'#AceleraShopBlack'})}catch(e){}};$('cqMsg').textContent='Pronto!'}
+document.addEventListener('click',async e=>{
+  const g=e.target.closest('[data-cqb]');if(g){openCard(CQB[+g.dataset.cqb]);return}
+  if(e.target.id==='cqClose'||e.target.id==='cqModal'){closeCard();return}
+  if(e.target.id==='fotoBtn'){$('fotoIn').click();return}
+  if(e.target.id==='fotoRm'){FOTO=null;try{localStorage.removeItem(KF)}catch(x){}conqHead();return}
+  const nm=(S.cfg.nome||'aluna').split(' ')[0].toLowerCase().normalize('NFD').replace(/[^a-z]/g,'')||'aluna';
+  if(e.target.id==='cqGif'){e.target.disabled=true;try{const b=await makeGif(CUR);await deliver(b,'conquista-black-'+nm+'.gif')}catch(x){$('cqMsg').textContent='Não consegui gerar o GIF neste aparelho. Tente o vídeo.'}e.target.disabled=false;return}
+  if(e.target.id==='cqVid'){e.target.disabled=true;try{const b=await makeVideo(CUR);if(!b)$('cqMsg').textContent='Este navegador não grava vídeo. Use o GIF.';else await deliver(b,'conquista-black-'+nm+(b.type.includes('mp4')?'.mp4':'.webm'))}catch(x){$('cqMsg').textContent='Não consegui gravar. Tente o GIF.'}e.target.disabled=false;return}
+});
+document.addEventListener('change',e=>{if(e.target.id==='fotoIn'&&e.target.files[0])setFoto(e.target.files[0])});
+loadFoto();
 $('lh').addEventListener('input',lembrete);lembrete();
 edrot();
 show(metaMes()&&S.cfg.email?'hoje':'metas');

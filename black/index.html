@@ -147,6 +147,15 @@ td.r,th.r{text-align:right}
 .ei .ag{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}.ei .ag a{font:700 13px Manrope;color:var(--gold2);min-height:32px;display:inline-flex;align-items:center}
 .chip.encd b{color:var(--gold2)}.chip.encd::before{content:"";position:absolute;top:6px;left:6px;width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
 @media(max-width:700px){.encl{grid-template-columns:minmax(0,1fr)}}
+.devo{margin-top:12px;border:1px solid var(--gold3);border-radius:16px;padding:16px;background:linear-gradient(135deg,rgba(226,177,74,.16),rgba(15,23,34,.92) 55%)}
+.devo.novo{box-shadow:0 0 0 2px rgba(226,177,74,.55),0 0 34px rgba(226,177,74,.25)}
+.dvh{display:flex;gap:12px;align-items:center}
+.dva{position:relative;width:50px;height:50px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;background:#131C29;overflow:hidden;flex:none}.dva b{font:700 20px Unbounded;color:var(--gold2)}.dva img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dvh small,.dvm small{display:block;font:800 10px Manrope;letter-spacing:.18em;color:var(--gold)}
+.dvh strong{font:600 16px Unbounded,sans-serif}
+.dvt{white-space:pre-wrap;margin:12px 0 0;color:#DDE3EC;font-size:15px}
+.dvm{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:12px;background:rgba(7,13,20,.6);border:1px solid var(--line)}.dvm span{font-weight:700}
+.dvs{margin:10px 0 0;text-align:right;font:600 13px Manrope;color:var(--gold2)}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){header{padding-top:270px}.hero{width:100%;height:470px;background-position:center 18%;-webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 98%);mask-image:linear-gradient(to bottom,#000 45%,transparent 98%)}header h1{max-width:none}}
 @media(max-width:600px){.lv{grid-template-columns:62px minmax(0,1fr) 44px}.lv .hr{display:none}.form,.f2{grid-template-columns:minmax(0,1fr)}.goal{grid-template-columns:minmax(0,1fr)}.mk{grid-template-columns:repeat(2,minmax(0,1fr))}.ed{grid-template-columns:92px minmax(0,1fr) 44px}.duel{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.hide-sm{display:none}}
@@ -159,6 +168,7 @@ td.r,th.r{text-align:right}
   <h1 id="hi">Plano de execução · <em class="gold">rumo a 2027</em></h1>
   <p class="lead">Dezembro de 2026. Sua meta dividida por semana, por dia e por live. Planeje na segunda, execute todo dia, revise no domingo.</p>
   <div class="checkin" id="checkin"></div>
+  <div id="devo"></div>
   <details class="lemb" id="lemb"><summary>🔔 Ativar lembrete diário no celular</summary>
     <p>Todo dia, no horário que vc escolher, o celular toca lembrando de alimentar a sua meta. Vai até 31/12. Não precisa de WhatsApp.</p>
     <div class="row2" style="margin-top:0"><label for="lh" style="font-weight:700">Horário</label><input id="lh" type="time" value="21:00" style="width:auto"></div>
@@ -198,6 +208,7 @@ td.r,th.r{text-align:right}
   <h2 class="serif" style="font-size:clamp(26px,3.4vw,34px);margin:2px 0 4px;font-weight:500" id="wTitle"></h2>
   <p class="note" id="wSub"></p>
   <div class="wsel" id="wsel"></div>
+  <div id="wDev" style="margin-bottom:16px"></div>
   <div class="grid">
     <div style="display:grid;gap:16px">
       <div class="card" id="wNums"></div>
@@ -257,6 +268,7 @@ td.r,th.r{text-align:right}
   <details class="fq"><summary>Como ativo o lembrete diário?</summary><p>No topo da página, toque em <b>"🔔 Ativar lembrete diário no celular"</b>, escolha o horário e toque em <b>Android / Google Agenda</b> (depois em Salvar) ou <b>iPhone / outra agenda</b> (depois em "Adicionar tudo"). O celular toca todo dia até 31/12 lembrando de alimentar a sua meta.</p></details>
   <details class="fq"><summary>Como gero o card animado da minha conquista?</summary><p>Na aba <b>Conquistas</b>, coloque a sua foto e toque em <b>"Gerar meu card"</b>. Pros stories do Instagram, use <b>"Vídeo pros stories"</b>. O GIF é ótimo pro WhatsApp. Depois é só compartilhar ou baixar.</p></details>
   <details class="fq"><summary>Quando são os encontros ao vivo?</summary><p>São 2 encontros ao vivo com a Lore por mês. Em dezembro: <b>15/12</b> e <b>30/12</b>. No topo da página, em <b>"📅 Encontros ao vivo com a Lore"</b>, toque em <b>+ Google Agenda</b> ou <b>+ iPhone</b> pra salvar no celular. O horário e o link chegam no grupo.</p></details>
+  <details class="fq"><summary>O que é a devolutiva da Lore?</summary><p>Toda semana a Lore lê os seus números e a sua revisão e deixa uma devolutiva só pra você, com uma <b>missão da semana</b>. Ela aparece em destaque no topo do planner e na aba <b>Semana</b>. Cumpriu a missão? Toque no ✓ e ganhe <b>+100 pontos</b>.</p></details>
   <details class="fq"><summary>Troquei de celular</summary><p>Na aba <b>Metas</b>, abra "Recuperar meus dados", coloque o e-mail e o PIN. Tudo volta.</p></details>
   <details class="fq"><summary>Quem vê o meu faturamento?</summary><p>Só a Lore. No Duelo Black aparecem só nome, @ e pontos.</p></details>
   <details class="fq"><summary>Como coloco na tela do celular?</summary><p><b>Android:</b> menu ⋮ do Chrome → "Adicionar à tela inicial". <b>iPhone:</b> botão de compartilhar do Safari → "Adicionar à Tela de Início".</p></details>
@@ -275,6 +287,8 @@ const LV=[[0,'Start'],[800,'Executora'],[2000,'Consistente'],[4000,'Alta perform
 const ROT0=[['07:00','Acordar, sol e água'],['08:00','Gravar os vídeos do dia'],['10:00','Postar os vídeos'],['11:00','Análise de produtos e vitrine'],['14:00','Preparar a live'],['20:00','Live'],['22:30','Fechar números do dia'],['23:00','Celular longe e dormir']];
 let S={cfg:{email:'',nome:'',arroba:'',meta:'',ticket:'50',lives:'2',videos:'5',dom:false,pin:''},rot:ROT0.map((r,i)=>({id:'r'+i,t:r[0],x:r[1]})),days:{},wk:{},at:0};
 try{const r=JSON.parse(localStorage.getItem(K));if(r&&r.cfg){S=r;S.wk=S.wk||{}}}catch(e){}
+let DEV={},devSeen={};try{DEV=JSON.parse(localStorage.getItem(K+'-dev')||'{}');devSeen=JSON.parse(localStorage.getItem(K+'-devseen')||'{}')}catch(e){}
+const devOf=w=>DEV[w]&&((DEV[w].t||'').trim()||(DEV[w].m||'').trim())?DEV[w]:null;
 const key=n=>'2026-12-'+String(n).padStart(2,'0');
 const D=n=>{const d=S.days[key(n)]||(S.days[key(n)]={done:{},lives:[],vid:0,nota:''});return d};
 const num=v=>Math.max(0,Number(String(v??'').replace(',','.'))||0);
@@ -317,7 +331,7 @@ function totals(){let g=0,l=0,v=0,hit=0,pts=0,combo=0,best=0,ped=0,com=0,gv=0;co
       else if(n<TODAY)combo=0}
     if(work(n)&&metaVid()&&d.vid>=metaVid()){p+=30;it.push(['+30','Meta de vídeos'])}
     if(fed(n)){p+=10;it.push(['+10','Check-in do dia'])}
-    const w=weekOf(n);if(daysOf(w)[0]===n){if(planDone(w)){p+=50;it.push(['+50','Plano da semana'])}if(revDone(w)){p+=50;it.push(['+50','Revisão da semana'])}}
+    const w=weekOf(n);if(daysOf(w)[0]===n){const xw=S.wk[w];if(xw&&xw.missaoOk&&devOf(w)&&devOf(w).m){p+=100;it.push(['+100','Missão da Lore cumprida'])}if(planDone(w)){p+=50;it.push(['+50','Plano da semana'])}if(revDone(w)){p+=50;it.push(['+50','Revisão da semana'])}}
     if(sc.got)it.unshift(['+'+sc.got,'Rotina, lives e vídeos']);
     per[n]={p,it};pts+=p}
   let streak=0;const t=Math.min(TODAY,30);for(let n=t;n>=1;n--){if(fed(n))streak++;else if(n!==t)break}
@@ -335,7 +349,7 @@ function head(){const t=totals(),m=metaMes(),{lv,nx}=lvOf(t.pts);
   const td=Math.min(TODAY,30);let dots='';for(let n=Math.max(1,td-6);n<=td;n++)dots+=`<i class="${fed(n)?'on':''}${n===td?' hoje':''}">${n}</i>`;
   const ok=fed(td),w=weekOf(td),needPlan=!planDone(w),needRev=wdOf(td)===0&&!revDone(w);
   const msg=TODAY>30?'Dezembro concluído.':needRev?'Hoje é domingo: faça a revisão da semana na aba Semana.':needPlan?'Sua semana ainda não tem plano. Preencha na aba Semana.':ok?`${t.streak>1?t.streak+' dias seguidos. ':''}Dia registrado. Volte amanhã.`:'Você ainda não registrou o dia de hoje.';
-  $('checkin').innerHTML=`<div><b>${ok?'Hoje: registrado ✓':'Hoje: falta registrar'}</b><p>${msg}</p></div><div class="dots">${dots}</div>${needRev||needPlan?'<button class="btn" type="button" data-go="semana">Abrir a semana</button>':ok?'':'<button class="btn" type="button" data-go="hoje">Registrar hoje</button>'}`}
+  devHead();$('checkin').innerHTML=`<div><b>${ok?'Hoje: registrado ✓':'Hoje: falta registrar'}</b><p>${msg}</p></div><div class="dots">${dots}</div>${needRev||needPlan?'<button class="btn" type="button" data-go="semana">Abrir a semana</button>':ok?'':'<button class="btn" type="button" data-go="hoje">Registrar hoje</button>'}`}
 
 function strip(){let s='';for(let n=1;n<=31;n++){const sc=score(n);
   s+=`<button class="chip${n===TODAY?' today':''}${work(n)?'':' off'}${encDay(n)?' encd':''}" data-n="${n}" aria-current="${n===cur}"><span>${n===31?'Virada':WD[wdOf(n)]}</span><b>${n}</b><span class="f"><i style="width:${sc.pct}%"></i></span></button>`}
@@ -378,7 +392,7 @@ function semana(){const ds=daysOf(wSel),x=WK(wSel),a=ds[0],b=ds[ds.length-1];
   $('wTitle').textContent=`Semana ${wSel} · ${a} a ${b} de dezembro`;
   let mw=0,gw=0,lw=0,vw=0,pw=0,cw=0;const rows=ds.map(n=>{const d=D(n),md=metaDia(n),g=gmvDay(d);mw+=md;gw+=g;lw+=d.lives.filter(l=>num(l.v)>0||l.feita).length;vw+=d.vid;pw+=num(d.ped);cw+=num(d.com);
     const p=md?Math.round(g/md*100):null;return `<tr><td>${WD[wdOf(n)]} ${n}</td><td class="r">${md?brl(md):'<span class="note">folga</span>'}</td><td class="r n">${g?brl(g):'–'}</td><td class="r">${p==null?'':`<span class="pct ${pctCls(p)}">${p}%</span>`}</td><td class="r hide-sm">${d.lives.filter(l=>num(l.v)>0||l.feita).length||''}</td><td class="r hide-sm">${d.vid||''}</td><td class="r hide-sm">${num(d.ped)||''}</td></tr>`}).join('');
-  wsub();
+  wsub();$('wDev').innerHTML=devCard(wSel,false)||'<p class="note">A devolutiva da Lore desta semana aparece aqui, junto com a sua missão.</p>';if(devOf(wSel)&&devSeen[wSel]!==DEV[wSel].em){devSeen[wSel]=DEV[wSel].em;try{localStorage.setItem(K+'-devseen',JSON.stringify(devSeen))}catch(e){}}
   $('wTable').innerHTML=`<thead><tr><th>Dia</th><th class="r">Meta</th><th class="r">GMV</th><th class="r">%</th><th class="r hide-sm">Lives</th><th class="r hide-sm">Vídeos</th><th class="r hide-sm">Pedidos</th></tr></thead><tbody>${rows}</tbody>`;
   const pct=mw?Math.round(gw/mw*100):0,tk=pw?gw/pw:0;
   $('wNums').innerHTML=`<div class="eyebrow">Resultado da semana</div><div style="display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin-top:6px"><div class="big n">${brl(gw)}</div><span class="pct ${pctCls(pct)}" style="font-size:22px">${pct}%</span></div><div class="bar"><i style="width:${Math.min(100,pct)}%"></i></div><p class="note">${mw?(gw>=mw?'Meta da semana batida.':'Faltam '+brl(mw-gw)+' pra meta de '+brl(mw)):'Sem meta definida'}</p>
@@ -487,7 +501,7 @@ function send(beacon){const em=String(S.cfg.email||'').trim();
     fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(r=>r.json()).catch(()=>fetch(SYNC_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>({ok:true})))
     .then(j=>{const w=$('emWarn');if(j&&j.erro==='pin'){$('sync').textContent='⚠️ Esse e-mail já tem PIN. Coloque o PIN certo na aba Metas.';return}
       if(j&&j.erro==='nao_black'){$('sync').textContent='⚠️ Esse e-mail não está na lista do Black. Use o e-mail da compra na Kiwify.';if(w)w.innerHTML='<div class="warn">Esse e-mail não está na lista do Acelera Shop Black. Use o mesmo e-mail da compra na Kiwify.</div>';return}
-      if(w)w.innerHTML='';clearTimeout(rkT);rkT=setTimeout(loadRank,4000);const h=new Date();$('sync').textContent='Enviado pro painel da Lore às '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')+' ✓'})
+      if(w)w.innerHTML='';clearTimeout(rkT);rkT=setTimeout(()=>{loadRank();loadDev()},4000);const h=new Date();$('sync').textContent='Enviado pro painel da Lore às '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')+' ✓'})
     .catch(()=>{$('sync').textContent='Sem internet agora: salvo no aparelho, envio quando voltar'})}catch(e){}}
 addEventListener('pagehide',()=>{if(sT){clearTimeout(sT);send(true)}});
 addEventListener('online',()=>queue());
@@ -523,6 +537,7 @@ function conqList(){const t=totals(),td=Math.min(TODAY,30),md=metaDia(td),d=D(td
    {ok:!!semOk,k:'META DA SEMANA',t:'Bati a minha meta da semana '+(semOk||''),d:'Bata a meta de uma semana'},
    {ok:m&&t.g>=m,k:'META DO MÊS',t:'Bati a minha meta de dezembro',d:'Bata a sua meta do mês'},
    {ok:t.pts>=800,k:'NÍVEL',t:'Nível '+(t.pts>=800?lv:'Executora'),d:'Chegue a 800 pontos'},
+   {ok:Object.keys(S.wk).some(w=>S.wk[w].missaoOk&&devOf(w)&&devOf(w).m),k:'MENTORIA',t:'Cumpri a missão da minha mentora',d:'Cumpra uma missão da Lore'},
    {ok:true,k:'MEMBRO',t:'Estou no Acelera Shop Black',d:''}]}
 let CQB=[];
 function conq(){conqHead();CQB=conqList();$('conqL').innerHTML=CQB.map((c,i)=>`<div class="cqb${c.ok?'':' off'}"><small>${esc(c.k)}</small><b>${esc(c.t)}</b>${c.ok?`<button class="btn" type="button" data-cqb="${i}">Gerar meu card</button>`:`<span class="note">${esc(c.d)}</span>`}</div>`).join('')}
@@ -639,6 +654,21 @@ function encontros(){const td=TODAY,nx=ENC.find(e=>e.d>=td);
   $('enc').innerHTML=`<h3>📅 Encontros ao vivo com a Lore</h3><div class="encl">${ENC.map(e=>{const a=encAg(e),f=e.d-td,past=f<0,isN=e===nx;
     const quando=past?'Já aconteceu':f===0?'É hoje!':f===1?'É amanhã':'Faltam '+f+' dias';
     return `<div class="ei${isN?' next':''}${past?' past':''}"><div class="ed2"><b>${e.d}</b><small>DEZ</small></div><div><strong>${esc(e.t)}</strong><span>${WDL[wdOf(e.d)]} · ${e.h?e.h.replace(':','h'):'horário a confirmar'} · ${quando}</span>${past?'':`<div class="ag">${e.link&&f<=0?`<a href="${esc(e.link)}" target="_blank" rel="noopener">Entrar no encontro</a>`:''}<a href="${a.g}" target="_blank" rel="noopener">+ Google Agenda</a><a href="${a.ics}" download="encontro-black-${e.d}-12.ics">+ iPhone</a></div>`}</div></div>`}).join('')}</div>`}
+// ===== Devolutiva semanal da Lore =====
+function devCard(w,big){const d=devOf(w);if(!d)return '';const x=WK(w),novo=big&&devSeen[w]!==d.em,dt=new Date(d.em);
+  return `<div class="devo${novo?' novo':''}" data-dseen="${w}"><div class="dvh"><span class="dva"><b>L</b><img src="lore.jpg" alt="" onerror="this.remove()"></span><div><small>DEVOLUTIVA DA LORE · SEMANA ${w}</small><strong>${novo?'Nova devolutiva pra você 🦅':'Sua mentora leu a sua semana'}</strong></div></div>
+  ${(d.t||'').trim()?`<p class="dvt">${esc(d.t)}</p>`:''}
+  ${(d.m||'').trim()?`<div class="dvm"><button class="ck${x.missaoOk?' on':''}" type="button" data-mis="${w}" aria-label="Missão cumprida">${CK}</button><div><small>MISSÃO DA SEMANA · +100 PTS</small><span>${esc(d.m)}</span></div></div>`:''}
+  <p class="dvs">— Lore${isNaN(dt)?'':' · '+dt.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</p></div>`}
+function devHead(){const el=$('devo');if(!el)return;const w=weekOf(Math.min(TODAY,31));const ww=devOf(w)?w:devOf(w-1)?w-1:0;el.innerHTML=ww?devCard(ww,true):''}
+function markSeen(w){if(devOf(w)&&devSeen[w]!==DEV[w].em){devSeen[w]=DEV[w].em;try{localStorage.setItem(K+'-devseen',JSON.stringify(devSeen))}catch(e){}devHead()}}
+async function loadDev(){const em=String(S.cfg.email||'').trim().toLowerCase();if(!em)return;
+  try{const j=await (await fetch(SYNC_URL+'?grupo=black&dev=1&e='+encodeURIComponent(em)+'&p='+String(S.cfg.pin||'').replace(/\D/g,''))).json();
+    if(j.ok){const before=JSON.stringify(DEV);DEV=j.dev||{};try{localStorage.setItem(K+'-dev',JSON.stringify(DEV))}catch(e){}
+      if(before!==JSON.stringify(DEV)){render();const w=weekOf(Math.min(TODAY,31));if(devOf(w)&&devSeen[w]!==DEV[w].em)toast('A Lore deixou a sua devolutiva 🦅')}}}catch(e){}}
+document.addEventListener('click',e=>{const m=e.target.closest('[data-mis]');if(m){const w=+m.dataset.mis,x=WK(w);x.missaoOk=!x.missaoOk;markSeen(w);changed();render();if(x.missaoOk)toast('Missão cumprida · +100');return}
+  const dv=e.target.closest('[data-dseen]');if(dv)markSeen(+dv.dataset.dseen)});
+loadDev();setInterval(loadDev,300000);
 $('lh').addEventListener('input',lembrete);lembrete();encontros();
 edrot();
 show(metaMes()&&S.cfg.email?'hoje':'metas');

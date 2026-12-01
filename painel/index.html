@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0910">
+<title>Painel Shop Delas Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: painel da mentora, claro e direto
+   IDEA: placar da turma: a linha do GMV de todas subindo, e o ranking logo abaixo
+   PICTURE: o gráfico do GMV acumulado da turma contra a meta somada
+   COLOUR and TYPE: fundo claro, preto, roxo claro, rosa e laranja do Shop Delas Pro; Outfit + Manrope
+   LAYOUT: faixa preta com os números da turma, gráfico grande, ranking, quem sumiu */
+:root{color-scheme:light dark;--bg:light-dark(#faf7f5,#0f0c10);--card:light-dark(#fff,#1a1420);--ink:light-dark(#17121b,#f4eef6);
+--mute:light-dark(#6c6273,#a99eb2);--line:light-dark(#ece3ea,#2f2638);--pink:#db2777;--pur:#a78bfa;--org:#f97316;--blk:#0b0910}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Outfit,Manrope,sans-serif}
+.band{padding:clamp(22px,4vw,44px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--blk);color:#fff}
+.brand{font:800 14px Outfit;background:linear-gradient(90deg,#c4b5fd,#f9a8d4,#fdba74);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+header h1{font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin:6px 0 4px}
+header p{margin:0;color:#cfc6dd}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.k{background:rgba(236,72,153,.08);border:1px solid rgba(249,168,212,.22);border-radius:14px;padding:12px 14px}
+.k small{display:block;color:#bfb2d6;font-size:13px}.k b{font:800 clamp(22px,3vw,30px)/1.1 Outfit;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 4px;line-height:1.1}
+.note{color:var(--mute);font-size:14px;margin:4px 0 0}
+.fig{position:relative;min-height:320px;margin-top:10px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+input,select{font:16px Manrope;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+.btn{min-height:44px;padding:10px 16px;border-radius:12px;border:0;background:var(--pink);color:#fff;font:700 15px Manrope;cursor:pointer}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font:700 13px Manrope;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.row{cursor:pointer}tr.row:hover{background:color-mix(in srgb,var(--pink) 6%,transparent)}
+.pos{font:800 16px Outfit;color:var(--mute);width:36px}
+.who b{display:block}.who small{color:var(--mute)}
+.pbar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;min-width:90px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#a78bfa,#ec4899,#f97316)}
+.pct{font:700 13px Manrope;white-space:nowrap}
+.tag{display:inline-block;font:700 12px Manrope;padding:3px 9px;border-radius:20px;background:color-mix(in srgb,var(--org) 18%,transparent);color:light-dark(#9a3412,#fdba74);white-space:nowrap}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:24px}
+.list{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}.list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.gate{max-width:480px;margin:40px auto}
+.status{font-size:13px;color:#cfc6dd;margin-top:10px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.hide-m{display:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">SHOP DELAS PRO</div>
+  <h1>Desafio 30 dias: painel da Lore</h1>
+  <p>Só alunas com assinatura ativa. Atualiza sozinho a cada 2 minutos.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="status" id="status">Carregando…</div>
+</div></header>
+<main class="band"><div class="wrap">
+  <div class="card gate" id="gate" hidden>
+    <h2>Entrar no painel</h2><p class="note">Cole a chave do painel que o Claude te passou. Ela fica salva só neste navegador.</p>
+    <form id="gf" class="tools"><input id="gk" type="password" placeholder="Chave do painel" style="flex:1" autocomplete="off"><button class="btn">Entrar</button></form>
+  </div>
+  <div id="app" hidden>
+    <section class="card">
+      <h2 id="ct">GMV da turma em dezembro</h2>
+      <p class="note" id="cs"></p>
+      <div class="fig"><svg id="chart" role="img" aria-label="GMV acumulado da turma"></svg></div>
+      <div class="legend" id="lg"></div>
+    </section>
+    <section class="card" style="margin-top:24px">
+      <h2>Ranking das alunas</h2>
+      <div class="tools"><input id="q" type="search" placeholder="Buscar por nome, @ ou e-mail" style="flex:1;min-width:200px">
+        <select id="ord" aria-label="Ordenar"><option value="pct">% da meta</option><option value="gmv">GMV</option><option value="pontos">Pontos</option><option value="lives">Lives</option><option value="videos">Vídeos</option></select></div>
+      <div class="scroll"><table><thead><tr><th>#</th><th>Aluna</th><th class="hide-m">Meta</th><th>GMV</th><th>% da meta</th><th class="hide-m">Pontos</th><th class="hide-m">Lives</th><th class="hide-m">Vídeos</th><th class="hide-m">Atualizou</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <p class="note">Toque numa aluna pra ver o gráfico dela no topo.</p>
+    </section>
+    <div class="grid2">
+      <section class="card"><h2>Ainda não começaram</h2><p class="note" id="nzs"></p><ul class="list" id="nz"></ul></section>
+      <section class="card"><h2>Sumidas há 2 dias ou mais</h2><p class="note">Mandaram dados, mas pararam de atualizar.</p><ul class="list" id="sm"></ul></section>
+    </div>
+  </div>
+</div></main>
+<script>
+{
+const API='https://script.google.com/macros/s/AKfycbwqpMD76A8pJSehkJPNwkXcaK0kCSwiy6gzva5K5DprJ0d7MS7hTYLbKV5xcPRyiyf3Cw/exec';
+const KK='shopdelas-painel-chave';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const N=v=>Number(v)||0;
+let key='';try{key=localStorage.getItem(KK)||''}catch(e){}
+const hk=(location.hash.match(/k=([\w-]+)/)||[])[1];if(hk){key=hk;try{localStorage.setItem(KK,key)}catch(e){}history.replaceState(null,'',location.pathname)}
+let DATA=null,sel=null;
+function rows(){
+  const by=new Map((DATA.alunas||[]).map(a=>[String(a.email).toLowerCase(),a]));const seen=new Set(),out=[];
+  for(const a of DATA.ativas||[]){if(seen.has(a.email))continue;seen.add(a.email);const d=by.get(a.email);
+    out.push({email:a.email,nome:(d&&d.nome)||a.nome,arroba:d?d.arroba:'',meta:d?N(d.meta):0,gmv:d?N(d.gmv):0,pontos:d?N(d.pontos):0,lives:d?N(d.lives):0,videos:d?N(d.videos):0,hit:d?N(d.hit):0,at:d?d.atualizado:'',dias:d?d.dias||{}:{},on:!!d})}
+  out.forEach(r=>r.pct=r.meta?r.gmv/r.meta*100:0);return out}
+function series(list){const s=[];let acc=0;for(let n=1;n<=31;n++){const k=String(n).padStart(2,'0');for(const r of list){const v=r.dias[k];if(v)acc+=N(v[0])}s.push(acc)}return s}
+function ago(iso){if(!iso)return'';const h=(Date.now()-new Date(iso))/36e5;if(isNaN(h))return'';return h<1?'agora há pouco':h<24?'há '+Math.round(h)+' h':'há '+Math.round(h/24)+' d'}
+function draw(){const s=$('chart');if(!DATA)return;const W=s.clientWidth,H=s.clientHeight,R=rows();
+  const list=sel?R.filter(r=>r.email===sel):R.filter(r=>r.on);const ser=series(list),meta=list.reduce((t,r)=>t+r.meta,0);
+  const today=new Date(),lastDay=(today.getFullYear()===2026&&today.getMonth()===11)?today.getDate():(today<new Date(2026,11,1)?0:31);
+  const max=Math.max(meta,ser[30]||0,1)*1.08,pl=W<520?44:64,pr=16,pt=14,pb=30,x=d=>pl+(d-1)/30*(W-pl-pr),y=v=>pt+(1-v/max)*(H-pt-pb);
+  let g='';for(let i=0;i<=4;i++){const v=max/4*i;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v>=1000?Math.round(v/1000)+'k':Math.round(v)}</text>`}
+  for(const d of [1,8,15,22,30])g+=`<text x="${x(d)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${d}/12</text>`;
+  if(meta)g+=`<line x1="${x(1)}" y1="${y(0)}" x2="${x(30)}" y2="${y(meta)}" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 6"/>`;
+  const upto=Math.max(1,Math.min(31,lastDay||1));const pts=ser.slice(0,upto).map((v,i)=>`${x(i+1)},${y(v)}`).join(' ');
+  g+=`<defs><linearGradient id="lgd" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#ec4899"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs>`;
+  g+=`<polygon points="${x(1)},${y(0)} ${pts} ${x(upto)},${y(0)}" fill="#ec4899" opacity=".10"/><polyline points="${pts}" fill="none" stroke="url(#lgd)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const lv=ser[upto-1]||0;g+=`<circle cx="${x(upto)}" cy="${y(lv)}" r="5" fill="#db2777"/>`;
+  s.innerHTML=g;
+  const nm=sel?(list[0]&&list[0].nome):'';
+  $('ct').textContent=sel?`GMV de ${nm}`:'GMV da turma em dezembro';
+  $('cs').textContent=`${brl(lv)} até agora${meta?' de '+brl(meta)+' ('+Math.round(lv/meta*100)+'%)':''}${sel?' · toque de novo pra voltar à turma':''}`;
+  $('lg').innerHTML=`<span><i style="background:linear-gradient(90deg,#a78bfa,#ec4899,#f97316)"></i>GMV acumulado</span>${meta?'<span><i style="background:#a78bfa"></i>Ritmo pra bater a meta'+(sel?'':' somada')+'</span>':''}`}
+function render(){const R=rows(),on=R.filter(r=>r.on),gmv=on.reduce((t,r)=>t+r.gmv,0),meta=on.reduce((t,r)=>t+r.meta,0);
+  $('kpis').innerHTML=`<div class="k"><small>Alunas ativas</small><b>${R.length}</b><small>${on.length} participando</small></div>
+   <div class="k"><small>GMV da turma</small><b>${brl(gmv)}</b><small>${meta?Math.round(gmv/meta*100)+'% da meta somada':'sem metas ainda'}</small></div>
+   <div class="k"><small>Lives no mês</small><b>${on.reduce((t,r)=>t+r.lives,0)}</b><small>${on.reduce((t,r)=>t+r.videos,0)} vídeos</small></div>
+   <div class="k"><small>Já bateram a meta do mês</small><b>${on.filter(r=>r.meta&&r.gmv>=r.meta).length}</b><small>${on.reduce((t,r)=>t+r.hit,0)} dias de meta batida</small></div>`;
+  const q=$('q').value.trim().toLowerCase(),o=$('ord').value;
+  const L=on.filter(r=>!q||(r.nome+' '+r.arroba+' '+r.email).toLowerCase().includes(q)).sort((a,b)=>b[o]-a[o]);
+  $('tb').innerHTML=L.length?L.map((r,i)=>`<tr class="row" data-e="${esc(r.email)}"${sel===r.email?' style="background:color-mix(in srgb,#ec4899 10%,transparent)"':''}><td class="pos">${i+1}</td><td class="who"><b>${esc(r.nome)}</b><small>${esc(r.arroba||r.email)}</small></td><td class="n hide-m">${brl(r.meta)}</td><td class="n"><b>${brl(r.gmv)}</b></td><td><div class="pbar"><i style="width:${Math.min(100,r.pct)}%"></i></div><span class="pct">${Math.round(r.pct)}%</span>${r.meta&&r.gmv>=r.meta?' <span class="tag">meta batida</span>':''}</td><td class="n hide-m">${r.pontos.toLocaleString('pt-BR')}</td><td class="n hide-m">${r.lives}</td><td class="n hide-m">${r.videos}</td><td class="hide-m" style="white-space:nowrap;color:var(--mute);font-size:13px">${esc(ago(r.at))}</td></tr>`).join(''):`<tr><td colspan="9" class="note">${on.length?'Ninguém com esse nome.':'Nenhuma aluna enviou dados ainda. Assim que elas começarem a usar o planner, aparecem aqui.'}</td></tr>`;
+  const nz=R.filter(r=>!r.on);$('nzs').textContent=`${nz.length} alunas ativas que ainda não abriram o planner ou não colocaram o e-mail.`;
+  $('nz').innerHTML=nz.map(r=>`<li><span>${esc(r.nome)}</span><span class="note">${esc(r.email)}</span></li>`).join('')||'<li class="note">Todas começaram!</li>';
+  const sm=on.filter(r=>r.at&&(Date.now()-new Date(r.at))/36e5>=48);
+  $('sm').innerHTML=sm.map(r=>`<li><span>${esc(r.nome)}</span><span class="note">${esc(ago(r.at))}</span></li>`).join('')||'<li class="note">Ninguém sumida. 💜</li>';
+  draw()}
+async function load(){
+  if(!/^https:\/\/script\.google\.com\//.test(API)){$('status').textContent='Falta colar o link do Apps Script neste painel.';return}
+  if(!key){$('gate').hidden=false;$('app').hidden=true;$('status').textContent='';return}
+  try{const r=await fetch(API+'?k='+encodeURIComponent(key));const j=await r.json();
+    if(!j.ativas){try{localStorage.removeItem(KK)}catch(e){}key='';$('gate').hidden=false;$('app').hidden=true;$('status').textContent='Chave errada. Tente de novo.';return}
+    DATA=j;$('gate').hidden=true;$('app').hidden=false;render();const h=new Date();$('status').textContent='Atualizado às '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')}
+  catch(e){$('status').textContent='Não consegui buscar os dados agora. Tento de novo em 2 minutos.'}}
+$('gf').addEventListener('submit',e=>{e.preventDefault();key=$('gk').value.trim();try{localStorage.setItem(KK,key)}catch(x){}load()});
+$('q').addEventListener('input',()=>DATA&&render());$('ord').addEventListener('change',()=>DATA&&render());
+$('tb').addEventListener('click',e=>{const t=e.target.closest('[data-e]');if(!t)return;sel=sel===t.dataset.e?null:t.dataset.e;render();window.scrollTo({top:$('chart').getBoundingClientRect().top+scrollY-120,behavior:'smooth'})});
+document.querySelector('.fig').addEventListener('click',()=>{if(sel){sel=null;render()}});
+const ro=new ResizeObserver(draw);ro.observe($('chart'));
+load();setInterval(load,120000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="robots" content="noindex">
+<title>Painel Acelera Shop Black</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--card:#121214;--card2:#17171a;--ink:#f4f1ea;--mute:#9b978e;--line:#25252a;--gold:#d6b46c;--gold2:#f1dca6;--gold3:#9c7a3c;--ok:#7fc8a0;--bad:#e08a7a;--a:#d6b46c;--b:#cfd3dc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.01em;margin:0}
+.n{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+.gold{background:linear-gradient(100deg,var(--gold2),var(--gold) 45%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
+header{padding:26px 0 20px;border-bottom:1px solid var(--line);background:radial-gradient(1200px 400px at 85% -10%,rgba(214,180,108,.14),transparent 60%)}
+.brand{font:800 12px Manrope;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}.brand b{padding:4px 10px;border:1px solid var(--gold3);border-radius:4px;margin-left:8px}
+header h1{font-size:clamp(28px,4vw,42px);margin:12px 0 4px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.btn{min-height:42px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--gold2);font:800 13px Manrope;letter-spacing:.04em;cursor:pointer}
+.btn.pri{background:linear-gradient(100deg,var(--gold2),var(--gold));color:#111;border:0}
+.note{color:var(--mute);font-size:13px;margin:2px 0 0}
+.eyebrow{font:700 11px Manrope;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+main{padding:24px 0 60px;display:grid;gap:22px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.kpi{background:var(--card);padding:14px 16px}.kpi small{display:block;font:700 11px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}.kpi b{display:block;font-size:clamp(20px,2.4vw,28px);margin-top:4px;white-space:nowrap}.kpi span{font-size:12px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card>h2{font-size:24px;margin-bottom:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.dos{position:relative;overflow:hidden}
+.dos .who{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.dos h2{font-size:clamp(22px,2.6vw,30px)}
+.pill{font:700 11px Manrope;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:30px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.pill.ok{border-color:#2f5a44;color:var(--ok)}.pill.bad{border-color:#5a3a2f;color:var(--bad)}.pill.gold{border-color:var(--gold3);color:var(--gold2)}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin:16px 0}
+.hero svg{width:116px;height:116px}
+.hero .big{font-size:clamp(28px,3.6vw,38px);line-height:1}
+.bar{height:5px;background:#232327;border-radius:5px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold),var(--gold2))}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.m{background:var(--card2);padding:10px 12px}.m small{display:block;font:700 10px Manrope;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}.m b{font-size:18px}
+.alerts{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}.alerts li{font-size:13px;padding:8px 12px;border-radius:10px;background:#1a1512;border:1px solid #3a2e22;color:#ecd9b8}.alerts li.r{background:#1d1310;border-color:#5a3a2f;color:#f0c9bb}.alerts li.g{background:#101a14;border-color:#2f5a44;color:#bfe5cf}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.heat{display:grid;grid-template-columns:110px repeat(31,minmax(0,1fr));gap:3px;align-items:center;overflow-x:auto}
+.heat .h{font:700 9px Manrope;color:var(--mute);text-align:center}
+.heat .nm{font:700 13px Manrope;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heat .c{aspect-ratio:1;border-radius:4px;background:#1a1a1d;min-width:12px}
+.wsel{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px}.wsel button{min-height:38px;padding:6px 14px;border-radius:30px;border:1px solid var(--line);background:transparent;color:var(--mute);font:700 13px Manrope;cursor:pointer}.wsel button.on{border-color:var(--gold);color:var(--gold2);background:#1b1913}
+.wk h3{font-size:20px;margin-bottom:6px}
+.fld{margin-top:10px}.fld small{display:block;font:700 10px Manrope;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}.fld p{margin:2px 0 0;white-space:pre-wrap}
+.pr{display:flex;gap:8px;align-items:start;margin-top:4px}.pr i{flex:none;width:16px;height:16px;border-radius:50%;border:1px solid #3a3a40;margin-top:3px;font-style:normal;display:grid;place-items:center;font-size:10px}.pr i.on{background:var(--gold);border-color:var(--gold);color:#111}
+.feed{display:grid;gap:10px}.fi{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card2)}.fi .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.fi .h b{color:var(--ink)}.fi p{margin:6px 0 0;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:14px}th{font:700 10px Manrope;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}td{padding:9px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}td.r,th.r{text-align:right}
+.gate{max-width:460px;margin:80px auto;text-align:center}.gate input{width:100%;font:16px Manrope;color:var(--ink);background:#0d0d0f;border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0}
+@media(max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div><div class="brand">Acelera Shop<b class="gold">Black</b></div><h1>Painel da <em class="gold">Lore</em></h1><p class="note" id="upd">Carregando…</p></div>
+  <button class="btn" id="reload" type="button">Atualizar</button>
+</div></header>
+<div class="wrap"><main id="app"></main></div>
+<script>
+{
+const SYNC_URL='https://script.google.com/macros/s/AKfycbwqpMD76A8pJSehkJPNwkXcaK0kCSwiy6gzva5K5DprJ0d7MS7hTYLbKV5xcPRyiyf3Cw/exec';
+const KK='acelera-black-painel-k';
+const $=id=>document.getElementById(id);
+const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const wdOf=n=>new Date(2026,11,n).getDay();
+const W1=(new Date(2026,11,1).getDay()+6)%7,weekOf=n=>Math.floor((n-1+W1)/7)+1,NW=weekOf(31);
+const daysOf=w=>{const a=[];for(let n=1;n<=31;n++)if(weekOf(n)===w)a.push(n);return a};
+const now=new Date(),TODAY=(now.getFullYear()===2026&&now.getMonth()===11)?now.getDate():(now<new Date(2026,11,1)?1:31);
+const CORES=['#d6b46c','#cfd3dc'];
+let k='';const hk=(location.hash.match(/k=([^&]+)/)||[])[1];if(hk){k=decodeURIComponent(hk);try{localStorage.setItem(KK,k)}catch(e){}history.replaceState(null,'',location.pathname)}else{try{k=localStorage.getItem(KK)||''}catch(e){}}
+let DATA=null,wSel=weekOf(Math.min(TODAY,31));
+
+function gate(msg){$('upd').textContent='';$('app').innerHTML=`<div class="gate card"><h2>Acesso restrito</h2><p class="note">${msg||'Cole a chave do painel Black.'}</p><input id="kin" type="password" placeholder="Chave do painel"><button class="btn pri" id="kgo" type="button">Entrar</button></div>`}
+async function load(){if(!k){gate();return}$('upd').textContent='Carregando…';
+  try{const j=await (await fetch(SYNC_URL+'?grupo=black&k='+encodeURIComponent(k))).json();if(!j.alunas){gate('Chave inválida.');return}DATA=j;render()}catch(e){$('upd').textContent='Sem conexão. Tente atualizar.'}}
+
+function aluna(a,rec){const b=(rec&&rec.black)||{},dom=!!b.dom,meta=Number(rec&&rec.meta)||0;
+  const work=n=>n<=30&&n!==25&&(dom||wdOf(n)!==0);let nw=0;for(let n=1;n<=30;n++)if(work(n))nw++;
+  const md=n=>work(n)&&meta?meta/nw:0;const dias=(rec&&rec.dias)||{};const dd=n=>dias[String(n).padStart(2,'0')]||[0,0,0,0,0,0,0];
+  return {a,rec,b,meta,md,dd,work,nw,nome:(rec&&rec.nome)||a.nome,first:String((rec&&rec.nome)||a.nome).split(' ')[0]}}
+function lastActive(x){for(let n=Math.min(TODAY,31);n>=1;n--){const d=x.dd(n);if(d[0]||d[1]||d[2]||d[5])return n}return 0}
+
+function render(){
+  const recs=DATA.alunas||[],ativas=DATA.ativas||[];
+  const AL=ativas.map(a=>aluna(a,recs.find(r=>r.email===a.email)));
+  $('upd').textContent='Atualizado às '+new Date(DATA.agora).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · '+AL.filter(x=>x.rec).length+' de '+AL.length+' alunas no planner';
+  const sum=f=>AL.reduce((t,x)=>t+(x.rec?f(x):0),0);
+  const G=sum(x=>+x.rec.gmv),M=sum(x=>x.meta),C=sum(x=>+x.b.comissao||0),L=sum(x=>+x.rec.lives),P=sum(x=>+x.b.proj||0);
+  let h=`<div class="kpis"><div class="kpi"><small>GMV das alunas</small><b class="n gold">${brl(G)}</b><span>${M?Math.round(G/M*100)+'% de '+brl(M):'sem meta ainda'}</span></div>
+   <div class="kpi"><small>Projeção somada</small><b class="n">${P?brl(P):'–'}</b><span>no ritmo atual</span></div>
+   <div class="kpi"><small>Comissão</small><b class="n">${brl(C)}</b><span>no bolso delas</span></div>
+   <div class="kpi"><small>Lives no mês</small><b class="n">${L}</b><span>${sum(x=>+x.rec.videos)} vídeos</span></div>
+   <div class="kpi"><small>Dia</small><b class="n">${Math.min(TODAY,31)}/12</b><span>semana ${weekOf(Math.min(TODAY,31))} de ${NW}</span></div></div>`;
+  h+=`<div class="two">${AL.map((x,i)=>dossie(x,i)).join('')}</div>`;
+  h+=`<section class="card chart"><div class="eyebrow">Ritmo</div><h2>GMV acumulado × meta</h2>${chart(AL)}</section>`;
+  h+=`<section class="card"><div class="eyebrow">Constância</div><h2>Mapa de dezembro</h2><p class="note">Cada quadrado é um dia: quanto mais dourado, mais perto da meta do dia. Contorno = registrou algo mas não vendeu.</p>${heat(AL)}</section>`;
+  h+=`<section class="card"><div class="eyebrow">Planejamento</div><h2>Plano e revisão da semana</h2><div class="wsel">${Array.from({length:NW},(_,i)=>i+1).map(w=>{const q=daysOf(w);return `<button type="button" data-w="${w}" class="${w===wSel?'on':''}">S${w} · ${q[0]}–${q[q.length-1]}/12</button>`}).join('')}</div><div class="two">${AL.map((x,i)=>semana(x,i)).join('')}</div></section>`;
+  h+=`<section class="card"><div class="eyebrow">Diário de bordo</div><h2>O que elas estão dizendo</h2><div class="feed" style="margin-top:12px">${feed(AL)}</div></section>`;
+  $('app').innerHTML=h}
+
+function dossie(x,i){if(!x.rec)return `<section class="card dos"><div class="who"><div><div class="eyebrow">Aluna Black</div><h2>${esc(x.a.nome)}</h2><p class="note">${esc(x.a.email)} · comprou em ${esc(x.a.inicio)}</p></div><span class="pill bad">Não entrou</span></div><ul class="alerts"><li class="r">Ainda não abriu o planner Black. Link: pagina.acelerashop.online/black</li></ul></section>`;
+  const r=x.rec,b=x.b,g=+r.gmv||0,m=x.meta,pct=m?Math.min(100,g/m*100):0,C=2*Math.PI*50,la=lastActive(x),gap=Math.min(TODAY,30)-la;
+  let el=0,ide=0;for(let n=1;n<=Math.min(TODAY,30);n++){ide+=x.md(n);if(x.work(n))el++}
+  const ped=+b.pedidos||0,tk=ped?g/ped:0,gv=+r.gmvVideos||0,w=weekOf(Math.min(TODAY,31)),wk=(b.wk||{})[w]||{};
+  const al=[];
+  if(gap>=2)al.push(['r',`Sem registrar há ${gap} dias (último: ${la?la+'/12':'nunca'}).`]);
+  if(m&&ide&&g<ide*0.8)al.push(['r',`Abaixo do ritmo: deveria ter ${brl(ide)} até hoje, tem ${brl(g)}.`]);
+  else if(m&&ide&&g>=ide)al.push(['g',`Acima do ritmo: ${brl(g-ide)} à frente do esperado.`]);
+  if(!(wk.foco||'').trim())al.push(['',`Plano da semana ${w} ainda não preenchido.`]);
+  if(wdOf(Math.min(TODAY,31))===0&&!(wk.ok||'').trim())al.push(['',`Revisão da semana ${w} pendente (hoje é domingo).`]);
+  const st=gap<=0?['ok','Ativa hoje']:gap===1?['gold','Ativa ontem']:['bad',`Parada há ${gap} dias`];
+  return `<section class="card dos"><div class="who"><div><div class="eyebrow" style="color:${CORES[i%2]}">Aluna Black</div><h2>${esc(x.nome)}</h2><p class="note">${esc(r.arroba||'')} · ${esc(x.a.email)}</p></div><span class="pill ${st[0]}">${st[1]}</span></div>
+  <div class="hero"><svg viewBox="0 0 124 124"><circle cx="62" cy="62" r="50" fill="none" stroke="#232327" stroke-width="9"/><circle cx="62" cy="62" r="50" fill="none" stroke="${CORES[i%2]}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}" transform="rotate(-90 62 62)"/><text x="62" y="69" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="22" fill="#f4f1ea">${Math.round(pct)}%</text></svg>
+   <div><div class="big n">${brl(g)}</div><p class="note">${m?'meta '+brl(m)+' · faltam '+brl(Math.max(0,m-g)):'sem meta definida'}</p><div class="bar"><i style="width:${pct}%"></i></div><p class="note">Projeção: <b style="color:var(--ink)">${b.proj?brl(b.proj):'–'}</b>${m&&b.proj?(b.proj>=m?' · fecha a meta':' · '+Math.round(b.proj/m*100)+'% da meta'):''}</p></div></div>
+  <div class="mgrid">
+   <div class="m"><small>Meta batida</small><b class="n">${r.hit||0}/${x.nw}</b></div>
+   <div class="m"><small>Sequência</small><b class="n">${b.streak||0} ${b.streak===1?'dia':'dias'}</b></div>
+   <div class="m"><small>Pontos</small><b class="n">${Number(r.pontos||0).toLocaleString('pt-BR')}</b></div>
+   <div class="m"><small>Lives</small><b class="n">${r.lives||0}</b></div>
+   <div class="m"><small>Vídeos</small><b class="n">${r.videos||0}</b></div>
+   <div class="m"><small>Pedidos</small><b class="n">${ped}</b></div>
+   <div class="m"><small>Ticket real</small><b class="n">${tk?brl(tk):'–'}</b></div>
+   <div class="m"><small>Comissão</small><b class="n">${brl(b.comissao)}</b></div>
+   <div class="m"><small>GMV vídeo</small><b class="n">${g?Math.round(gv/g*100):0}%</b></div></div>
+  ${al.length?`<ul class="alerts">${al.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('')}</ul>`:''}
+  <p class="note" style="margin-top:10px">Meta por dia ${m?brl(m/x.nw):'–'} · ${b.livesDia||'–'} lives e ${b.videosDia??'–'} vídeos por dia · ticket planejado ${brl(b.ticket)}${b.dom?' · trabalha domingo':''}</p></section>`}
+
+function chart(AL){const W=900,H=300,P=44;const rows=AL.filter(x=>x.rec);if(!rows.length)return '<p class="note">Sem dados ainda.</p>';
+  let mx=1;rows.forEach(x=>{mx=Math.max(mx,x.meta,+x.rec.gmv||0)});mx*=1.08;const X=n=>P+(n-1)*(W-P-10)/30,Y=v=>H-26-(v/mx)*(H-46);
+  let s=[0,.25,.5,.75,1].map(k=>{const v=mx/1.08*k;return `<line x1="${P}" x2="${W-10}" y1="${Y(v)}" y2="${Y(v)}" stroke="#222226"/><text x="${P-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#7d7a72">${v>=1000?Math.round(v/1000)+'k':Math.round(v)}</text>`}).join('')+[1,7,14,21,28,31].map(n=>`<text x="${X(n)}" y="${H-6}" text-anchor="${n===31?'end':'middle'}" font-size="11" fill="#7d7a72">${n}/12</text>`).join('');
+  rows.forEach(x=>{const i=AL.indexOf(x),c=CORES[i%2];let ci=0,cr=0,id='',re='';for(let n=1;n<=31;n++){ci+=x.md(n);id+=(id?' L':'M')+X(n)+','+Y(ci);if(n<=TODAY){cr+=x.dd(n)[0];re+=(re?' L':'M')+X(n)+','+Y(cr)}}
+    if(x.meta)s+=`<path d="${id}" fill="none" stroke="${c}" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+    s+=`<path d="${re}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(Math.min(TODAY,31))}" cy="${Y(cr)}" r="5" fill="${c}"/>`});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="GMV acumulado das alunas comparado com a meta">${s}</svg><div class="legend">${rows.map(x=>{const c=CORES[AL.indexOf(x)%2];return `<span><i style="background:${c}"></i>${esc(x.first)} · real</span><span><i style="background:${c};opacity:.45"></i>${esc(x.first)} · ritmo da meta</span>`}).join('')}</div>`}
+
+function heat(AL){let s='<div></div>';for(let n=1;n<=31;n++)s+=`<div class="h">${n}<br>${WD[wdOf(n)][0]}</div>`;
+  AL.forEach(x=>{s+=`<div class="nm">${esc(x.first)}</div>`;for(let n=1;n<=31;n++){const d=x.dd(n),md=x.md(n),p=md?Math.min(1,d[0]/md):(d[0]?1:0),reg=d[1]||d[2]||d[3];
+    const bg=n>TODAY?'#141416':p>=1?'linear-gradient(135deg,#f1dca6,#c9a45c)':p>0?`rgba(214,180,108,${.15+p*.55})`:'#1a1a1d';
+    s+=`<div class="c" title="${n}/12 · ${brl(d[0])}${md?' de '+brl(md):''}" style="background:${bg};${reg&&!d[0]?'outline:1px solid #6b6553;outline-offset:-1px;':''}${x.work(n)?'':'opacity:.45'}"></div>`}});
+  return `<div class="heat" style="margin-top:12px">${s}</div>`}
+
+function semana(x,i){const ds=daysOf(wSel);if(!x.rec)return `<div class="card wk" style="background:var(--card2)"><h3>${esc(x.a.nome)}</h3><p class="note">Ainda não entrou.</p></div>`;
+  const wk=(x.b.wk||{})[wSel]||{};let mw=0,gw=0,lw=0,vw=0;ds.forEach(n=>{const d=x.dd(n);mw+=x.md(n);gw+=d[0];lw+=d[1];vw+=d[2]});
+  const p=mw?Math.round(gw/mw*100):0,f=(t,v)=>`<div class="fld"><small>${t}</small><p>${v&&String(v).trim()?esc(v):'<span class="note">não preenchido</span>'}</p></div>`;
+  const pr=(wk.p||[]).map((t,j)=>t&&t.trim()?`<div class="pr"><i class="${(wk.pk||[])[j]?'on':''}">${(wk.pk||[])[j]?'✓':''}</i><span>${esc(t)}</span></div>`:'').join('');
+  return `<div class="card wk" style="background:var(--card2)"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h3 style="color:${CORES[i%2]}">${esc(x.first)}</h3><span class="n">${brl(gw)} <span class="note">/ ${brl(mw)} · ${p}%</span></span></div>
+   <div class="bar"><i style="width:${Math.min(100,p)}%"></i></div><p class="note">${lw} lives · ${vw} vídeos na semana</p>
+   ${f('Foco da semana',wk.foco)}<div class="fld"><small>Prioridades</small>${pr||'<p class="note">não preenchido</p>'}</div>${f('Produtos foco',wk.prod)}${f('Possíveis travas',wk.trava)}
+   <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:4px">${f('Revisão · o que funcionou',wk.ok)}${f('Revisão · o que muda',wk.muda)}<div class="fld"><small>Nota da execução</small><p class="n gold" style="font-size:22px">${wk.nota!==undefined&&wk.nota!==''?esc(wk.nota)+'/10':'–'}</p></div></div></div>`}
+
+function feed(AL){const it=[];AL.forEach((x,i)=>{if(!x.rec)return;const notas=x.rec.notas||{},top=x.b.top||{};Object.keys(Object.assign({},notas,top)).forEach(k=>{const n=+k,d=x.dd(n);it.push({n,i,x,t:notas[k]||'',top:top[k]||'',g:d[0],ped:d[5]})})});
+  it.sort((a,b)=>b.n-a.n||a.i-b.i);
+  return it.length?it.slice(0,40).map(o=>`<div class="fi"><div class="h"><span><b style="color:${CORES[o.i%2]}">${esc(o.x.first)}</b> · ${WD[wdOf(o.n)]} ${o.n}/12</span><span>${brl(o.g)}${o.ped?' · '+o.ped+' pedidos':''}${o.top?' · top: '+esc(o.top):''}</span></div>${o.t?`<p>${esc(o.t)}</p>`:''}</div>`).join(''):'<p class="note">Nenhuma anotação ainda.</p>'}
+
+document.addEventListener('click',e=>{if(e.target.id==='reload'){load();return}
+  if(e.target.id==='kgo'){k=$('kin').value.trim();try{localStorage.setItem(KK,k)}catch(x){}load();return}
+  const w=e.target.closest('[data-w]');if(w&&DATA){wSel=+w.dataset.w;render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='kin')$('kgo').click()});
+load();setInterval(()=>{if(DATA&&!document.hidden)load()},300000);
+}
+</script>
+</body>
+</html>

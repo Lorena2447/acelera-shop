@@ -102,7 +102,7 @@ let DATA=null,sel=null;
 function rows(){
   const by=new Map((DATA.alunas||[]).map(a=>[String(a.email).toLowerCase(),a]));const seen=new Set(),out=[];
   for(const a of DATA.ativas||[]){if(seen.has(a.email))continue;seen.add(a.email);const d=by.get(a.email);
-    out.push({email:a.email,nome:(d&&d.nome)||a.nome,arroba:d?d.arroba:'',meta:d?N(d.meta):0,gmv:d?N(d.gmv):0,pontos:d?N(d.pontos):0,lives:d?N(d.lives):0,videos:d?N(d.videos):0,hit:d?N(d.hit):0,at:d?d.atualizado:'',dias:d?d.dias||{}:{},on:!!d})}
+    out.push({email:a.email,nome:(d&&d.nome)||a.nome,arroba:d?d.arroba:'',meta:d?(N(d.meta)>0&&N(d.meta)<1000?N(d.meta)*1000:N(d.meta)):0,gmv:d?N(d.gmv):0,pontos:d?N(d.pontos):0,lives:d?N(d.lives):0,videos:d?N(d.videos):0,hit:d?N(d.hit):0,at:d?d.atualizado:'',dias:d?d.dias||{}:{},on:!!d})}
   out.forEach(r=>r.pct=r.meta?r.gmv/r.meta*100:0);return out}
 function series(list){const s=[];let acc=0;for(let n=1;n<=31;n++){const k=String(n).padStart(2,'0');for(const r of list){const v=r.dias[k];if(v)acc+=N(v[0])}s.push(acc)}return s}
 function ago(iso){if(!iso)return'';const h=(Date.now()-new Date(iso))/36e5;if(isNaN(h))return'';return h<1?'agora há pouco':h<24?'há '+Math.round(h)+' h':'há '+Math.round(h/24)+' d'}

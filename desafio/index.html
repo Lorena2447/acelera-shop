@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0910">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Desafio Pro">
+<title>Desafio 30 dias Shop Delas Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: desafio de vendas, adulto e motivador, pras alunas do Shop Delas Pro
+   IDEA: um placar de live: meta no alto, cada live e cada vídeo enchendo a barra roxo-rosa-laranja
+   PICTURE: o card "Meu GMV de hoje" com as lives e a barra até a meta do dia
+   COLOUR and TYPE: fundo claro, preto, roxo claro, rosa e laranja do Shop Delas Pro; Outfit + Manrope
+   LAYOUT: faixa preta com placar, tira dos 30 dias, GMV em destaque, rotina ao lado, mapa do mês */
+:root{color-scheme:light dark;
+--bg:light-dark(#faf7f5,#0f0c10);--card:light-dark(#ffffff,#1a1424);--ink:light-dark(#15111c,#f3effa);
+--mute:light-dark(#6a6177,#a99dba);--line:light-dark(#e4dcef,#2f2541);--pur:light-dark(#be185d,#f9a8d4);--pur2:#a78bfa;--blk:#0b0910}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Outfit,Manrope,sans-serif}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--blk);color:#fff;padding-bottom:24px}
+.brand{font:800 14px Outfit;background:linear-gradient(90deg,#c4b5fd,#f9a8d4,#fdba74);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;margin-bottom:8px}
+header h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 6px;text-wrap:balance;font-weight:800}
+header p{margin:0;color:#cfc6dd;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.st{background:rgba(236,72,153,.08);border:1px solid rgba(249,168,212,.22);border-radius:14px;padding:12px 14px}
+.st small{display:block;color:#bfb2d6;font-size:13px}
+.st b{font-family:Outfit;font-size:clamp(22px,3vw,30px);line-height:1.1;white-space:nowrap}
+.meter{height:8px;border-radius:9px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}
+.meter i,.bar i{display:block;height:100%;background:linear-gradient(90deg,#a78bfa,#ec4899,#f97316);border-radius:9px;transition:width .5s}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px max(5vw,16px) 8px;background:var(--blk)}
+.chip{flex:none;scroll-snap-align:start;width:64px;min-height:72px;border-radius:14px;border:1px solid #2d2440;background:#15101f;color:#d9d0e8;font:600 13px Manrope;cursor:pointer;padding:8px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.chip b{font:700 20px Outfit;color:#fff}
+.chip .f{position:absolute;left:8px;right:8px;bottom:6px;height:4px;border-radius:4px;background:#2d2440;overflow:hidden}
+.chip .f i{display:block;height:100%;background:linear-gradient(90deg,#a78bfa,#ec4899,#f97316)}
+.chip.off{opacity:.6}
+.chip[aria-current=true]{background:#db2777;border-color:#db2777}.chip[aria-current=true] .f i{background:#fff}
+.chip.today::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#fdba74}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--pur2);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 4px;line-height:1.1}
+.card h3{font-size:18px;margin:0 0 10px}
+.note{color:var(--mute);font-size:14px;margin:4px 0 0}
+.dayhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.dayhead h2{font-size:clamp(26px,3.4vw,36px);line-height:1.05;margin:0}
+.tag{display:inline-block;font:700 13px Manrope;padding:5px 12px;border-radius:20px;background:#db2777;color:#fff}
+.goal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin:14px 0 18px}
+.goal svg{width:124px;height:124px}
+.goal .big{font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1}
+.bar{height:10px;border-radius:10px;background:var(--line);overflow:hidden;margin-top:8px}
+.lv{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.2fr) 44px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.lv b{font:700 16px Outfit}
+.lv small{display:block;color:var(--mute);font-size:12px}
+input,textarea{width:100%;font:16px Manrope;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+textarea{min-height:80px;resize:vertical}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 20px Outfit;cursor:pointer}
+.btn{min-height:44px;padding:10px 16px;border-radius:12px;border:0;background:#db2777;color:#fff;font:700 15px Manrope;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--pur);border:1px solid var(--line)}
+.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.vid{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.cnt{display:flex;align-items:center;gap:6px}.cnt output{font:700 20px Outfit;min-width:64px;text-align:center;white-space:nowrap}
+.rot{list-style:none;margin:0;padding:0}
+.ri{display:grid;grid-template-columns:62px minmax(0,1fr) 44px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.ri b{font:700 18px Outfit;white-space:nowrap}
+.ck{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:transparent;cursor:pointer;display:grid;place-items:center}
+.ck svg{width:22px;height:22px}
+.done .ck,.ck.on{background:#db2777;border-color:#db2777;color:#fff}
+.done span.t{text-decoration:line-through;text-decoration-color:var(--pur2);opacity:.7}
+.ed{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form label{font:700 14px Manrope;display:block}
+.form label input{margin-top:4px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:600}.chk input{width:22px;min-height:22px;height:22px}
+.calc{background:color-mix(in srgb,#db2777 10%,var(--card));border:1px solid color-mix(in srgb,#db2777 30%,var(--line));border-radius:14px;padding:14px;margin-top:14px}
+.calc b{font-family:Outfit}
+details>summary{cursor:pointer;font-weight:700;color:var(--pur);min-height:44px;display:flex;align-items:center}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;max-width:620px}
+.cal .h{font:700 13px Manrope;color:var(--mute);text-align:center}
+.cell{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Outfit;cursor:pointer;display:grid;place-items:center;position:relative}
+.cell small{position:absolute;bottom:4px;font:600 10px Manrope;opacity:.85;white-space:nowrap}
+.cell.sel{outline:3px solid var(--pur2);outline-offset:1px}
+.lvl{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.lvl span{font:600 13px Manrope;padding:5px 11px;border-radius:20px;border:1px solid var(--line);color:var(--mute)}
+.lvl span.on{background:var(--blk);color:#fff;border-color:#db2777}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:#db2777;color:#fff;font:700 15px Manrope;padding:12px 18px;border-radius:30px;transition:transform .35s;z-index:9;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.toast.on{transform:translate(-50%,0)}
+.pi{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.pi b{color:var(--pur);font-family:Outfit;white-space:nowrap}
+.sync{font-size:13px;color:#bfb2d6;margin-top:10px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.lv{grid-template-columns:56px minmax(0,1fr) 44px}.lv .hr{display:none}.form{grid-template-columns:minmax(0,1fr)}.goal{grid-template-columns:minmax(0,1fr)}.goal svg{width:104px;height:104px}.chip{width:58px}.ed{grid-template-columns:92px minmax(0,1fr) 44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">SHOP DELAS PRO</div>
+  <h1 id="hi">Desafio 30 dias: rumo a 2027</h1>
+  <p>Dezembro de 2026. Sua meta de GMV no TikTok Shop, dividida por dia e por live. Alimente todo dia: lives, vendas e vídeos.</p>
+  <div class="stats" id="stats"></div>
+  <div class="sync" id="sync">Salvo neste aparelho</div>
+</div></header>
+<nav class="strip" id="strip" aria-label="Dias do desafio"></nav>
+<main class="band"><div class="wrap">
+  <div class="card" id="setup" style="margin-bottom:24px"></div>
+  <div class="dayhead"><div><h2 id="dt"></h2><div class="note" id="dsub"></div></div><span class="tag" id="tag"></span></div>
+  <div class="grid">
+    <section class="card" id="gmv"></section>
+    <aside style="display:grid;gap:16px">
+      <div class="card"><h3>Minha rotina de hoje</h3><ul class="rot" id="rot"></ul>
+        <details id="edrot" style="margin-top:8px"><summary>Editar minha rotina</summary><div id="edl" style="margin-top:8px"></div><button class="btn ghost" id="addRot" type="button">+ Adicionar horário</button><p class="note">Vale pra todos os dias. Cada item marcado vale 5 pontos.</p></details>
+      </div>
+      <div class="card" id="ptsDay"></div>
+      <div class="card"><h3>Como foi hoje?</h3><textarea id="nota" placeholder="Qual produto vendeu mais, o que travou, o que vou mudar amanhã"></textarea></div>
+    </aside>
+  </div>
+  <h2 style="font-size:28px;margin:44px 0 6px">Mapa do mês</h2>
+  <p class="note" style="margin:0 0 14px">Cada dia mostra quanto da meta você bateu. Roxo cheio = meta batida. Toque num dia para abrir.</p>
+  <div class="cal" id="cal"></div>
+  <div class="card" style="margin-top:28px"><h3>Níveis do desafio</h3><div class="lvl" id="lvl"></div><p class="note">Quanto mais meta você bate, mais pontos ganha: live que bate a meta +25, meta de vídeos +30, meta do dia +100. Dias seguidos batendo a meta viram combo: +150, +200, +250… até +500 por dia. Passou de 150% da meta: +50 extra.</p>
+    <div class="row2"><button class="btn" id="copy" type="button">Copiar meu resumo pra mandar pra Lore</button><span class="note" id="copyMsg"></span></div>
+    <textarea id="copyBox" hidden readonly style="margin-top:10px"></textarea></div>
+</div></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const K='shopdelas-desafio-30-v1';
+const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],WDL=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const LV=[[0,'Começando'],[500,'Em movimento'],[1500,'Constante'],[3000,'Disciplinada'],[5000,'Imparável'],[8000,'2027 é meu']];
+const ROT0=[['07:00','Acordar e tomar sol'],['08:00','Gravar os vídeos do dia'],['10:00','Postar os vídeos'],['12:00','Almoço'],['14:00','Preparar a live'],['20:00','Live'],['23:00','Celular longe e dormir']];
+let S={cfg:{email:'',nome:'',arroba:'',meta:'',ticket:'40',lives:'2',videos:'5',dom:false},rot:ROT0.map((r,i)=>({id:'r'+i,t:r[0],x:r[1]})),days:{},at:0};
+try{const r=JSON.parse(localStorage.getItem(K));if(r&&r.cfg)S=r}catch(e){}
+const key=n=>'2026-12-'+String(n).padStart(2,'0');
+const D=n=>S.days[key(n)]||(S.days[key(n)]={done:{},lives:[],vid:0,nota:''});
+const num=v=>Math.max(0,Number(String(v||'').replace(',','.'))||0);
+const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const wdOf=n=>new Date(2026,11,n).getDay();
+const work=n=>n<=30&&n!==25&&(S.cfg.dom||wdOf(n)!==0);
+const nWork=()=>{let c=0;for(let n=1;n<=30;n++)if(work(n))c++;return c};
+const metaDia=n=>work(n)&&num(S.cfg.meta)?num(S.cfg.meta)/nWork():0;
+const nLives=()=>Math.max(1,Math.min(6,Math.round(num(S.cfg.lives))||1));
+const metaVid=()=>Math.max(0,Math.round(num(S.cfg.videos)));
+const ticket=()=>num(S.cfg.ticket)||40;
+const gmvDay=d=>d.lives.reduce((s,l)=>s+num(l.v),0);
+function score(n){
+  const d=D(n),md=metaDia(n),mv=metaVid();let max=0,got=0;
+  for(const r of S.rot){max+=5;if(d.done[r.id])got+=5}
+  if(work(n)){max+=15*nLives();got+=15*Math.min(nLives(),d.lives.filter(l=>num(l.v)>0||l.feita).length);
+    if(mv){max+=20;got+=20*Math.min(1,d.vid/mv)}
+    if(md){max+=40;got+=40*Math.min(1,gmvDay(d)/md)}}
+  else{got+=15*d.lives.filter(l=>num(l.v)>0).length}
+  return {got:Math.round(got),max:max||1,pct:Math.min(100,Math.round(got/(max||1)*100))};
+}
+const now=new Date(),TODAY=(now.getFullYear()===2026&&now.getMonth()===11)?now.getDate():(now<new Date(2026,11,1)?1:31);
+let cur=TODAY;const hh=parseInt((location.hash||'').replace('#dia-',''),10);if(hh>=1&&hh<=31)cur=hh;
+
+function totals(){let g=0,l=0,v=0,hit=0,valid=0,streak=0,pts=0,combo=0,best=0;const per={};
+  for(let n=1;n<=31;n++){const d=D(n),md=metaDia(n),gd=gmvDay(d),sc=score(n),it=[];let p=sc.got;
+    g+=gd;l+=d.lives.filter(x=>num(x.v)>0||x.feita).length;v+=d.vid;if(sc.pct>=70)valid++;
+    if(md){const ml=md/nLives();d.lives.forEach((x,i)=>{if(num(x.v)>=ml){p+=25;it.push(['+25','Live '+(i+1)+' bateu a meta'])}});
+      if(gd>=md){hit++;combo++;best=Math.max(best,combo);const b=Math.min(500,100+50*(combo-1));p+=b;it.push(['+'+b,combo>1?'Meta do dia · combo x'+combo+' 🔥':'Meta do dia batida'])
+        if(gd>=1.5*md){p+=50;it.push(['+50','Passou 150% da meta'])}}
+      else if(n<TODAY)combo=0}
+    if(work(n)&&metaVid()&&d.vid>=metaVid()){p+=30;it.push(['+30','Meta de vídeos batida'])}
+    if(sc.got)it.unshift(['+'+sc.got,'Rotina, lives e vídeos']);
+    per[n]={p,it,combo:md&&gd>=md?combo:0};pts+=p}
+  for(let n=Math.min(TODAY,31);n>=1;n--){if(score(n).pct>=70)streak++;else if(n!==TODAY)break}
+  return {g,l,v,hit,valid,streak,pts,per,combo,best}}
+let shownPts=null;
+function countUp(el,to){const from=shownPts==null?to:shownPts;shownPts=to;if(from===to){el.textContent=to.toLocaleString('pt-BR');return}
+  const t0=performance.now(),dur=900;const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e).toLocaleString('pt-BR');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function stats(){
+  const t=totals(),m=num(S.cfg.meta);
+  $('hi').textContent=S.cfg.nome?`${S.cfg.nome}, rumo a 2027`:'Desafio 30 dias: rumo a 2027';
+  $('stats').innerHTML=`<div class="st"><small>GMV de dezembro</small><b>${brl(t.g)}</b><div class="meter"><i style="width:${m?Math.min(100,t.g/m*100):0}%"></i></div><small>${m?'meta '+brl(m):'defina sua meta abaixo'}</small></div>
+  <div class="st"><small>Dias com meta batida</small><b>${t.hit}</b><small>de ${nWork()} dias de trabalho</small></div>
+  <div class="st"><small>Lives no mês</small><b>${t.l}</b><small>${t.v} vídeos postados</small></div>
+  <div class="st pts"><small>Meus pontos</small><b id="ptsN" style="color:#f9a8d4"></b><small id="lvN"></small></div>`;
+  let lv=LV[0][1],nx=null;for(const[x,n]of LV){if(t.pts>=x)lv=n;else if(nx==null)nx=[x,n]}
+  countUp($('ptsN'),t.pts);$('lvN').textContent=lv+(nx?' · faltam '+(nx[0]-t.pts).toLocaleString('pt-BR')+' pra '+nx[1]:'');
+  $('lvl').innerHTML=LV.map(([x,n])=>`<span class="${t.pts>=x?'on':''}">${esc(n)} · ${x.toLocaleString('pt-BR')} pts</span>`).join('');
+  const pd=t.per[cur];if($('ptsDay'))$('ptsDay').innerHTML=`<div class="m"><b>Pontos de hoje</b><b class="big" style="font-size:26px;color:var(--pur)">+${pd.p}</b></div>`+(pd.it.length?pd.it.map(([a,b])=>`<div class="pi"><span>${esc(b)}</span><b>${a}</b></div>`).join(''):'<p class="note">Marque a rotina e coloque suas vendas pra começar a pontuar.</p>');
+}
+function setup(){
+  const c=S.cfg,m=num(c.meta),w=nWork(),md=m/w||0,ml=md/nLives(),open=!m;
+  $('setup').innerHTML=`<details ${open||!S.cfg.email?'open':''}><summary>${m?'Minhas metas: '+brl(m)+' em dezembro · ajustar':'Comece aqui: defina sua meta do mês'}</summary>
+  <div class="form" style="margin-top:10px">
+   <label>Seu e-mail da Kiwify<input data-c="email" type="email" inputmode="email" autocomplete="email" value="${esc(c.email||'')}" placeholder="o mesmo da sua assinatura"></label>
+   <label>Seu nome<input data-c="nome" value="${esc(c.nome)}" placeholder="Ex.: Ana"></label>
+   <label>Seu @ do TikTok<input data-c="arroba" value="${esc(c.arroba)}" placeholder="@seuperfil"></label>
+   <label>Meta de GMV do mês (R$)<input data-c="meta" type="number" inputmode="decimal" min="0" value="${esc(c.meta)}" placeholder="Ex.: 15000"></label>
+   <label>Ticket médio dos seus produtos (R$)<input data-c="ticket" type="number" inputmode="decimal" min="1" value="${esc(c.ticket)}"></label>
+   <label>Lives por dia<input data-c="lives" type="number" inputmode="numeric" min="1" max="6" value="${esc(c.lives)}"></label>
+   <label>Vídeos por dia<input data-c="videos" type="number" inputmode="numeric" min="0" value="${esc(c.videos)}"></label>
+  </div>
+  <label class="chk" style="margin-top:12px"><input type="checkbox" data-c="dom" ${c.dom?'checked':''}> Também trabalho aos domingos</label>
+  <div class="calc" id="calc"></div></details>`;
+  calc();
+}
+function calc(){const m=num(S.cfg.meta),w=nWork(),md=m/w||0,ml=md/nLives();
+  $('calc').innerHTML=m?`São <b>${w} dias de trabalho</b> em dezembro (sem o Natal${S.cfg.dom?'':' e sem os domingos'}).<br>Sua meta por dia: <b>${brl(md)}</b> · por live: <b>${brl(ml)}</b> · umas <b>${Math.ceil(ml/ticket())} vendas por live</b>.`:'Coloque sua meta do mês e eu divido por dia e por live pra você.'}
+function strip(){let s='';for(let n=1;n<=31;n++){const sc=score(n);
+  s+=`<button class="chip${n===TODAY?' today':''}${work(n)?'':' off'}" data-n="${n}" aria-current="${n===cur}"><span>${n===31?'Virada':WD[wdOf(n)]}</span><b>${n}</b><span class="f"><i style="width:${sc.pct}%"></i></span></button>`}
+  $('strip').innerHTML=s}
+function day(){
+  const d=D(cur),md=metaDia(cur),sc=score(cur),g=gmvDay(d),nl=nLives(),mv=metaVid();
+  while(work(cur)&&d.lives.length<nl)d.lives.push({h:'',v:''});
+  $('dt').textContent=cur===31?'31 de dezembro: virada':`${WDL[wdOf(cur)]}, ${cur} de dezembro`;
+  $('dsub').textContent=cur===31?'Fora do desafio: o que vender é extra':work(cur)?`Dia ${cur} de 30 · ${sc.pct}% cumprido · ${sc.got} pontos`:cur===25?'Natal: folga. O que vender é extra':'Domingo de folga. O que vender é extra';
+  $('tag').textContent=md&&g>=md?'Meta batida!':sc.pct>=70?'Dia válido':cur===TODAY?'Hoje':sc.got?'Em andamento':'Por fazer';
+  const pct=md?Math.min(100,g/md*100):0,C=2*Math.PI*50;
+  $('gmv').innerHTML=`<h2>Meu GMV de hoje</h2><p class="note">${md?`Meta do dia ${brl(md)} · ${nl} ${nl>1?'lives':'live'} de ${brl(md/nl)}`:num(S.cfg.meta)?'Sem meta hoje: tudo que vender é extra.':'Defina sua meta no topo pra ver quanto vender por dia.'}</p>
+   <div class="goal"><svg viewBox="0 0 124 124"><circle cx="62" cy="62" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="ringc" cx="62" cy="62" r="50" fill="none" stroke="#ec4899" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}" transform="rotate(-90 62 62)" style="transition:stroke-dashoffset .6s"/><text id="ringt" x="62" y="68" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="24" fill="var(--ink)">${Math.round(pct)}%</text></svg>
+   <div><div class="big" id="gt">${brl(g)}</div><p class="note" id="gf"></p><div class="bar"><i id="gb" style="width:${pct}%"></i></div></div></div>
+   <div id="lvs">${d.lives.map((l,i)=>`<div class="lv"><div><b>Live ${i+1}</b>${md&&i<nl?`<small>meta ${brl(md/nl)}</small>`:'<small>extra</small>'}</div>
+     <input class="hr" data-lh="${i}" value="${esc(l.h)}" placeholder="Horário, ex.: 20h">
+     <input data-lv="${i}" type="number" inputmode="decimal" min="0" value="${esc(l.v)}" placeholder="Vendeu R$" aria-label="Quanto vendeu na live ${i+1}">
+     <button class="ck${num(l.v)>0||l.feita?' on':''}" data-lf="${i}" aria-label="Live ${i+1} feita">${CK}</button></div>`).join('')}</div>
+   <div class="row2"><button class="btn ghost" id="addLive" type="button">+ Mais uma live hoje</button>${d.lives.length>nl||(!work(cur)&&d.lives.length)?'<button class="btn ghost" id="rmLive" type="button">Remover a última</button>':''}</div>
+   <div class="vid"><div><h3 style="margin:0">Vídeos postados hoje</h3><p class="note">${mv&&work(cur)?'Meta: '+mv+' por dia':'Sem meta hoje'}</p></div>
+     <div class="cnt"><button class="ib" data-v="-1" aria-label="Menos um">−</button><output>${d.vid}${mv?'/'+mv:''}</output><button class="ib" data-v="1" aria-label="Mais um">+</button></div></div>`;
+  gfoot();
+  $('rot').innerHTML=S.rot.length?S.rot.map(r=>`<li class="ri${d.done[r.id]?' done':''}"><b>${esc(r.t)}</b><span class="t">${esc(r.x)}</span><button class="ck" data-r="${r.id}" aria-label="Marcar ${esc(r.x)}">${CK}</button></li>`).join(''):'<li class="note">Adicione os horários da sua rotina em "Editar minha rotina".</li>';
+  $('nota').value=d.nota||'';
+}
+function gfoot(){const d=D(cur),md=metaDia(cur),g=gmvDay(d),pct=md?Math.min(100,g/md*100):0,C=2*Math.PI*50;
+  if($('gt'))$('gt').textContent=brl(g);
+  if($('gf'))$('gf').textContent=md?(g>=md?'Meta do dia batida! 💜':'Faltam '+brl(md-g)+' · umas '+Math.ceil((md-g)/ticket())+' vendas'):'Vendido hoje';
+  if($('gb'))$('gb').style.width=pct+'%';
+  const rc=$('ringc');if(rc)rc.setAttribute('stroke-dashoffset',C*(1-pct/100));const rt=$('ringt');if(rt)rt.textContent=Math.round(pct)+'%';
+}
+function edrot(){$('edl').innerHTML=S.rot.map((r,i)=>`<div class="ed"><input type="time" data-et="${i}" value="${esc(r.t)}" aria-label="Horário"><input data-ex="${i}" value="${esc(r.x)}" aria-label="Atividade"><button class="ib" data-del="${i}" aria-label="Remover">×</button></div>`).join('')}
+function cal(){let s=WD.map(w=>`<div class="h">${w}</div>`).join('')+'<div></div><div></div>';
+  for(let n=1;n<=31;n++){const md=metaDia(n),g=gmvDay(D(n)),p=md?Math.min(100,Math.round(g/md*100)):0,full=md&&g>=md;
+    const bg=full?'#db2777':p?`color-mix(in srgb,#db2777 ${15+p*0.5}%,var(--card))`:'var(--card)';
+    s+=`<button class="cell${n===cur?' sel':''}" data-n="${n}" style="background:${bg};${full?'color:#fff;border-color:#db2777':''}${work(n)?'':';opacity:.55'}">${n}<small>${g?brl(g):''}</small></button>`}
+  $('cal').innerHTML=s}
+function render(){strip();day();cal();stats()}
+let toastT;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
+function changed(){S.at=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}queue()}
+function pick(n){cur=n;try{history.replaceState(null,'','#dia-'+n)}catch(e){}render();const c=$('strip').querySelector(`[data-n="${n}"]`);c&&c.scrollIntoView({inline:'center',block:'nearest'})}
+document.addEventListener('click',async e=>{
+  const c=e.target.closest('[data-n]');if(c){pick(+c.dataset.n);if(c.classList.contains('cell'))window.scrollTo({top:0,behavior:'smooth'});return}
+  const r=e.target.closest('[data-r]');if(r){const d=D(cur);d.done[r.dataset.r]=!d.done[r.dataset.r];changed();render();return}
+  const lf=e.target.closest('[data-lf]');if(lf){const l=D(cur).lives[+lf.dataset.lf];l.feita=!l.feita;changed();render();if(l.feita)toast('Live feita! Agora coloca quanto vendeu');return}
+  const v=e.target.closest('[data-v]');if(v){const d=D(cur);d.vid=Math.max(0,d.vid+Number(v.dataset.v));changed();render();if(metaVid()&&d.vid===metaVid()&&v.dataset.v==='1')toast('Meta de vídeos batida! +30 pts');return}
+  if(e.target.id==='addLive'){D(cur).lives.push({h:'',v:''});changed();render();return}
+  if(e.target.id==='rmLive'){D(cur).lives.pop();changed();render();return}
+  if(e.target.id==='addRot'){S.rot.push({id:'r'+Date.now(),t:'',x:''});changed();edrot();render();return}
+  const del=e.target.closest('[data-del]');if(del){S.rot.splice(+del.dataset.del,1);changed();edrot();render();return}
+  if(e.target.id==='copy'){const t=totals(),m=num(S.cfg.meta),d=D(cur);
+    const txt=`Desafio 30 dias Shop Delas Pro\n${S.cfg.nome||'Aluna'} ${S.cfg.arroba||''}\nMeta de dezembro: ${brl(m)}\nGMV até agora: ${brl(t.g)} (${m?Math.round(t.g/m*100):0}% da meta)\nDias com meta batida: ${t.hit} de ${nWork()}\nLives no mês: ${t.l} · vídeos: ${t.v}\nSequência: ${t.streak} dias\nHoje (${cur}/12): ${brl(gmvDay(d))} em ${d.lives.filter(l=>num(l.v)>0).length} lives e ${d.vid} vídeos`;
+    try{await navigator.clipboard.writeText(txt);$('copyMsg').textContent='Copiado! Cola no WhatsApp.'}catch(err){const b=$('copyBox');b.hidden=false;b.value=txt;b.select();$('copyMsg').textContent='Seleciona o texto abaixo e copia.'}}
+});
+let lT;
+document.addEventListener('input',e=>{const t=e.target,ds=t.dataset||{};
+  if(ds.c){S.cfg[ds.c]=t.type==='checkbox'?t.checked:t.value;changed();calc();clearTimeout(lT);lT=setTimeout(()=>{stats();strip();cal();const d=$('gmv');if(document.activeElement&&!d.contains(document.activeElement))day()},600);return}
+  if(ds.lv!==undefined){const d=D(cur),l=d.lives[+ds.lv],md=metaDia(cur),before=gmvDay(d),wasL=num(l.v);l.v=t.value;changed();gfoot();clearTimeout(lT);lT=setTimeout(()=>{stats();strip();cal();const ml=md/nLives();if(md&&before<md&&gmvDay(d)>=md){const c=totals().per[cur].combo;toast('Meta do dia batida! +'+Math.min(500,100+50*(c-1))+' pts'+(c>1?' · combo x'+c+' 🔥':''))}else if(md&&num(l.v)>=ml&&wasL<ml)toast('Live '+(+ds.lv+1)+' bateu a meta! +25 pts')},700);return}
+  if(ds.lh!==undefined){D(cur).lives[+ds.lh].h=t.value;changed();return}
+  if(ds.et!==undefined){S.rot[+ds.et].t=t.value;changed();clearTimeout(lT);lT=setTimeout(()=>{S.rot.sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));day();},800);return}
+  if(ds.ex!==undefined){S.rot[+ds.ex].x=t.value;changed();clearTimeout(lT);lT=setTimeout(day,800);return}
+  if(t.id==='nota'){D(cur).nota=t.value;changed()}
+});
+document.addEventListener('change',e=>{const ds=e.target.dataset||{};if(ds.lv!==undefined||ds.c)render();if(ds.et!==undefined){edrot()}});
+addEventListener('hashchange',()=>{const x=parseInt(location.hash.replace('#dia-',''),10);if(x>=1&&x<=31&&x!==cur)pick(x)});
+setup();edrot();render();
+setTimeout(()=>{const c=$('strip').querySelector(`[data-n="${cur}"]`);c&&c.scrollIntoView({inline:'center',block:'nearest'})},50);
+
+const SYNC_URL='https://script.google.com/macros/s/AKfycbwqpMD76A8pJSehkJPNwkXcaK0kCSwiy6gzva5K5DprJ0d7MS7hTYLbKV5xcPRyiyf3Cw/exec';
+let sT=null;
+function queue(){clearTimeout(sT);sT=setTimeout(send,3000)}
+function payload(){const t=totals(),dias={};
+  for(let n=1;n<=31;n++){const d=D(n),g=gmvDay(d),l=d.lives.filter(x=>num(x.v)>0||x.feita).length;if(g||l||d.vid)dias[String(n).padStart(2,'0')]=[Math.round(g),l,d.vid,t.per[n].p]}
+  return {email:S.cfg.email,nome:S.cfg.nome,arroba:S.cfg.arroba,meta:num(S.cfg.meta),gmv:Math.round(t.g),lives:t.l,videos:t.v,pontos:t.pts,hit:t.hit,valid:t.valid,dias}}
+function send(beacon){
+  const em=String(S.cfg.email||'').trim();
+  if(!/^\S+@\S+\.\S+$/.test(em)){$('sync').textContent='Coloque seu e-mail da Kiwify no topo pra seus números irem pro painel da Lore';return}
+  if(!/^https:\/\/script\.google\.com\//.test(SYNC_URL)){$('sync').textContent='Salvo neste aparelho';return}
+  const body=JSON.stringify(payload());
+  try{if(beacon&&navigator.sendBeacon){navigator.sendBeacon(SYNC_URL,new Blob([body],{type:'text/plain'}));return}
+    fetch(SYNC_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:true})
+    .then(()=>{const h=new Date();$('sync').textContent='Enviado pro painel da Lore às '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')+' ✓'})
+    .catch(()=>{$('sync').textContent='Sem internet agora: salvo no aparelho, envio quando voltar'})}catch(e){}}
+addEventListener('pagehide',()=>{if(sT){clearTimeout(sT);send(true)}});
+addEventListener('online',()=>queue());
+if(S.at)queue();else send();
+}
+</script>
+</body>
+</html>

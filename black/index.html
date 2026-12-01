@@ -127,6 +127,16 @@ td.r,th.r{text-align:right}
 .cqmodal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:20;padding:14px}.cqmodal[hidden]{display:none!important}
 .cqbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;width:min(420px,100%);max-height:96vh;overflow:auto}
 .cqbox canvas{width:100%;height:auto;border-radius:12px;display:block;max-height:62vh;object-fit:contain}
+.enc{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.enc h3{font:800 15px Manrope;color:var(--gold2);margin:0 0 10px}
+.encl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ei{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:#0d0d0f}
+.ei.next{border-color:var(--gold3);background:linear-gradient(100deg,rgba(214,180,108,.12),rgba(214,180,108,.02))}.ei.past{opacity:.45}
+.ed2{text-align:center;border-radius:10px;padding:6px 0;background:#17171a;border:1px solid #2a2a2f}.ed2 b{display:block;font:800 26px Manrope;line-height:1;color:var(--gold2)}.ed2 small{font:700 10px Manrope;letter-spacing:.14em;color:var(--mute)}
+.ei strong{display:block;font:700 15px Manrope}.ei span{font-size:13px;color:var(--mute)}
+.ei .ag{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}.ei .ag a{font:700 13px Manrope;color:var(--gold2);min-height:32px;display:inline-flex;align-items:center}
+.chip.encd b{color:var(--gold2)}.chip.encd::before{content:"";position:absolute;top:6px;left:6px;width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
+@media(max-width:700px){.encl{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.lv{grid-template-columns:62px minmax(0,1fr) 44px}.lv .hr{display:none}.form,.f2{grid-template-columns:minmax(0,1fr)}.goal{grid-template-columns:minmax(0,1fr)}.mk{grid-template-columns:repeat(2,minmax(0,1fr))}.ed{grid-template-columns:92px minmax(0,1fr) 44px}.duel{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.hide-sm{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -144,6 +154,7 @@ td.r,th.r{text-align:right}
     <div class="row2" style="margin-bottom:12px"><a class="btn" id="lgoogle" href="#" target="_blank" rel="noopener">Android / Google Agenda</a><a class="btn ghost" id="lics" href="#" download="lembrete-acelera-black.ics">iPhone / outra agenda</a></div>
     <p style="font-size:13px">No Android, toque em "Salvar" na Google Agenda. No iPhone, toque em "Adicionar tudo".</p>
   </details>
+  <div class="enc" id="enc"></div>
   <div class="kpis" id="kpis"></div>
   <div class="sync" id="sync">Salvo neste aparelho</div>
 </div></header>
@@ -234,6 +245,7 @@ td.r,th.r{text-align:right}
   <details class="fq"><summary>Preciso salvar?</summary><p>Não. Salva sozinho e vai direto pro painel da Lore. Embaixo dos números do topo aparece o horário do último envio.</p></details>
   <details class="fq"><summary>Como ativo o lembrete diário?</summary><p>No topo da página, toque em <b>"🔔 Ativar lembrete diário no celular"</b>, escolha o horário e toque em <b>Android / Google Agenda</b> (depois em Salvar) ou <b>iPhone / outra agenda</b> (depois em "Adicionar tudo"). O celular toca todo dia até 31/12 lembrando de alimentar a sua meta.</p></details>
   <details class="fq"><summary>Como gero o card animado da minha conquista?</summary><p>Na aba <b>Conquistas</b>, coloque a sua foto e toque em <b>"Gerar meu card"</b>. Pros stories do Instagram, use <b>"Vídeo pros stories"</b>. O GIF é ótimo pro WhatsApp. Depois é só compartilhar ou baixar.</p></details>
+  <details class="fq"><summary>Quando são os encontros ao vivo?</summary><p>São 2 encontros ao vivo com a Lore por mês. Em dezembro: <b>15/12</b> e <b>30/12</b>. No topo da página, em <b>"📅 Encontros ao vivo com a Lore"</b>, toque em <b>+ Google Agenda</b> ou <b>+ iPhone</b> pra salvar no celular. O horário e o link chegam no grupo.</p></details>
   <details class="fq"><summary>Troquei de celular</summary><p>Na aba <b>Metas</b>, abra "Recuperar meus dados", coloque o e-mail e o PIN. Tudo volta.</p></details>
   <details class="fq"><summary>Quem vê o meu faturamento?</summary><p>Só a Lore. No Duelo Black aparecem só nome, @ e pontos.</p></details>
   <details class="fq"><summary>Como coloco na tela do celular?</summary><p><b>Android:</b> menu ⋮ do Chrome → "Adicionar à tela inicial". <b>iPhone:</b> botão de compartilhar do Safari → "Adicionar à Tela de Início".</p></details>
@@ -315,12 +327,12 @@ function head(){const t=totals(),m=metaMes(),{lv,nx}=lvOf(t.pts);
   $('checkin').innerHTML=`<div><b>${ok?'Hoje: registrado ✓':'Hoje: falta registrar'}</b><p>${msg}</p></div><div class="dots">${dots}</div>${needRev||needPlan?'<button class="btn" type="button" data-go="semana">Abrir a semana</button>':ok?'':'<button class="btn" type="button" data-go="hoje">Registrar hoje</button>'}`}
 
 function strip(){let s='';for(let n=1;n<=31;n++){const sc=score(n);
-  s+=`<button class="chip${n===TODAY?' today':''}${work(n)?'':' off'}" data-n="${n}" aria-current="${n===cur}"><span>${n===31?'Virada':WD[wdOf(n)]}</span><b>${n}</b><span class="f"><i style="width:${sc.pct}%"></i></span></button>`}
+  s+=`<button class="chip${n===TODAY?' today':''}${work(n)?'':' off'}${encDay(n)?' encd':''}" data-n="${n}" aria-current="${n===cur}"><span>${n===31?'Virada':WD[wdOf(n)]}</span><b>${n}</b><span class="f"><i style="width:${sc.pct}%"></i></span></button>`}
   $('strip').innerHTML=s}
 function day(){const d=D(cur),md=metaDia(cur),sc=score(cur),g=gmvDay(d),nl=nLives(),mv=metaVid();
   while(work(cur)&&d.lives.length<nl)d.lives.push({h:'',v:''});
   $('dt').textContent=cur===31?'31 de dezembro':`${WDL[wdOf(cur)]}, ${cur} de dezembro`;
-  $('dsub').textContent=work(cur)?`Semana ${weekOf(cur)} · dia ${cur} de 30 · ${sc.got} pontos`:cur===25?'Natal · folga':cur===31?'Virada · fora da meta':'Domingo · folga';
+  $('dsub').textContent=(encDay(cur)?'Encontro ao vivo · ':'')+(work(cur)?`Semana ${weekOf(cur)} · dia ${cur} de 30 · ${sc.got} pontos`:cur===25?'Natal · folga':cur===31?'Virada · fora da meta':'Domingo · folga');
   $('tag').textContent=md&&g>=md?'Meta batida':cur===TODAY?'Hoje':sc.got?'Em andamento':work(cur)?'Por fazer':'Folga';
   const pct=md?Math.min(100,g/md*100):0,C=2*Math.PI*50;
   $('gmv').innerHTML=`<div class="eyebrow">GMV do dia</div><h2>${md?'Meta '+brl(md):'Sem meta hoje'}</h2><p class="note">${md?`${nl} ${nl>1?'lives':'live'} de ${brl(md/nl)} · umas ${Math.ceil(md/ticket())} vendas no dia`:metaMes()?'O que vender hoje é extra.':'Defina sua meta na aba Metas.'}</p>
@@ -602,7 +614,20 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('change',e=>{if(e.target.id==='fotoIn'&&e.target.files[0])setFoto(e.target.files[0])});
 loadFoto();
-$('lh').addEventListener('input',lembrete);lembrete();
+// ===== Encontros ao vivo (edite aqui: dia, hora "HH:MM" e link quando tiver) =====
+const ENC=[{d:15,h:'',link:'',t:'Encontro ao vivo Black'},{d:30,h:'',link:'',t:'Último encontro ao vivo do ano'}];
+const encDay=n=>ENC.find(e=>e.d===n);
+function encAg(e){const dd='202612'+String(e.d).padStart(2,'0'),U='https://pagina.acelerashop.online/black/',tit='🖤 Acelera Black · '+e.t+' com a Lore',det='Encontro ao vivo da comunidade Acelera Shop Black com a Lore.'+(e.link?' Link: '+e.link:' O link chega no grupo.')+' '+U;
+  let gd,icsD;if(e.h){const[H,M]=e.h.split(':').map(Number),eh=String(H+1).padStart(2,'0');gd=`${dd}T${String(H).padStart(2,'0')}${String(M).padStart(2,'0')}00/${dd}T${eh}${String(M).padStart(2,'0')}00`;icsD=['DTSTART:'+gd.split('/')[0],'DTEND:'+gd.split('/')[1]]}
+  else{const nx='202612'+String(e.d+1).padStart(2,'0');gd=dd+'/'+nx;icsD=['DTSTART;VALUE=DATE:'+dd,'DTEND;VALUE=DATE:'+nx]}
+  const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(tit)+'&details='+encodeURIComponent(det)+'&dates='+gd+'&ctz=America/Sao_Paulo';
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Acelera Shop Black//Encontros//PT','BEGIN:VEVENT','UID:acelera-black-encontro-'+dd+'@acelerashop.online','DTSTAMP:20261201T000000Z',...icsD,'SUMMARY:'+tit,'DESCRIPTION:'+det.replace(/[,;]/g,m=>'\\'+m),'URL:'+U,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tit,e.h?'TRIGGER:-PT1H':'TRIGGER:PT9H','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tit,e.h?'TRIGGER:-P1D':'TRIGGER:-PT15H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  return {g,ics:'data:text/calendar;charset=utf-8,'+encodeURIComponent(ics)}}
+function encontros(){const td=TODAY,nx=ENC.find(e=>e.d>=td);
+  $('enc').innerHTML=`<h3>📅 Encontros ao vivo com a Lore</h3><div class="encl">${ENC.map(e=>{const a=encAg(e),f=e.d-td,past=f<0,isN=e===nx;
+    const quando=past?'Já aconteceu':f===0?'É hoje!':f===1?'É amanhã':'Faltam '+f+' dias';
+    return `<div class="ei${isN?' next':''}${past?' past':''}"><div class="ed2"><b>${e.d}</b><small>DEZ</small></div><div><strong>${esc(e.t)}</strong><span>${WDL[wdOf(e.d)]} · ${e.h?e.h.replace(':','h'):'horário a confirmar'} · ${quando}</span>${past?'':`<div class="ag">${e.link&&f<=0?`<a href="${esc(e.link)}" target="_blank" rel="noopener">Entrar no encontro</a>`:''}<a href="${a.g}" target="_blank" rel="noopener">+ Google Agenda</a><a href="${a.ics}" download="encontro-black-${e.d}-12.ics">+ iPhone</a></div>`}</div></div>`}).join('')}</div>`}
+$('lh').addEventListener('input',lembrete);lembrete();encontros();
 edrot();
 show(metaMes()&&S.cfg.email?'hoje':'metas');
 if(S.at)queue();else send();

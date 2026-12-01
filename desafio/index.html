@@ -118,6 +118,15 @@ details>summary{cursor:pointer;font-weight:700;color:var(--pur);min-height:44px;
 .lrow input{width:auto;background:#15101f;color:#fff;border-color:#3b2f4d}
 .lbtn{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:12px;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font:700 15px Manrope;text-decoration:none}
 .lbtn.alt{background:#fff;color:#0b0910}
+.faqbtn{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:10px 16px;border-radius:12px;border:1px solid rgba(249,168,212,.35);color:#fdba74;font:700 15px Outfit;text-decoration:none;background:rgba(255,255,255,.04)}
+.faq{display:grid;gap:8px;margin-top:12px}
+.fq{border:1px solid var(--line);border-radius:14px;padding:0 16px;background:var(--bg)}
+.fq summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font:700 16px Outfit;list-style:none;gap:10px}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";margin-left:auto;font:800 22px Outfit;color:#ec4899}
+.fq[open] summary::after{content:"–"}
+.fq p{margin:0 0 14px;color:var(--ink);font-size:15px;line-height:1.6}
+html{scroll-behavior:smooth}
 .sync{font-size:13px;color:#bfb2d6;margin-top:10px}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.lv{grid-template-columns:56px minmax(0,1fr) 44px}.lv .hr{display:none}.form{grid-template-columns:minmax(0,1fr)}.goal{grid-template-columns:minmax(0,1fr)}.goal svg{width:104px;height:104px}.chip{width:58px}.ed{grid-template-columns:92px minmax(0,1fr) 44px}}
@@ -137,6 +146,7 @@ details>summary{cursor:pointer;font-weight:700;color:var(--pur);min-height:44px;
     <div class="lrow"><a class="lbtn" id="lgoogle" href="#" target="_blank" rel="noopener">Android / Google Agenda</a><a class="lbtn alt" id="lics" href="#" download="lembrete-desafio-shopdelas.ics">iPhone / outra agenda</a></div>
     <p class="lnote">No iPhone, toque em "Adicionar tudo" depois de abrir. No Android, toque em "Salvar" na Google Agenda.</p>
   </details>
+  <a class="faqbtn" href="#duvidas">❓ Tire suas dúvidas sobre o desafio</a>
   <div class="stats" id="stats"></div>
   <div class="sync" id="sync">Salvo neste aparelho</div>
 </div></header>
@@ -156,6 +166,29 @@ details>summary{cursor:pointer;font-weight:700;color:var(--pur);min-height:44px;
   </div>
   <section class="card" style="margin-top:28px"><div class="dayhead" style="margin-bottom:8px"><div><h2>Ranking da turma 🏆</h2><p class="note">Pontos de todas as alunas do Pro no desafio. Quem alimenta todo dia sobe.</p></div><div style="text-align:right"><div class="meu" id="meuPos">–</div><small class="note" id="meuTxt">sua posição</small></div></div>
     <ol class="rk" id="rk"><li class="note">Carregando o ranking…</li></ol></section>
+  <section class="card" id="duvidas" style="margin-top:28px"><h2>❓ Tire suas dúvidas</h2><p class="note">Toque na pergunta pra ver a resposta.</p>
+    <div class="faq">
+    <details class="fq"><summary>Por onde eu começo?</summary><p>Na parte <b>"Comece aqui"</b>, lá em cima, coloque o seu e-mail da Kiwify, seu nome, seu @ do TikTok, sua meta de GMV do mês, o ticket médio dos seus produtos e quantas lives e vídeos você quer fazer por dia. Pronto: o app já divide quanto você precisa vender por dia e por live.</p></details>
+    <details class="fq"><summary>Qual e-mail eu coloco?</summary><p>O <b>mesmo e-mail da sua assinatura do Shop Delas Pro na Kiwify</b>. É por ele que seus números chegam pra Lore e que você entra no ranking. Se colocar outro e-mail, você não aparece.</p></details>
+    <details class="fq"><summary>Como coloco a minha meta?</summary><p>Coloque quanto você quer faturar de GMV no mês. Pode digitar só <b>15</b> que o app entende <b>R$ 15 mil</b>; embaixo do campo aparece a sua meta certinha pra conferir. Quer mudar depois? Toque em <b>"Minhas metas · ajustar"</b>, no topo.</p></details>
+    <details class="fq"><summary>Onde eu coloco quanto vendi (meu GMV)?</summary><p>Desça até <b>"Meu GMV de hoje"</b>. Em cada linha (Live 1, Live 2…) coloque o horário da live e <b>quanto vendeu nela</b>. O anel e a barra vão enchendo até a meta do dia e mostram quanto falta.</p></details>
+    <details class="fq"><summary>Vendi por vídeo, e não em live. Onde coloco?</summary><p>Toque em <b>"+ Mais uma live hoje"</b> e, no campo do horário, escreva <b>vídeos</b>. Coloque ali o valor que vendeu pelos vídeos no dia. Assim tudo entra no seu GMV.</p></details>
+    <details class="fq"><summary>Onde eu vejo o meu GMV do dia no TikTok?</summary><p>No app do TikTok Shop, abra o painel de dados de afiliada e veja o <b>GMV do dia</b> (ou de cada live, no resumo da live). Copie esse número pro desafio.</p></details>
+    <details class="fq"><summary>Fiz live e não vendi nada. Marco mesmo assim?</summary><p>Marca sim! Toque no <b>✓</b> do lado da live. Live feita vale ponto mesmo sem venda, porque o que a gente está construindo aqui é constância.</p></details>
+    <details class="fq"><summary>Como conto os meus vídeos?</summary><p>Em <b>"Vídeos postados hoje"</b>, toque no <b>+</b> cada vez que postar um vídeo. Bateu a sua meta de vídeos do dia? Ganha <b>+30 pontos</b>.</p></details>
+    <details class="fq"><summary>Esqueci de preencher ontem. E agora?</summary><p>Sem problema: toque no dia de ontem na <b>tira de dias</b> (aquela com os números, logo abaixo do topo) e preencha. Ele volta a contar pro seu GMV e pros seus pontos.</p></details>
+    <details class="fq"><summary>Preciso salvar ou enviar alguma coisa?</summary><p>Não! Tudo salva sozinho e vai direto pra Lore. Lá em cima aparece <b>"Enviado pro painel da Lore ✓"</b> com o horário.</p></details>
+    <details class="fq"><summary>Troquei de celular ou limpei o navegador e meus dados sumiram</summary><p>Os seus números ficam guardados no celular e no navegador em que você preenche. Por isso, use sempre o <b>mesmo celular e o mesmo navegador</b>. Se sumiu, avise a Lore no suporte.</p></details>
+    <details class="fq"><summary>Como funcionam os pontos?</summary><p>Cada horário da rotina vale <b>+5</b>, cada live feita <b>+15</b>, live que bate a meta <b>+25</b>, meta de vídeos <b>+30</b>, meta do dia <b>+100</b>. Bateu a meta vários dias seguidos? É <b>combo 🔥</b>: +150, +200, +250… até +500 por dia. Passou de 150% da meta: <b>+50 extra</b>. E só de aparecer no dia (check-in) você já ganha <b>+10</b>.</p></details>
+    <details class="fq"><summary>O que é o check-in e a sequência de dias?</summary><p>Todo dia que você preenche qualquer coisa, aparece <b>"Hoje: plantado ✓"</b> e a bolinha do dia fica colorida. Dias seguidos formam a sua sequência 🔥. Se falhar um dia, ela recomeça, então não deixa o fogo apagar!</p></details>
+    <details class="fq"><summary>Como entro no ranking? Não estou aparecendo</summary><p>Precisa estar com o <b>e-mail da Kiwify</b> certo e ter alimentado o app pelo menos uma vez. O ranking atualiza alguns segundos depois que você preenche. Mesmo fora do top 10, a sua posição aparece no número grande ao lado do ranking.</p></details>
+    <details class="fq"><summary>Quem vê o meu faturamento?</summary><p>No ranking, as colegas veem só o seu <b>primeiro nome, o seu @ e os seus pontos</b>. O seu GMV e o seu e-mail só a Lore vê.</p></details>
+    <details class="fq"><summary>Como ativo o lembrete diário?</summary><p>Toque em <b>"🔔 Ativar lembrete diário"</b>, escolha o horário e toque em <b>Android / Google Agenda</b> (depois em Salvar) ou <b>iPhone / outra agenda</b> (depois em "Adicionar tudo"). O celular vai tocar todo dia até 31/12.</p></details>
+    <details class="fq"><summary>Como coloco o desafio na tela do celular, igual um app?</summary><p><b>Android (Chrome):</b> toque nos 3 pontinhos ⋮ e em <b>"Adicionar à tela inicial"</b>. <b>iPhone (Safari):</b> toque no botão de compartilhar (o quadradinho com a seta) e em <b>"Adicionar à Tela de Início"</b>.</p></details>
+    <details class="fq"><summary>Domingo e Natal têm meta?</summary><p>Não. Domingo e 25/12 são folga, e o que vender nesses dias é extra. Se você trabalha aos domingos, marque <b>"Também trabalho aos domingos"</b> em "Comece aqui" que a meta é recalculada.</p></details>
+    <details class="fq"><summary>Posso mudar os horários da minha rotina?</summary><p>Pode! No card <b>"Minha rotina de hoje"</b>, toque em <b>"Editar minha rotina"</b>. Mude os horários, apague ou adicione o que quiser. Vale pra todos os dias.</p></details>
+    <details class="fq"><summary>Ainda estou com dúvida</summary><p>Chama a Lore no WhatsApp do suporte 💜</p></details>
+    </div></section>
   <h2 style="font-size:28px;margin:44px 0 6px">Mapa do mês</h2>
   <p class="note" style="margin:0 0 14px">Cada dia mostra quanto da meta você bateu. Roxo cheio = meta batida. Toque num dia para abrir.</p>
   <div class="cal" id="cal"></div>

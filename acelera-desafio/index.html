@@ -64,8 +64,15 @@ input:focus,textarea:focus{outline:2px solid var(--pink);outline-offset:1px}
 details>summary{cursor:pointer;font:italic 900 16px Montserrat;color:var(--ink);min-height:44px;display:flex;align-items:center}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140px);background:linear-gradient(90deg,var(--pink),var(--roxo));color:#fff;font:800 14px Inter;padding:12px 18px;border-radius:30px;transition:transform .35s;z-index:9}.toast.on{transform:translate(-50%,0)}
 .done-card{text-align:center;padding:28px 20px;border-radius:18px;border:1px solid var(--pink);background:linear-gradient(160deg,rgba(255,61,139,.22),var(--card) 60%)}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;align-items:start}
+.act{border-radius:16px;padding:2px 16px;background:var(--card);border:1px solid rgba(255,61,139,.5)}
+.act[open]{grid-column:1/-1;padding-bottom:14px}
+.act summary{list-style:none;justify-content:center;font:italic 900 15px Montserrat;text-transform:uppercase;letter-spacing:.02em}
+.act summary::-webkit-details-marker{display:none}
+#dFaq{border-color:rgba(37,244,238,.5)}
+.how{margin:8px 0 12px;padding-left:22px;display:grid;gap:8px}.how li{color:#D5D8E4}.act p{color:#D5D8E4;font-size:15px;margin:8px 0 0}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 40px}footer img{height:26px;opacity:.85;display:block;margin:0 auto 8px}
-@media(max-width:760px){.hg{grid-template-columns:minmax(0,1fr)}.lore{max-width:230px;margin:0 auto 10px;order:-1}.lore img{aspect-ratio:1}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.acts{grid-template-columns:minmax(0,1fr)}.hg{grid-template-columns:minmax(0,1fr)}.lore{max-width:230px;margin:0 auto 10px;order:-1}.lore img{aspect-ratio:1}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -82,23 +89,33 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 40px}foote
     <figure class="lore" style="margin:0"><img src="https://conteudos.grupovortex.online/acelera-shop/lorena-hero.jpg" alt="Lorena Domingues"><figcaption>Lorena Domingues<span>sua mentora no desafio</span></figcaption></figure>
   </div>
   <div class="stats" id="stats"></div>
+  <div class="acts">
+    <details class="act" id="dLemb"><summary>🔔 Ativar lembrete diário</summary>
+      <p class="note">Toca todo dia, no horário que vc escolher, durante os 30 dias do seu desafio. Não precisa de WhatsApp.</p>
+      <div class="row" style="margin-top:10px"><label class="f" for="lh">Horário</label><input id="lh" type="time" value="20:00" style="width:auto"></div>
+      <div class="row" style="margin-top:10px"><a class="btn" id="lg" href="#" target="_blank" rel="noopener">Android / Google Agenda</a><a class="btn ghost" id="li" href="#" download="lembrete-desafio-acelera.ics">iPhone / outra agenda</a></div>
+      <p class="note">No Android, toque em "Salvar" na Google Agenda. No iPhone, toque em "Adicionar tudo".</p>
+    </details>
+    <details class="act" id="dFaq"><summary>❓ Como usar o desafio</summary>
+      <ol class="how">
+        <li><b>Configure:</b> abra "⚙️ Meu desafio", coloque seu nome, o dia em que vc começa e a sua meta de vendas dos 30 dias.</li>
+        <li><b>Veja a missão do dia:</b> o dia de hoje já aparece aberto. Leia a missão e a dica.</li>
+        <li><b>Faça e marque:</b> cumpriu a missão? Toque no círculo "Missão do dia feita". Marque também vídeos, live e números.</li>
+        <li><b>Anote:</b> coloque as vendas do dia (GMV) e escreva no campo de anotações o que a missão pede.</li>
+        <li><b>Volte amanhã:</b> o dia concluído fica rosa na tira de datas e a sua sequência aumenta.</li>
+      </ol>
+      <p><b>Perdi um dia, e agora?</b> Toque no dia na tira de datas e faça a missão atrasada. O desafio é seu, no seu ritmo.</p>
+      <p><b>Onde ficam meus dados?</b> Só neste celular, neste navegador. Use sempre o mesmo, senão começa do zero.</p>
+      <p><b>Como coloco na tela do celular?</b> No Android: Chrome → 3 pontinhos → "Adicionar à tela inicial". No iPhone: Safari → compartilhar → "Adicionar à Tela de Início".</p>
+      <p><b>Quero recomeçar.</b> Em "⚙️ Meu desafio", mude a data de início ou toque em "Zerar desafio".</p>
+    </details>
+  </div>
 </div></header>
 <main class="wrap">
   <section class="card" id="setup"></section>
   <nav class="strip" id="strip" aria-label="Dias do desafio"></nav>
   <section class="card mis" id="mis"></section>
   <section class="card"><h3 style="font-size:18px">Seus níveis</h3><div class="lv" id="lv"></div><p class="note">Cada dia concluído (missão feita) conta. Não precisa ser perfeito, precisa ser constante.</p></section>
-  <details class="card"><summary>🔔 Lembrete diário no celular</summary>
-    <p class="note">Toca todo dia, no horário que vc escolher, durante os 30 dias do seu desafio.</p>
-    <div class="row" style="margin-top:10px"><label class="f" for="lh">Horário</label><input id="lh" type="time" value="20:00" style="width:auto"></div>
-    <div class="row" style="margin-top:10px"><a class="btn" id="lg" href="#" target="_blank" rel="noopener">Android / Google Agenda</a><a class="btn ghost" id="li" href="#" download="lembrete-desafio-acelera.ics">iPhone / outra agenda</a></div>
-  </details>
-  <details class="card"><summary>Dúvidas rápidas</summary>
-    <p><b>Onde ficam meus dados?</b> Só neste celular, neste navegador. Se limpar o navegador ou trocar de celular, começa de novo, então use sempre o mesmo.</p>
-    <p><b>Perdi um dia, e agora?</b> Toque no dia na tira de datas e faça a missão atrasada. O desafio é seu, no seu ritmo.</p>
-    <p><b>Como coloco na tela do celular?</b> No Android: Chrome → 3 pontinhos → "Adicionar à tela inicial". No iPhone: Safari → compartilhar → "Adicionar à Tela de Início".</p>
-    <p><b>Quero recomeçar.</b> Em "Meu desafio", mude a data de início ou toque em "Zerar desafio".</p>
-  </details>
 </main>
 <footer class="wrap"><img src="https://conteudos.grupovortex.online/acelera-shop/logo.png" alt="ACELERA SHOP">Desafio 30 dias · Método V4 · Lorena Domingues</footer>
 <div class="toast" id="toast" role="status"></div>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0910">
+<meta name="robots" content="noindex">
+<title>Desafio 30 dias · Acelera Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0B0910;--card:#15121C;--card2:#1C1826;--ink:#F5F3FA;--mute:#A9A3B8;--line:#2A2536;--roxo:#8B5CF6;--roxo2:#C4B0FF;--roxo3:#5B2FD1;--ok:#7FD6A4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Manrope,sans-serif;letter-spacing:-.02em;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:28px 0 22px;background:radial-gradient(900px 380px at 80% -10%,rgba(139,92,246,.28),transparent 65%);border-bottom:1px solid var(--line)}
+.brand{font:800 12px Manrope;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}.brand b{color:var(--roxo2)}
+header h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:12px 0 8px}
+header h1 span{color:var(--roxo2)}
+header p{margin:0;color:var(--mute);max-width:58ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:20px}
+.st{background:var(--card);padding:14px 16px}.st small{display:block;font:700 11px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}.st b{display:block;font:700 clamp(20px,2.6vw,26px) Sora;margin-top:4px}.st span{font-size:12px;color:var(--mute)}
+.bar{height:6px;background:#241F31;border-radius:6px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--roxo3),var(--roxo),var(--roxo2));transition:width .5s}
+main{padding:22px 0 60px;display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label.f{display:block;font:700 13px Manrope;color:var(--mute)}
+input,textarea{width:100%;font:16px Manrope;color:var(--ink);background:#100D16;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;margin-top:4px}
+textarea{min-height:80px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--roxo);outline-offset:1px}
+.btn{min-height:44px;padding:10px 18px;border-radius:12px;border:0;background:var(--roxo);color:#fff;font:800 14px Manrope;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--roxo2)}
+.btn:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--roxo2);outline-offset:2px}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px}
+.dc{flex:none;width:52px;min-height:62px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:700 10px Manrope;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative}
+.dc b{font:700 18px Sora;color:var(--ink)}
+.dc.done{background:var(--roxo3);border-color:var(--roxo);color:#E9E2FF}.dc.done b{color:#fff}
+.dc[aria-current=true]{outline:2px solid var(--roxo2);outline-offset:1px}
+.dc.hoje::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--roxo2)}
+.dc.fut{opacity:.45}
+.sem{font:800 11px Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--roxo2)}
+.mis h2{font-size:clamp(22px,3.4vw,30px);margin:4px 0 6px}
+.mis p.d{margin:0;color:#D7D2E3}
+.tip{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.35);font-size:14px;color:#E4DCFF}
+.chk{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.chk li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+.ck{width:40px;height:40px;border-radius:50%;border:1px solid #3A3348;background:transparent;color:transparent;cursor:pointer;display:grid;place-items:center}
+.ck svg{width:20px;height:20px}.ck.on{background:var(--roxo);border-color:var(--roxo);color:#fff}
+.chk li.on span{text-decoration:line-through;opacity:.6}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.lv{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.lv span{font:700 12px Manrope;padding:6px 11px;border-radius:30px;border:1px solid var(--line);color:var(--mute)}.lv span.on{border-color:var(--roxo);color:var(--roxo2);background:rgba(139,92,246,.12)}
+.note{color:var(--mute);font-size:14px;margin:6px 0 0}
+details>summary{cursor:pointer;font-weight:800;color:var(--roxo2);min-height:44px;display:flex;align-items:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140px);background:var(--roxo);color:#fff;font:800 14px Manrope;padding:12px 18px;border-radius:30px;transition:transform .35s;z-index:9}.toast.on{transform:translate(-50%,0)}
+.done-card{text-align:center;padding:28px 20px;border-radius:18px;border:1px solid var(--roxo);background:linear-gradient(160deg,rgba(139,92,246,.25),var(--card) 60%)}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">Acelera Shop · <b>Método V4</b></div>
+  <h1 id="hi">Desafio <span>30 dias</span></h1>
+  <p>Uma missão por dia, seguindo o caminho do curso: perfil, garimpo, vídeos, live com banner e constância. Faça a missão, marque e volte amanhã.</p>
+  <div class="stats" id="stats"></div>
+</div></header>
+<main class="wrap">
+  <section class="card" id="setup"></section>
+  <nav class="strip" id="strip" aria-label="Dias do desafio"></nav>
+  <section class="card mis" id="mis"></section>
+  <section class="card"><h3 style="font-size:18px">Seus níveis</h3><div class="lv" id="lv"></div><p class="note">Cada dia concluído (missão feita) conta. Não precisa ser perfeito, precisa ser constante.</p></section>
+  <details class="card"><summary>🔔 Lembrete diário no celular</summary>
+    <p class="note">Toca todo dia, no horário que vc escolher, durante os 30 dias do seu desafio.</p>
+    <div class="row" style="margin-top:10px"><label class="f" for="lh">Horário</label><input id="lh" type="time" value="20:00" style="width:auto"></div>
+    <div class="row" style="margin-top:10px"><a class="btn" id="lg" href="#" target="_blank" rel="noopener">Android / Google Agenda</a><a class="btn ghost" id="li" href="#" download="lembrete-desafio-acelera.ics">iPhone / outra agenda</a></div>
+  </details>
+  <details class="card"><summary>Dúvidas rápidas</summary>
+    <p><b>Onde ficam meus dados?</b> Só neste celular, neste navegador. Se limpar o navegador ou trocar de celular, começa de novo, então use sempre o mesmo.</p>
+    <p><b>Perdi um dia, e agora?</b> Toque no dia na tira de datas e faça a missão atrasada. O desafio é seu, no seu ritmo.</p>
+    <p><b>Como coloco na tela do celular?</b> No Android: Chrome → 3 pontinhos → "Adicionar à tela inicial". No iPhone: Safari → compartilhar → "Adicionar à Tela de Início".</p>
+    <p><b>Quero recomeçar.</b> Em "Meu desafio", mude a data de início ou toque em "Zerar desafio".</p>
+  </details>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const K='acelera-desafio30-v1';
+const CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const SEM=['Semana 1 · Base','Semana 2 · Conteúdo e mix','Semana 3 · Live e vendas','Semana 4 · Constância','Reta final · Plano 2027'];
+const M=[
+['Sua meta e o seu porquê','Escreva aqui embaixo a sua meta de faturamento pros próximos 30 dias e por que ela é importante pra vc. É pra esse "porquê" que vc vai voltar nos dias difíceis.','Meta pequena e cumprida vale mais que meta enorme abandonada.'],
+['Perfil pronto pra vender','Ajuste foto, nome e bio do seu perfil pra deixar claro o seu nicho e o que a pessoa encontra ali.','Bio curta: o que vc indica + pra quem + horário da sua live.'],
+['Escolha o seu nicho','Defina o seu nicho e liste 10 produtos que combinam com vc e com o seu público.','Produto que vc usaria e indicaria pra uma amiga é mais fácil de vender.'],
+['Garimpo de produtos','Analise 5 produtos com calma: gráfico de vendas subindo, avaliação da loja, anúncio ativo e comissão.','Gráfico em queda = deixa pra depois. Procure o que está crescendo.'],
+['Monte a sua vitrine','Adicione pelo menos 10 produtos à sua vitrine, já pensando no seu nicho.',''],
+['Seus primeiros vídeos','Grave e poste 3 vídeos. Foque nos 3 primeiros segundos: é ali que a pessoa decide se fica.','Gancho reverso funciona muito: "Não compre isso se…".'],
+['Revisão da semana 1','Olhe tudo que vc fez na semana e anote: o que funcionou, o que travou e o que muda na semana 2.',''],
+['Mix 50/30/20','Separe os seus produtos no mix do método: 50% campeões, 30% sazonais ou âncoras e 20% testes.','Campeão é o que já vende. Teste é aposta: nunca o contrário.'],
+['Banco de ganchos','Escreva 10 ganchos diferentes pros seus produtos. Eles vão alimentar os vídeos da semana.',''],
+['Dia do campeão','Grave e poste 5 vídeos do seu produto campeão, mudando o gancho e a cena em cada um.','O mesmo produto com outro gancho é um vídeo novo.'],
+['Amostras inteligentes','Solicite amostra de até 3 produtos que já mostraram venda pra vc.','Pede amostra do que já provou que vende. Não gaste com o que nunca testou.'],
+['Primeira live com banner','Faça uma live de 30 minutos usando banner, sem precisar ter o produto em mãos.','Live vazia no começo é normal. Fale como se tivesse 100 pessoas.'],
+['Olhe os números','Veja retenção e cliques dos seus vídeos. Identifique o formato que mais funcionou e repita.',''],
+['Revisão da semana 2','Anote: qual vídeo foi melhor, como foi a live e o que vc ajusta na semana 3.',''],
+['Roteiro de live','Escreva o roteiro da sua live: abertura dos primeiros 30 segundos, apresentação de cada produto e chamada pro carrinho.',''],
+['Live com o mix','Faça uma live de 40 minutos com 3 produtos do seu mix (1 campeão, 1 sazonal, 1 teste).',''],
+['Organize por ticket','Organize os seus produtos em ticket baixo, médio e alto, de acordo com o seu público.','Ticket baixo atrai, médio sustenta, alto faz o dia render.'],
+['Dia completo','5 vídeos + 1 live. Hoje é dia de mostrar pra vc mesma que dá conta da rotina.',''],
+['Regras da plataforma','Revise o que não pode falar e fazer pra não levar restrição. Ex.: como afiliada, evite falar preço exato e "frete grátis", porque o lojista pode mudar.','Na dúvida, diga "menos de R$ X".'],
+['Termômetro','Teste um produto novo na live e anote o resultado: cliques, carrinhos e vendas.',''],
+['Revisão da semana 3','Anote: quais produtos venderam, em qual horário e o que vc repete na semana 4.',''],
+['Horário fixo','Escolha um horário fixo pra sua live e coloque na bio. Constância de horário treina o seu público.',''],
+['Refaça os campeões','Refaça os 3 vídeos que mais venderam, com gancho novo.',''],
+['Dia completo 2','5 vídeos + 1 live no seu horário fixo.',''],
+['Conversa que vende','Responda os comentários dos seus vídeos (de preferência com vídeo) e chame as pessoas pra sua live.',''],
+['Live no horário fixo','Faça a live no horário fixo e anote o GMV do dia.',''],
+['Previsibilidade','Calcule quantas vendas por dia vc precisa pra bater a sua meta: meta ÷ ticket médio ÷ dias.','Quando vira número de vendas por dia, a meta para de assustar.'],
+['Maratona','Faça 2 lives no dia, em horários diferentes, e compare os resultados.',''],
+['Revisão do mês','Some tudo: vídeos, lives, vendas. Anote os 3 maiores aprendizados destes 30 dias.',''],
+['Plano 2027','Escreva o seu plano pros próximos 30 dias: meta, produtos campeões, horário de live e quantidade de vídeos por dia. Vc chegou até aqui!','']
+];
+const HAB=[['vid','Postei os vídeos do dia'],['live','Fiz live (se era dia de live)'],['nota','Anotei os números do dia']];
+const LV=[[1,'Começou'],[7,'Semana 1'],[14,'Metade'],[21,'Semana 3'],[30,'Desafio concluído']];
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+let S={nome:'',inicio:iso(new Date()),meta:'',dias:{}};
+try{const r=JSON.parse(localStorage.getItem(K));if(r&&r.inicio)S=Object.assign(S,r)}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>Math.max(0,Number(String(v??'').replace(',','.'))||0);
+const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const D=n=>S.dias[n]||(S.dias[n]={m:false,h:{},gmv:'',txt:''});
+const start=()=>{const [y,m,d]=S.inicio.split('-').map(Number);return new Date(y,m-1,d)};
+const dateOf=n=>{const d=start();d.setDate(d.getDate()+n-1);return d};
+const hojeN=()=>{const t=new Date();t.setHours(0,0,0,0);return Math.floor((t-start())/864e5)+1};
+const doneN=()=>Object.keys(S.dias).filter(n=>S.dias[n].m).length;
+let cur=Math.min(30,Math.max(1,hojeN()));
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+function streak(){let s=0;for(let n=Math.min(30,hojeN());n>=1;n--){if(S.dias[n]&&S.dias[n].m)s++;else if(n!==Math.min(30,hojeN()))break}return s}
+function stats(){const d=doneN(),g=Object.values(S.dias).reduce((a,x)=>a+num(x.gmv),0),m=num(S.meta),hn=hojeN();
+  $('hi').innerHTML=S.nome?`${esc(S.nome.split(' ')[0])}, seu desafio <span>30 dias</span>`:'Desafio <span>30 dias</span>';
+  $('stats').innerHTML=`<div class="st"><small>Dias concluídos</small><b>${d}/30</b><div class="bar"><i style="width:${d/30*100}%"></i></div></div>
+  <div class="st"><small>Hoje é o</small><b>${hn<1?'–':hn>30?'fim':'dia '+hn}</b><span>${hn<1?'começa em '+dateOf(1).toLocaleDateString('pt-BR'):hn>30?'desafio encerrado':dateOf(hn).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</span></div>
+  <div class="st"><small>Sequência</small><b>${streak()} ${streak()===1?'dia':'dias'}</b><span>dias seguidos</span></div>
+  <div class="st"><small>Vendas anotadas</small><b>${brl(g)}</b><span>${m?Math.round(g/m*100)+'% da meta':'defina sua meta'}</span></div>`}
+function setup(){$('setup').innerHTML=`<details${S.nome?'':' open'}><summary>⚙️ Meu desafio</summary>
+  <div class="two"><label class="f">Seu nome<input data-s="nome" value="${esc(S.nome)}" placeholder="Como quer ser chamada"></label>
+  <label class="f">Dia que vc começa<input data-s="inicio" type="date" value="${esc(S.inicio)}"></label>
+  <label class="f">Meta de vendas (GMV) nos 30 dias, em R$<input data-s="meta" type="number" inputmode="decimal" min="0" value="${esc(S.meta)}" placeholder="Ex.: 5000"></label>
+  <div style="display:flex;align-items:flex-end"><button class="btn ghost" type="button" id="zerar">Zerar desafio</button></div></div></details>`}
+function strip(){const hn=hojeN();let s='';for(let n=1;n<=30;n++){const dt=dateOf(n);s+=`<button type="button" class="dc${S.dias[n]&&S.dias[n].m?' done':''}${n===hn?' hoje':''}${n>hn?' fut':''}" data-n="${n}" aria-current="${n===cur}" aria-label="Dia ${n}"><span>${pad(dt.getDate())}/${pad(dt.getMonth()+1)}</span><b>${n}</b></button>`}$('strip').innerHTML=s;const c=$('strip').querySelector('[aria-current=true]');if(c)$('strip').scrollLeft=c.offsetLeft-$('strip').clientWidth/2+c.clientWidth/2}
+function mis(){const m=M[cur-1],d=D(cur),hn=hojeN();const sem=SEM[Math.min(4,Math.floor((cur-1)/7))];
+  $('mis').innerHTML=`<div class="sem">Dia ${cur} · ${sem}${cur>hn?' · ainda não chegou':''}</div><h2>${esc(m[0])}</h2><p class="d">${esc(m[1])}</p>${m[2]?`<div class="tip">💡 ${esc(m[2])}</div>`:''}
+  <ul class="chk"><li class="${d.m?'on':''}"><button class="ck${d.m?' on':''}" type="button" data-mis="1" aria-label="Missão do dia feita">${CK}</button><span><b>Missão do dia feita</b></span></li>
+  ${HAB.map(([k,t])=>`<li class="${d.h[k]?'on':''}"><button class="ck${d.h[k]?' on':''}" type="button" data-h="${k}" aria-label="${esc(t)}">${CK}</button><span>${esc(t)}</span></li>`).join('')}</ul>
+  <div class="two"><label class="f">Vendas do dia (GMV em R$)<input data-d="gmv" type="number" inputmode="decimal" min="0" value="${esc(d.gmv)}" placeholder="0"></label>
+  <label class="f">Anotações da missão<textarea data-d="txt" placeholder="Escreva aqui o que a missão pede">${esc(d.txt)}</textarea></label></div>
+  ${doneN()===30?'<div class="done-card" style="margin-top:16px"><h3>🎉 Desafio concluído!</h3><p class="note">30 dias de missão. Tira um print e marca a Lore nos stories!</p></div>':''}`}
+function lv(){const d=doneN();$('lv').innerHTML=LV.map(([x,n])=>`<span class="${d>=x?'on':''}">${x} ${x===1?'dia':'dias'} · ${esc(n)}</span>`).join('')}
+function render(){stats();strip();mis();lv()}
+function lembrete(){const [H,Mi]=($('lh').value||'20:00').split(':');const d0=dateOf(Math.max(1,hojeN())),d30=dateOf(30);const ds=iso(d0).replace(/-/g,''),de=iso(d30).replace(/-/g,'');
+  let eh=+H,em=+Mi+10;if(em>=60){em-=60;eh=(eh+1)%24}const st=`${ds}T${pad(+H)}${pad(+Mi)}00`,en=`${ds}T${pad(eh)}${pad(em)}00`,U='https://pagina.acelerashop.online/acelera-desafio/';
+  const tit='🚀 Desafio 30 dias Acelera Shop · missão de hoje',det='Abra o seu desafio, faça a missão do dia e marque como feita. '+U;
+  $('lg').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(tit)+'&details='+encodeURIComponent(det)+'&dates='+st+'/'+en+'&ctz=America/Sao_Paulo&recur='+encodeURIComponent('RRULE:FREQ=DAILY;UNTIL='+de+'T235959Z');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Acelera Shop//Desafio//PT','BEGIN:VEVENT','UID:acelera-desafio-'+st+'@acelerashop.online','DTSTAMP:20261201T000000Z','DTSTART:'+st,'DTEND:'+en,'RRULE:FREQ=DAILY;UNTIL='+de+'T235959Z','SUMMARY:'+tit,'DESCRIPTION:'+det.replace(/[,;]/g,m=>'\\'+m),'URL:'+U,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tit,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  $('li').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics)}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-n]');if(c){cur=+c.dataset.n;render();return}
+  if(e.target.closest('[data-mis]')){const d=D(cur);d.m=!d.m;save();render();if(d.m){const n=doneN();toast(n===30?'🎉 Desafio concluído!':[7,14,21].includes(n)?'Novo nível: '+n+' dias!':'Missão do dia '+cur+' feita!')}return}
+  const h=e.target.closest('[data-h]');if(h){const d=D(cur);d.h[h.dataset.h]=!d.h[h.dataset.h];save();mis();return}
+  if(e.target.id==='zerar'){if(confirm('Zerar todo o desafio? Isso apaga as missões marcadas.')){S.dias={};S.inicio=iso(new Date());save();cur=1;setup();render();lembrete()}}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.s){S[t.dataset.s]=t.value;save();if(t.dataset.s==='inicio'){cur=Math.min(30,Math.max(1,hojeN()));render();lembrete()}else stats();return}
+  if(t.dataset.d){D(cur)[t.dataset.d]=t.value;save();if(t.dataset.d==='gmv')stats()}});
+$('lh').addEventListener('input',lembrete);
+setup();render();lembrete();
+}
+</script>
+</body>
+</html>

@@ -164,7 +164,7 @@ let S={nome:'',inicio:iso(new Date()),meta:'',dias:{}};
 try{const r=JSON.parse(localStorage.getItem(K));if(r&&r.inicio)S=Object.assign(S,r)}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const num=v=>Math.max(0,Number(String(v??'').replace(',','.'))||0);
+const num=v=>{let s=String(v??'').replace(/[R$\s]/g,'');if(!s)return 0;if(s.includes(',')){s=s.replace(/\./g,'').replace(',','.')}else if(/^\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,'')}return Math.max(0,Number(s)||0)};
 const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const D=n=>S.dias[n]||(S.dias[n]={m:false,h:{},gmv:'',txt:''});
 const start=()=>{const [y,m,d]=S.inicio.split('-').map(Number);return new Date(y,m-1,d)};

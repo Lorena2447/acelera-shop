@@ -485,6 +485,7 @@ lembrete();$('lh').addEventListener('input',lembrete);
    Ritual: o ranking da semana fecha no DOMINGO e o video das destaques sai na TERCA DA GRATIDAO.
    Toda semana: trocar o video em destaques/ e atualizar o objeto DQ abaixo (id novo = pop-up aparece de novo pra todas). */
 const DQ={
+  ativo:false, // DESLIGADO ate a conferencia do GMV na conta Seller (Lore, 08/12 03:23). Trocar pra true pra voltar.
   id:'2026-12-s1',
   titulo:'Destaques da semana 1',
   fechou:'A semana 1 fechou no domingo (6/12)',
@@ -495,7 +496,7 @@ const DQ={
 (function(){
   const $=id=>document.getElementById(id);
   const d=new Date(),hoje=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  if(hoje<DQ.de||hoje>DQ.ate)return;
+  if(!DQ.ativo||hoje<DQ.de||hoje>DQ.ate)return;
   let eu='';try{const r=JSON.parse(localStorage.getItem('shopdelas-desafio-30-v1'));eu=String(r&&r.cfg&&r.cfg.arroba||'')}catch(e){}
   eu=eu.toLowerCase().replace(/^.*tiktok\.com\//,'').replace(/[@\s]/g,'').replace(/[?].*$/,'');
   const souDQ=!!eu&&DQ.arrobas.includes(eu);

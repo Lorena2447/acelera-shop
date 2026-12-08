@@ -133,6 +133,18 @@ html{scroll-behavior:smooth}
 .conq{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
 .cq{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg)}
 .cq b{font:800 16px Outfit}.cq.off{opacity:.5}.cq button{align-self:flex-start}
+/* Destaques da semana: card no topo + pop-up de video (sai toda Terca da Gratidao) */
+.dq{display:flex;align-items:center;gap:14px;margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:linear-gradient(90deg,rgba(167,139,250,.18),rgba(236,72,153,.16),rgba(249,115,22,.14));border:1px solid rgba(249,168,212,.35);cursor:pointer;color:#fff;font:inherit;text-align:left;width:100%}
+.dq .dqi{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#a78bfa,#ec4899,#f97316)}
+.dq b{display:block;font-family:Outfit;font-size:17px;line-height:1.2}.dq small{color:#e6dcf5;font-size:13px}
+.dq .dqp{margin-left:auto;flex:none;font:700 13px Manrope;padding:8px 12px;border-radius:999px;background:#fff;color:#15111c}
+.dqm[hidden]{display:none!important}
+.dqm{position:fixed;inset:0;z-index:30;background:rgba(8,6,12,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px}
+.dqm video{height:min(56vh,620px);max-width:92vw;aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.dqm .dqmsg{max-width:420px;text-align:center;color:#fff}.dqm #dqT{display:block;font:800 20px Outfit;margin-bottom:2px}.dqm .dqmsg span{color:#d9cfe8;font-size:14px}
+.dqm #dqSom{color:#fff;border-color:rgba(255,255,255,.5);background:transparent}
+.dqm .dqb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.dqm .dqx{position:absolute;top:10px;right:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;cursor:pointer}
 .modal[hidden]{display:none!important}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:grid;place-items:center;z-index:20;padding:16px}
 .mbox{background:var(--card);border-radius:18px;padding:14px;max-width:420px;width:100%;max-height:96vh;overflow:auto}
@@ -147,6 +159,7 @@ html{scroll-behavior:smooth}
 <header class="band"><div class="wrap">
   <div class="brand">SHOP DELAS PRO</div>
   <p class="motto"><span>O plantio é uma escolha e a colheita é obrigatória</span> <span class="hrt" aria-hidden="true">💜</span></p>
+  <div id="dqSlot"></div>
   <h1 id="hi" class="sub">Desafio 30 dias: rumo a 2027</h1>
   <p>Dezembro de 2026. Sua meta de GMV no TikTok Shop, dividida por dia e por live. Alimente todo dia: lives, vendas e vídeos.</p>
   <div class="checkin" id="checkin"></div>
@@ -460,6 +473,53 @@ function lembrete(){
 lembrete();$('lh').addEventListener('input',lembrete);
 
 }
+</script>
+<div class="dqm" id="dqModal" hidden role="dialog" aria-modal="true" aria-label="Destaques da semana">
+  <button class="dqx" id="dqX" type="button" aria-label="Fechar">×</button>
+  <video id="dqVid" playsinline muted preload="metadata"></video>
+  <div class="dqmsg"><b id="dqT"></b><span id="dqS"></span></div>
+  <div class="dqb"><button class="btn ghost" id="dqSom" type="button">🔊 Tocar com som</button><button class="btn" id="dqGo" type="button">Alimentar meu dia</button></div>
+</div>
+<script>
+/* ===== DESTAQUES DA SEMANA =====
+   Ritual: a semana fecha na SEGUNDA e o video das destaques sai na TERCA DA GRATIDAO.
+   Toda semana: trocar o video em destaques/ e atualizar o objeto DQ abaixo (id novo = pop-up aparece de novo pra todas). */
+const DQ={
+  id:'2026-12-s1',
+  titulo:'Destaques da semana 1',
+  fechou:'A semana 1 fechou na segunda (7/12)',
+  video:'destaques/semana-1.mp4',
+  de:'2026-12-08', ate:'2026-12-14',  // aparece da terca ate a segunda seguinte
+  arrobas:['fabirecomendaa','ofertas.dajana','achadinhos.dasheila','byvitoriafernanda','daianelopesanger','myrecomece2','palomacarvalholima','marianagemianiana0','maryshopc','halanalopes.shop','camilaperitto','yannenasc01','marcelle.modesto0']
+};
+(function(){
+  const $=id=>document.getElementById(id);
+  const d=new Date(),hoje=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  if(hoje<DQ.de||hoje>DQ.ate)return;
+  let eu='';try{const r=JSON.parse(localStorage.getItem('shopdelas-desafio-30-v1'));eu=String(r&&r.cfg&&r.cfg.arroba||'')}catch(e){}
+  eu=eu.toLowerCase().replace(/^.*tiktok\.com\//,'').replace(/[@\s]/g,'').replace(/[?].*$/,'');
+  const souDQ=!!eu&&DQ.arrobas.includes(eu);
+  const sub=souDQ?'Você está nos destaques da semana! Parabéns 💜':'Assiste e bora: essa semana pode ser você no vídeo 💜';
+  $('dqSlot').innerHTML=`<button class="dq" type="button" id="dqCard"><span class="dqi">🏆</span><span><b>${DQ.titulo}</b><small>${souDQ?'Você está no vídeo! 💜':'Terça da Gratidão: quem brilhou na semana'}</small></span><span class="dqp">▶ Assistir</span></button>`;
+  const m=$('dqModal'),v=$('dqVid');
+  function abrir(){
+    $('dqT').textContent=souDQ?'Você está nos destaques! 🏆':DQ.titulo+' 🏆';
+    $('dqS').innerHTML=souDQ?'Tira um print, posta nos stories marcando o Shop Delas Pro e segue firme na semana 2 💜':DQ.fechou+'. A semana 2 começou e o ranking da semana <b>zerou pra todo mundo</b>: quem alimentar essa semana pode aparecer no próximo vídeo 💜';
+    if(!v.src)v.src=DQ.video;
+    m.hidden=false;document.body.style.overflow='hidden';v.currentTime=0;v.muted=true;$('dqSom').hidden=false;
+    const p=v.play();if(p&&p.catch)p.catch(()=>{v.controls=true});
+    try{localStorage.setItem('dq-visto-'+DQ.id,'1')}catch(e){}
+  }
+  function fechar(){m.hidden=true;document.body.style.overflow='';v.pause()}
+  $('dqCard').onclick=abrir;$('dqX').onclick=fechar;
+  m.addEventListener('click',e=>{if(e.target===m)fechar()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)fechar()});
+  $('dqSom').onclick=()=>{v.muted=false;v.currentTime=0;v.play();v.controls=true;$('dqSom').hidden=true};
+  v.addEventListener('ended',()=>{v.controls=true});
+  $('dqGo').onclick=()=>{fechar();const g=$('goHoje');if(g)g.click();else{const s=$('gmv');if(s)s.scrollIntoView({behavior:'smooth',block:'start'})}};
+  let visto=false;try{visto=localStorage.getItem('dq-visto-'+DQ.id)==='1'}catch(e){}
+  if(!visto)setTimeout(abrir,600);
+})();
 </script>
 </body>
 </html>

@@ -102,9 +102,11 @@ const N=v=>Number(v)||0;
 let key='';try{key=localStorage.getItem(KK)||''}catch(e){}
 const hk=(location.hash.match(/k=([\w-]+)/)||[])[1];if(hk){key=hk;try{localStorage.setItem(KK,key)}catch(e){}history.replaceState(null,'',location.pathname)}
 let DATA=null,sel=null;
+// Retiradas do desafio a pedido da Lore (09/12): não aparecem no painel
+const FORA=new Set(['majoma.pp@gmail.com','ivonetealmeidada@gmail.com']);
 function rows(){
   const by=new Map((DATA.alunas||[]).map(a=>[String(a.email).toLowerCase(),a]));const seen=new Set(),out=[];
-  for(const a of DATA.ativas||[]){if(seen.has(a.email))continue;seen.add(a.email);const d=by.get(a.email);
+  for(const a of DATA.ativas||[]){if(seen.has(a.email)||FORA.has(String(a.email).toLowerCase()))continue;seen.add(a.email);const d=by.get(a.email);
     out.push({inicio:a.inicio||'',notas:d?d.notas||{}:{},gv:d?N(d.gmvVideos):0,email:a.email,nome:(d&&d.nome)||a.nome,arroba:d?d.arroba:'',meta:d?(N(d.meta)>0&&N(d.meta)<1000?N(d.meta)*1000:N(d.meta)):0,gmv:d?N(d.gmv):0,pontos:d?N(d.pontos):0,lives:d?N(d.lives):0,videos:d?N(d.videos):0,hit:d?N(d.hit):0,at:d?d.atualizado:'',dias:d?d.dias||{}:{},on:!!d})}
   out.forEach(r=>r.pct=r.meta?r.gmv/r.meta*100:0);return out}
 function series(list){const s=[];let acc=0;for(let n=1;n<=31;n++){const k=String(n).padStart(2,'0');for(const r of list){const v=r.dias[k];if(v)acc+=N(v[0])}s.push(acc)}return s}

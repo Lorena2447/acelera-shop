@@ -199,6 +199,7 @@ html{scroll-behavior:smooth}
     <details class="fq"><summary>Como coloco a minha meta?</summary><p>Coloque quanto você quer faturar de GMV no mês. Pode digitar só <b>15</b> que o app entende <b>R$ 15 mil</b>; embaixo do campo aparece a sua meta certinha pra conferir. Quer mudar depois? Toque em <b>"Minhas metas · ajustar"</b>, no topo.</p></details>
     <details class="fq"><summary>Onde eu coloco quanto vendi (meu GMV)?</summary><p>Desça até <b>"Meu GMV de hoje"</b>. Em cada linha (Live 1, Live 2…) coloque o horário da live e <b>quanto vendeu nela</b>. O anel e a barra vão enchendo até a meta do dia e mostram quanto falta.</p></details>
     <details class="fq"><summary>Vendi por vídeo, e não em live. Onde coloco?</summary><p>Em <b>"Meu GMV de hoje"</b>, logo abaixo das lives, tem a linha <b>Vídeos</b>. Coloque ali quanto vendeu pelos vídeos no dia. Isso entra no seu GMV e na sua meta.</p></details>
+    <details class="fq"><summary>Vendi pela vitrine. Onde coloco?</summary><p>Logo abaixo da linha <b>Vídeos</b>, em <b>"Meu GMV de hoje"</b>, tem a linha <b>Vitrine</b>. Coloque ali o que vendeu direto na sua vitrine no dia. Também entra no seu GMV e na sua meta.</p></details>
     <details class="fq"><summary>Onde eu vejo o meu GMV do dia no TikTok?</summary><p>No app do TikTok Shop, abra o painel de dados de afiliada e veja o <b>GMV do dia</b> (ou de cada live, no resumo da live). Copie esse número pro desafio.</p></details>
     <details class="fq"><summary>Fiz live e não vendi nada. Marco mesmo assim?</summary><p>Marca sim! Toque no <b>✓</b> do lado da live. Live feita vale ponto mesmo sem venda, porque o que a gente está construindo aqui é constância.</p></details>
     <details class="fq"><summary>Como conto os meus vídeos?</summary><p>Em <b>"Vídeos postados hoje"</b>, toque no <b>+</b> cada vez que postar um vídeo. Bateu a sua meta de vídeos do dia? Ganha <b>+30 pontos</b>.</p></details>
@@ -255,7 +256,7 @@ const metaDia=n=>work(n)&&metaMes()?metaMes()/nWork():0;
 const nLives=()=>Math.max(1,Math.min(6,Math.round(num(S.cfg.lives))||1));
 const metaVid=()=>Math.max(0,Math.round(num(S.cfg.videos)));
 const ticket=()=>num(S.cfg.ticket)||40;
-const gmvDay=d=>d.lives.reduce((s,l)=>s+num(l.v),0)+num(d.gv);
+const gmvDay=d=>d.lives.reduce((s,l)=>s+num(l.v),0)+num(d.gv)+num(d.gs);
 function score(n){
   const d=D(n),md=metaDia(n),mv=metaVid();let max=0,got=0;
   for(const r of S.rot){max+=5;if(d.done[r.id])got+=5}
@@ -335,8 +336,10 @@ function day(){
      <input class="hr" data-lh="${i}" value="${esc(l.h)}" placeholder="Horário, ex.: 20h">
      <input data-lv="${i}" type="number" inputmode="decimal" min="0" value="${esc(l.v)}" placeholder="Vendeu R$" aria-label="Quanto vendeu na live ${i+1}">
      <button class="ck${num(l.v)>0||l.feita?' on':''}" data-lf="${i}" aria-label="Live ${i+1} feita">${CK}</button></div>`).join('')}</div>
-   <div class="lv"><div><b>Vídeos</b><small>vendas por vídeo</small></div><span class="hr note" style="font-size:13px">o que vendeu fora das lives</span>
+   <div class="lv"><div><b>Vídeos</b><small>vendas por vídeo</small></div><span class="hr note" style="font-size:13px">o que vendeu pelos vídeos</span>
      <input data-gv="1" type="number" inputmode="decimal" min="0" value="${esc(d.gv||'')}" placeholder="Vendeu R$" aria-label="Quanto vendeu por vídeo hoje"><span></span></div>
+   <div class="lv"><div><b>Vitrine</b><small>vendas pela vitrine</small></div><span class="hr note" style="font-size:13px">o que vendeu direto na sua vitrine</span>
+     <input data-gs="1" type="number" inputmode="decimal" min="0" value="${esc(d.gs||'')}" placeholder="Vendeu R$" aria-label="Quanto vendeu pela vitrine hoje"><span></span></div>
    <div class="row2"><button class="btn ghost" id="addLive" type="button">+ Mais uma live hoje</button>${d.lives.length>nl||(!work(cur)&&d.lives.length)?'<button class="btn ghost" id="rmLive" type="button">Remover a última</button>':''}</div>
    <div class="vid"><div><h3 style="margin:0">Vídeos postados hoje</h3><p class="note">${mv&&work(cur)?'Meta: '+mv+' por dia':'Sem meta hoje'}</p></div>
      <div class="cnt"><button class="ib" data-v="-1" aria-label="Menos um">−</button><output>${d.vid}${mv?'/'+mv:''}</output><button class="ib" data-v="1" aria-label="Mais um">+</button></div></div>`;
@@ -383,13 +386,13 @@ let lT;
 document.addEventListener('input',e=>{const t=e.target,ds=t.dataset||{};
   if(ds.c){S.cfg[ds.c]=t.type==='checkbox'?t.checked:t.value;changed();calc();if(ds.c==='meta'&&$('metaHint'))$('metaHint').textContent=metaMes()?'Sua meta: '+brl(metaMes())+' no mês':'Pode digitar 15 que eu entendo R$ 15 mil';clearTimeout(lT);lT=setTimeout(()=>{stats();strip();cal();const d=$('gmv');if(document.activeElement&&!d.contains(document.activeElement))day()},600);return}
   if(ds.lv!==undefined){const d=D(cur),l=d.lives[+ds.lv],md=metaDia(cur),before=gmvDay(d),wasL=num(l.v);l.v=t.value;changed();gfoot();clearTimeout(lT);lT=setTimeout(()=>{stats();strip();cal();const ml=md/nLives();if(md&&before<md&&gmvDay(d)>=md){const c=totals().per[cur].combo;toast('Meta do dia batida! +'+Math.min(500,100+50*(c-1))+' pts'+(c>1?' · combo x'+c+' 🔥':''))}else if(md&&num(l.v)>=ml&&wasL<ml)toast('Live '+(+ds.lv+1)+' bateu a meta! +25 pts')},700);return}
-  if(ds.gv!==undefined){const d=D(cur),md=metaDia(cur),before=gmvDay(d);d.gv=t.value;changed();gfoot();clearTimeout(lT);lT=setTimeout(()=>{stats();strip();cal();if(md&&before<md&&gmvDay(d)>=md)toast('Meta do dia batida! 💜')},700);return}
+  if(ds.gv!==undefined||ds.gs!==undefined){const d=D(cur),md=metaDia(cur),before=gmvDay(d);if(ds.gs!==undefined)d.gs=t.value;else d.gv=t.value;changed();gfoot();clearTimeout(lT);lT=setTimeout(()=>{stats();strip();cal();if(md&&before<md&&gmvDay(d)>=md)toast('Meta do dia batida! 💜')},700);return}
   if(ds.lh!==undefined){D(cur).lives[+ds.lh].h=t.value;changed();return}
   if(ds.et!==undefined){S.rot[+ds.et].t=t.value;changed();clearTimeout(lT);lT=setTimeout(()=>{S.rot.sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));day();},800);return}
   if(ds.ex!==undefined){S.rot[+ds.ex].x=t.value;changed();clearTimeout(lT);lT=setTimeout(day,800);return}
   if(t.id==='nota'){D(cur).nota=t.value;changed()}
 });
-document.addEventListener('change',e=>{const ds=e.target.dataset||{};if(ds.gv!==undefined)render();if(ds.c==='meta'){const m=num(S.cfg.meta);if(m>0&&m<1000){S.cfg.meta=String(m*1000);changed();setup()}}if(ds.c==='arroba'&&S.cfg.arroba&&arr(S.cfg.arroba)!==S.cfg.arroba){S.cfg.arroba=arr(S.cfg.arroba);changed();setup()}if(ds.lv!==undefined||ds.c)render();if(ds.et!==undefined){edrot()}});
+document.addEventListener('change',e=>{const ds=e.target.dataset||{};if(ds.gv!==undefined||ds.gs!==undefined)render();if(ds.c==='meta'){const m=num(S.cfg.meta);if(m>0&&m<1000){S.cfg.meta=String(m*1000);changed();setup()}}if(ds.c==='arroba'&&S.cfg.arroba&&arr(S.cfg.arroba)!==S.cfg.arroba){S.cfg.arroba=arr(S.cfg.arroba);changed();setup()}if(ds.lv!==undefined||ds.c)render();if(ds.et!==undefined){edrot()}});
 addEventListener('hashchange',()=>{const x=parseInt(location.hash.replace('#dia-',''),10);if(x>=1&&x<=31&&x!==cur)pick(x)});
 setup();edrot();render();
 setTimeout(()=>{const c=$('strip').querySelector(`[data-n="${cur}"]`);c&&($('strip').scrollLeft=c.offsetLeft-$('strip').clientWidth/2+c.clientWidth/2)},50);
@@ -399,11 +402,11 @@ let sT=null;
 function queue(){clearTimeout(sT);sT=setTimeout(send,3000)}
 function estado(){const c=Object.assign({},S.cfg);delete c.pin;return {cfg:c,rot:S.rot,days:S.days,at:S.at}}
 function payload(){const t=totals(),dias={},notas={};let gv=0;
-  for(let n=1;n<=31;n++){const d=D(n),g=gmvDay(d),l=d.lives.filter(x=>num(x.v)>0||x.feita).length,k=String(n).padStart(2,'0');gv+=num(d.gv);if(g||l||d.vid||t.per[n].p)dias[k]=[Math.round(g),l,d.vid,t.per[n].p,Math.round(num(d.gv))];if(d.nota&&d.nota.trim())notas[k]=d.nota.trim().slice(0,500)}
+  for(let n=1;n<=31;n++){const d=D(n),g=gmvDay(d),l=d.lives.filter(x=>num(x.v)>0||x.feita).length,k=String(n).padStart(2,'0');gv+=num(d.gv);if(g||l||d.vid||t.per[n].p)dias[k]=[Math.round(g),l,d.vid,t.per[n].p,Math.round(num(d.gv)),Math.round(num(d.gs))];if(d.nota&&d.nota.trim())notas[k]=d.nota.trim().slice(0,500)}
   return {email:S.cfg.email,nome:S.cfg.nome,arroba:arr(S.cfg.arroba),meta:metaMes(),gmv:Math.round(t.g),lives:t.l,videos:t.v,pontos:t.pts,hit:t.hit,valid:t.valid,dias,notas,gmvVideos:Math.round(gv),pin:String(S.cfg.pin||'').replace(/\D/g,''),estado:estado()}}
 /* Protecao (14/12): um aparelho vazio ou com menos dias nao pode apagar o que ja esta salvo no painel.
    Ao abrir, busca o que esta salvo (e-mail + PIN), junta os dias que faltam neste aparelho e so depois envia. */
-const dayHas=d=>!!d&&(((d.lives||[]).some(x=>num(x.v)>0||x.feita))||num(d.vid)>0||Object.keys(d.done||{}).length>0||!!(d.nota&&String(d.nota).trim())||num(d.gv)>0);
+const dayHas=d=>!!d&&(((d.lives||[]).some(x=>num(x.v)>0||x.feita))||num(d.vid)>0||Object.keys(d.done||{}).length>0||!!(d.nota&&String(d.nota).trim())||num(d.gv)>0||num(d.gs)>0);
 let ready=false;
 async function pull(){const e=String(S.cfg.email||'').trim().toLowerCase(),pn=String(S.cfg.pin||'').replace(/\D/g,'');
   if(!e||pn.length!==4)return;

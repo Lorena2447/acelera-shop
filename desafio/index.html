@@ -401,18 +401,29 @@ function estado(){const c=Object.assign({},S.cfg);delete c.pin;return {cfg:c,rot
 function payload(){const t=totals(),dias={},notas={};let gv=0;
   for(let n=1;n<=31;n++){const d=D(n),g=gmvDay(d),l=d.lives.filter(x=>num(x.v)>0||x.feita).length,k=String(n).padStart(2,'0');gv+=num(d.gv);if(g||l||d.vid||t.per[n].p)dias[k]=[Math.round(g),l,d.vid,t.per[n].p,Math.round(num(d.gv))];if(d.nota&&d.nota.trim())notas[k]=d.nota.trim().slice(0,500)}
   return {email:S.cfg.email,nome:S.cfg.nome,arroba:arr(S.cfg.arroba),meta:metaMes(),gmv:Math.round(t.g),lives:t.l,videos:t.v,pontos:t.pts,hit:t.hit,valid:t.valid,dias,notas,gmvVideos:Math.round(gv),pin:String(S.cfg.pin||'').replace(/\D/g,''),estado:estado()}}
+/* Protecao (14/12): um aparelho vazio ou com menos dias nao pode apagar o que ja esta salvo no painel.
+   Ao abrir, busca o que esta salvo (e-mail + PIN), junta os dias que faltam neste aparelho e so depois envia. */
+const dayHas=d=>!!d&&(((d.lives||[]).some(x=>num(x.v)>0||x.feita))||num(d.vid)>0||Object.keys(d.done||{}).length>0||!!(d.nota&&String(d.nota).trim())||num(d.gv)>0);
+let ready=false;
+async function pull(){const e=String(S.cfg.email||'').trim().toLowerCase(),pn=String(S.cfg.pin||'').replace(/\D/g,'');
+  if(!e||pn.length!==4)return;
+  try{const j=await (await fetch(SYNC_URL+'?restore=1&e='+encodeURIComponent(e)+'&p='+pn)).json();
+    if(j&&j.ok&&j.estado&&j.estado.days){let n=0;Object.entries(j.estado.days).forEach(([k,d])=>{if(dayHas(d)&&!dayHas(S.days[k])){S.days[k]=d;n++}});
+      if(n){try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}try{render();conquistas()}catch(x){}toast('Seus dias salvos voltaram pro aparelho 💜')}}}catch(x){}}
 function send(beacon){
+  if(!ready)return;
   const em=String(S.cfg.email||'').trim();
   if(!/^\S+@\S+\.\S+$/.test(em)){$('sync').textContent='Coloque seu e-mail da Kiwify no topo pra seus números irem pro painel da Lore';return}
   if(!/^https:\/\/script\.google\.com\//.test(SYNC_URL)){$('sync').textContent='Salvo neste aparelho';return}
-  const body=JSON.stringify(payload());
+  const pl=payload();if(!Object.keys(pl.dias).length&&!Object.keys(pl.notas).length){$('sync').textContent='Salvo neste aparelho. Lance seu dia pra enviar pro painel da Lore';return}
+  const body=JSON.stringify(pl);
   try{if(beacon&&navigator.sendBeacon){navigator.sendBeacon(SYNC_URL,new Blob([body],{type:'text/plain'}));return}
     fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(r=>r.json()).catch(()=>fetch(SYNC_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>({ok:true})))
     .then(j=>{if(j&&j.erro==='pin'){$('sync').textContent='⚠️ Esse e-mail já tem um PIN. Coloque o PIN certo em "Minhas metas · ajustar" pra seus números chegarem na Lore';return}clearTimeout(rkT);rkT=setTimeout(loadRank,4000);const h=new Date();$('sync').textContent='Enviado pro painel da Lore às '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')+' ✓'})
     .catch(()=>{$('sync').textContent='Sem internet agora: salvo no aparelho, envio quando voltar'})}catch(e){}}
 addEventListener('pagehide',()=>{if(sT){clearTimeout(sT);send(true)}});
 addEventListener('online',()=>queue());
-if(S.at)queue();else send();
+Promise.race([pull(),new Promise(r=>setTimeout(r,8000))]).finally(()=>{ready=true;if(S.at)queue();else send()});
 let rkT=null,RK=null,rkMode='semana';
 function drawRank(){if(!RK)return;const src=rkMode==='semana'&&RK.semana?RK.semana:{top:RK.top,eu:RK.eu,total:RK.total};const L=src.top||[];
   $('rk').innerHTML=L.length&&L.some(x=>x.p>0)?L.map(x=>`<li class="${x.eu?'me':''}"><span class="p">${x.pos}º</span><span><b>${esc(x.n)}${x.eu?' (você)':''}</b> <small>${esc(x.a)}</small></span><b>${Number(x.p).toLocaleString('pt-BR')} pts</b></li>`).join(''):'<li class="note">'+(rkMode==='semana'?'Ninguém pontuou essa semana ainda. Seja a primeira! 💜':'Ninguém no ranking ainda. Seja a primeira! 💜')+'</li>';

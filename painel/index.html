@@ -60,7 +60,7 @@ tr.row{cursor:pointer}tr.row:hover{background:color-mix(in srgb,var(--pink) 6%,t
 <header class="band"><div class="wrap">
   <div class="brand">SHOP DELAS PRO</div>
   <h1>Desafio 30 dias: painel da Lore</h1>
-  <p>Só alunas com assinatura ativa. Atualiza sozinho a cada 2 minutos.</p>
+  <p>Só alunas com assinatura ativa. Atualiza sozinho a cada 2 minutos. <label style="white-space:nowrap">Mês: <select id="mes" aria-label="Mês do desafio" style="width:auto"></select></label></p>
   <div class="kpis" id="kpis"></div>
   <div class="status" id="status">Carregando…</div>
 </div></header>
@@ -71,7 +71,7 @@ tr.row{cursor:pointer}tr.row:hover{background:color-mix(in srgb,var(--pink) 6%,t
   </div>
   <div id="app" hidden>
     <section class="card">
-      <h2 id="ct">GMV da turma em dezembro</h2>
+      <h2 id="ct">GMV da turma</h2>
       <p class="note" id="cs"></p>
       <div class="fig"><svg id="chart" role="img" aria-label="GMV acumulado da turma"></svg></div>
       <div class="legend" id="lg"></div>
@@ -102,6 +102,12 @@ const N=v=>Number(v)||0;
 let key='';try{key=localStorage.getItem(KK)||''}catch(e){}
 const hk=(location.hash.match(/k=([\w-]+)/)||[])[1];if(hk){key=hk;try{localStorage.setItem(KK,key)}catch(e){}history.replaceState(null,'',location.pathname)}
 let DATA=null,sel=null;
+/* Cada mes e uma temporada com a sua propria aba na planilha. O painel abre no mes atual. */
+const P2=n=>String(n).padStart(2,'0'),MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const H0=new Date(),HOJE_YM=H0.getFullYear()+'-'+P2(H0.getMonth()+1);let YM=HOJE_YM;
+const nd=()=>new Date(+YM.slice(0,4),+YM.slice(5),0).getDate(),MM=()=>YM.slice(5),MN=()=>MESES[+YM.slice(5)-1];
+{let y=2026,m=12,o='';for(;;){const k=y+'-'+P2(m);o=`<option value="${k}"${k===YM?' selected':''}>${MESES[m-1]} ${y}</option>`+o;if(k>=HOJE_YM)break;if(++m>12){m=1;y++}}$('mes').innerHTML=o}
+$('mes').addEventListener('change',e=>{YM=e.target.value;sel=null;$('status').textContent='Carregando…';load()});
 // Retiradas do desafio a pedido da Lore (09/12): não aparecem no painel
 const FORA=new Set(['majoma.pp@gmail.com','ivonetealmeidada@gmail.com']);
 function rows(){
@@ -109,22 +115,22 @@ function rows(){
   for(const a of DATA.ativas||[]){if(seen.has(a.email)||FORA.has(String(a.email).toLowerCase()))continue;seen.add(a.email);const d=by.get(a.email);
     out.push({inicio:a.inicio||'',notas:d?d.notas||{}:{},gv:d?N(d.gmvVideos):0,email:a.email,nome:(d&&d.nome)||a.nome,arroba:d?d.arroba:'',meta:d?(N(d.meta)>0&&N(d.meta)<1000?N(d.meta)*1000:N(d.meta)):0,gmv:d?N(d.gmv):0,pontos:d?N(d.pontos):0,lives:d?N(d.lives):0,videos:d?N(d.videos):0,hit:d?N(d.hit):0,at:d?d.atualizado:'',dias:d?d.dias||{}:{},on:!!d})}
   out.forEach(r=>r.pct=r.meta?r.gmv/r.meta*100:0);return out}
-function series(list){const s=[];let acc=0;for(let n=1;n<=31;n++){const k=String(n).padStart(2,'0');for(const r of list){const v=r.dias[k];if(v)acc+=N(v[0])}s.push(acc)}return s}
+function series(list){const s=[];let acc=0;for(let n=1;n<=nd();n++){const k=String(n).padStart(2,'0');for(const r of list){const v=r.dias[k];if(v)acc+=N(v[0])}s.push(acc)}return s}
 function ago(iso){if(!iso)return'';const h=(Date.now()-new Date(iso))/36e5;if(isNaN(h))return'';return h<1?'agora há pouco':h<24?'há '+Math.round(h)+' h':'há '+Math.round(h/24)+' d'}
 function draw(){const s=$('chart');if(!DATA)return;const W=s.clientWidth,H=s.clientHeight,R=rows();
   const list=sel?R.filter(r=>r.email===sel):R.filter(r=>r.on);const ser=series(list),meta=list.reduce((t,r)=>t+r.meta,0);
-  const today=new Date(),lastDay=(today.getFullYear()===2026&&today.getMonth()===11)?today.getDate():(today<new Date(2026,11,1)?0:31);
-  const max=Math.max(meta,ser[30]||0,1)*1.08,pl=W<520?44:64,pr=16,pt=14,pb=30,x=d=>pl+(d-1)/30*(W-pl-pr),y=v=>pt+(1-v/max)*(H-pt-pb);
+  const today=new Date(),ND=nd(),DF=Math.min(30,ND),lastDay=YM===HOJE_YM?today.getDate():ND;
+  const max=Math.max(meta,ser[ND-1]||0,1)*1.08,pl=W<520?44:64,pr=16,pt=14,pb=30,x=d=>pl+(d-1)/(ND-1)*(W-pl-pr),y=v=>pt+(1-v/max)*(H-pt-pb);
   let g='';for(let i=0;i<=4;i++){const v=max/4*i;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v>=1000?Math.round(v/1000)+'k':Math.round(v)}</text>`}
-  for(const d of [1,8,15,22,30])g+=`<text x="${x(d)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${d}/12</text>`;
-  if(meta)g+=`<line x1="${x(1)}" y1="${y(0)}" x2="${x(30)}" y2="${y(meta)}" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 6"/>`;
-  const upto=Math.max(1,Math.min(31,lastDay||1));const pts=ser.slice(0,upto).map((v,i)=>`${x(i+1)},${y(v)}`).join(' ');
+  for(const d of [1,8,15,22,DF])g+=`<text x="${x(d)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${d}/${MM()}</text>`;
+  if(meta)g+=`<line x1="${x(1)}" y1="${y(0)}" x2="${x(DF)}" y2="${y(meta)}" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 6"/>`;
+  const upto=Math.max(1,Math.min(ND,lastDay||1));const pts=ser.slice(0,upto).map((v,i)=>`${x(i+1)},${y(v)}`).join(' ');
   g+=`<defs><linearGradient id="lgd" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#ec4899"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs>`;
   g+=`<polygon points="${x(1)},${y(0)} ${pts} ${x(upto)},${y(0)}" fill="#ec4899" opacity=".10"/><polyline points="${pts}" fill="none" stroke="url(#lgd)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
   const lv=ser[upto-1]||0;g+=`<circle cx="${x(upto)}" cy="${y(lv)}" r="5" fill="#db2777"/>`;
   s.innerHTML=g;
   const nm=sel?(list[0]&&list[0].nome):'';
-  $('ct').textContent=sel?`GMV de ${nm}`:'GMV da turma em dezembro';
+  $('ct').textContent=sel?`GMV de ${nm}`:'GMV da turma em '+MN();
   $('cs').textContent=`${brl(lv)} até agora${meta?' de '+brl(meta)+' ('+Math.round(lv/meta*100)+'%)':''}${sel?' · toque de novo pra voltar à turma':''}`;
   $('lg').innerHTML=`<span><i style="background:linear-gradient(90deg,#a78bfa,#ec4899,#f97316)"></i>GMV acumulado</span>${meta?'<span><i style="background:#a78bfa"></i>Ritmo pra bater a meta'+(sel?'':' somada')+'</span>':''}`}
 function render(){const R=rows(),on=R.filter(r=>r.on),gmv=on.reduce((t,r)=>t+r.gmv,0),meta=on.reduce((t,r)=>t+r.meta,0);
@@ -145,12 +151,12 @@ function render(){const R=rows(),on=R.filter(r=>r.on),gmv=on.reduce((t,r)=>t+r.g
   const rk=R.map(r=>{const nr=nextRen(r.inicio);const dias=nr?Math.round((nr-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/day):null;const parada=!r.on||!r.at||(Date.now()-new Date(r.at))/day>=3;return {...r,nr,dias,parada}}).filter(r=>r.dias!=null&&r.dias<=7&&r.parada).sort((a,b)=>a.dias-b.dias);
   $('risco').innerHTML=rk.map(r=>`<li><span><b>${esc(r.nome)}</b> <span class="note">${esc(r.arroba||r.email)}</span></span><span class="note" style="white-space:nowrap">${r.dias===0?'renova hoje':'renova em '+r.dias+(r.dias>1?' dias':' dia')} · ${r.on?esc(ago(r.at)):'nunca começou'}</span></li>`).join('')||'<li class="note">Ninguém em risco nos próximos 7 dias. 💜</li>';
   const ns=[];for(const r of on)for(const[k,v]of Object.entries(r.notas||{}))ns.push({k,v,r});ns.sort((a,b)=>b.k.localeCompare(a.k));
-  $('notas').innerHTML=ns.slice(0,40).map(x=>`<li><b>${esc(x.r.nome)} · ${x.k}/12</b><p>${esc(x.v)}</p></li>`).join('')||'<li class="note">Nenhuma aluna escreveu ainda.</li>';
+  $('notas').innerHTML=ns.slice(0,40).map(x=>`<li><b>${esc(x.r.nome)} · ${x.k}/${MM()}</b><p>${esc(x.v)}</p></li>`).join('')||'<li class="note">Nenhuma aluna escreveu ainda.</li>';
   draw()}
 async function load(){
   if(!/^https:\/\/script\.google\.com\//.test(API)){$('status').textContent='Falta colar o link do Apps Script neste painel.';return}
   if(!key){$('gate').hidden=false;$('app').hidden=true;$('status').textContent='';return}
-  try{const r=await fetch(API+'?k='+encodeURIComponent(key));const j=await r.json();
+  const ym=YM;try{const r=await fetch(API+'?t='+ym+'&k='+encodeURIComponent(key));const j=await r.json();if(ym!==YM)return;
     if(!j.ativas){try{localStorage.removeItem(KK)}catch(e){}key='';$('gate').hidden=false;$('app').hidden=true;$('status').textContent='Chave errada. Tente de novo.';return}
     DATA=j;$('gate').hidden=true;$('app').hidden=false;render();const h=new Date();$('status').textContent='Atualizado às '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')}
   catch(e){$('status').textContent='Não consegui buscar os dados agora. Tento de novo em 2 minutos.'}}

@@ -112,6 +112,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 40px}foote
   </div>
 </div></header>
 <main class="wrap">
+  <div id="ciclo"></div>
   <section class="card" id="setup"></section>
   <nav class="strip" id="strip" aria-label="Dias do desafio"></nav>
   <section class="card mis" id="mis"></section>
@@ -161,7 +162,8 @@ const LV=[[1,'Começou'],[7,'Semana 1'],[14,'Metade'],[21,'Semana 3'],[30,'Desaf
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 let S={nome:'',inicio:iso(new Date()),meta:'',dias:{}};
-try{const r=JSON.parse(localStorage.getItem(K));if(r&&r.inicio)S=Object.assign(S,r)}catch(e){}
+try{const r=JSON.parse(localStorage.getItem(K));if(r){if(!/^\d{4}-\d{2}-\d{2}$/.test(r.inicio||''))delete r.inicio;S=Object.assign(S,r)}}catch(e){}
+if(!Array.isArray(S.hist))S.hist=[];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{let s=String(v??'').replace(/[R$\s]/g,'');if(!s)return 0;if(s.includes(',')){s=s.replace(/\./g,'').replace(',','.')}else if(/^\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,'')}return Math.max(0,Number(s)||0)};
@@ -171,7 +173,7 @@ const start=()=>{const [y,m,d]=S.inicio.split('-').map(Number);return new Date(y
 const dateOf=n=>{const d=start();d.setDate(d.getDate()+n-1);return d};
 const hojeN=()=>{const t=new Date();t.setHours(0,0,0,0);return Math.floor((t-start())/864e5)+1};
 const doneN=()=>Object.keys(S.dias).filter(n=>S.dias[n].m).length;
-let cur=Math.min(30,Math.max(1,hojeN()));
+let hjVisto=hojeN(),cur=Math.min(30,Math.max(1,hjVisto));
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
 function streak(){let s=0;for(let n=Math.min(30,hojeN());n>=1;n--){if(S.dias[n]&&S.dias[n].m)s++;else if(n!==Math.min(30,hojeN()))break}return s}
@@ -194,8 +196,16 @@ function mis(){const m=M[cur-1],d=D(cur),hn=hojeN();const sem=SEM[Math.min(4,Mat
   <div class="two"><label class="f">Vendas do dia (GMV em R$)<input data-d="gmv" type="number" inputmode="decimal" min="0" value="${esc(d.gmv)}" placeholder="0"></label>
   <label class="f">Anotações da missão<textarea data-d="txt" placeholder="Escreva aqui o que a missão pede">${esc(d.txt)}</textarea></label></div>
   ${doneN()===30?'<div class="done-card" style="margin-top:16px"><h3>🎉 Desafio concluído!</h3><p class="note">30 dias de missão. Tira um print e marca a Lore nos stories!</p></div>':''}`}
+/* Depois dos 30 dias: guarda o ciclo que passou e abre um novo, sem apagar nada */
+function ciclo(){const acabou=hojeN()>30||doneN()===30,h=S.hist;
+  $('ciclo').innerHTML=(acabou?`<div class="done-card"><h3>🚀 ${doneN()===30?'Vc concluiu os 30 dias!':'Os seus 30 dias terminaram'}</h3><p class="note" style="margin:6px 0 14px">Comece um novo desafio hoje, do dia 1. O que vc já fez fica guardado aqui.</p><button class="btn" type="button" id="novo">Começar novo desafio</button></div>`:'')+
+  (h.length?`<details style="margin-top:12px"><summary>📚 Meus desafios anteriores</summary>${h.map((c,i)=>{const g=Object.values(c.dias||{}).reduce((a,x)=>a+num(x.gmv),0),f=Object.values(c.dias||{}).filter(x=>x.m).length,[y,m,d]=c.inicio.split('-');return `<p class="note" style="margin-top:8px"><b>Desafio ${i+1}</b> · começou em ${d}/${m}/${y} · ${f}/30 dias · ${brl(g)}</p>`}).join('')}</details>`:'')}
 function lv(){const d=doneN();$('lv').innerHTML=LV.map(([x,n])=>`<span class="${d>=x?'on':''}">${x} ${x===1?'dia':'dias'} · ${esc(n)}</span>`).join('')}
-function render(){stats();strip();mis();lv()}
+function render(){stats();strip();mis();lv();ciclo()}
+/* Pagina que ficou aberta: quando vira o dia ou a aluna volta pra aba, atualiza sozinha */
+function viraDia(){const h=hojeN();if(h===hjVisto)return;const noDia=cur===Math.min(30,Math.max(1,hjVisto));hjVisto=h;if(noDia)cur=Math.min(30,Math.max(1,h));render();lembrete()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)viraDia()});
+addEventListener('pageshow',viraDia);addEventListener('focus',viraDia);setInterval(viraDia,60000);
 function lembrete(){const [H,Mi]=($('lh').value||'20:00').split(':');const d0=dateOf(Math.max(1,hojeN())),d30=dateOf(30);const ds=iso(d0).replace(/-/g,''),de=iso(d30).replace(/-/g,'');
   let eh=+H,em=+Mi+10;if(em>=60){em-=60;eh=(eh+1)%24}const st=`${ds}T${pad(+H)}${pad(+Mi)}00`,en=`${ds}T${pad(eh)}${pad(em)}00`,U='https://pagina.acelerashop.online/acelera-desafio/';
   const tit='🚀 Desafio 30 dias Acelera Shop · missão de hoje',det='Abra o seu desafio, faça a missão do dia e marque como feita. '+U;
@@ -205,8 +215,9 @@ function lembrete(){const [H,Mi]=($('lh').value||'20:00').split(':');const d0=da
 document.addEventListener('click',e=>{const c=e.target.closest('[data-n]');if(c){cur=+c.dataset.n;render();return}
   if(e.target.closest('[data-mis]')){const d=D(cur);d.m=!d.m;save();render();if(d.m){const n=doneN();toast(n===30?'🎉 Desafio concluído!':[7,14,21].includes(n)?'Novo nível: '+n+' dias!':'Missão do dia '+cur+' feita!')}return}
   const h=e.target.closest('[data-h]');if(h){const d=D(cur);d.h[h.dataset.h]=!d.h[h.dataset.h];save();mis();return}
-  if(e.target.id==='zerar'){if(confirm('Zerar todo o desafio? Isso apaga as missões marcadas.')){S.dias={};S.inicio=iso(new Date());save();cur=1;setup();render();lembrete()}}});
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset.s){S[t.dataset.s]=t.value;save();if(t.dataset.s==='inicio'){cur=Math.min(30,Math.max(1,hojeN()));render();lembrete()}else stats();return}
+  if(e.target.id==='novo'){S.hist.push({inicio:S.inicio,meta:S.meta,dias:S.dias});S.dias={};S.inicio=iso(new Date());save();hjVisto=1;cur=1;setup();render();lembrete();toast('Novo desafio começou! Dia 1 🚀');return}
+  if(e.target.id==='zerar'){if(confirm('Zerar todo o desafio? Isso apaga as missões marcadas.')){S.dias={};S.inicio=iso(new Date());save();hjVisto=1;cur=1;setup();render();lembrete()}}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.s){if(t.dataset.s==='inicio'&&!/^2\d{3}-\d{2}-\d{2}$/.test(t.value))return;S[t.dataset.s]=t.value;save();if(t.dataset.s==='inicio'){hjVisto=hojeN();cur=Math.min(30,Math.max(1,hojeN()));render();lembrete()}else stats();return}
   if(t.dataset.d){D(cur)[t.dataset.d]=t.value;save();if(t.dataset.d==='gmv')stats()}});
 $('lh').addEventListener('input',lembrete);
 setup();render();lembrete();
